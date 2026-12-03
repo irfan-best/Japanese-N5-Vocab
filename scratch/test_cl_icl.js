@@ -548,6 +548,23 @@ console.log('\nTest 9: CSS responsive rules for count controls in style.css');
 
   assert.ok(styleCss.includes('#cl-count-control-mobile'), '#cl-count-control-mobile styled in CSS');
   assert.ok(styleCss.includes('#cl-count-control'), '#cl-count-control styled in CSS');
+  const mobileMediaMatch = styleCss.match(/@media\s*\(max-width:\s*768px\)\s*\{[\s\S]*?\n\}/);
+  assert.ok(mobileMediaMatch, '@media (max-width: 768px) block must exist in style.css');
+  const mobileCss = mobileMediaMatch[0];
+  assert.ok(
+    /#btn-multi-category-mobile\s*\{\s*display:\s*inline-flex\s*!important;\s*\}/.test(mobileCss),
+    '#btn-multi-category-mobile must stay visible on mobile'
+  );
+  [
+    '#btn-kanji-vocab-filter-mobile',
+    '#btn-kanji-report-mobile',
+    '#btn-copy-lesson-cl-mobile',
+    '#btn-import-lesson-icl-mobile',
+    '#cl-count-control-mobile'
+  ].forEach(sel => {
+    const hiddenBlockMatch = mobileCss.match(new RegExp(`${sel}[^{]*\\{[^}]*display:\\s*none\\s*!important`));
+    assert.ok(hiddenBlockMatch, `${sel} must be hidden (display: none !important) on mobile`);
+  });
 
   console.log('  ✓ Responsive CSS styling verified');
 }

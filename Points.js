@@ -37,16 +37,7 @@ Toshi vs Machi vs Tokai:
 
         "I prefer living in the big city rather than the countryside." (Lifestyle/urban density)
 
-Katazukemasu vs Katazukimasu
-    Katazukemasu
-        transitive
-    
-    Katazukimasu
-        intransitive
-
 Shimaimasu vs Narabemasu vs Katazukemasu vs Katazukimasu vs Modoshimasu vs Seiri shimasu:
-    Modoshimasu:
-        Restoring an object to its original, proper spot or prior state.
 
     Katazukemasu
         Katazukemasu means returning a messy state to order.
@@ -70,6 +61,86 @@ Shimaimasu vs Narabemasu vs Katazukemasu vs Katazukimasu vs Modoshimasu vs Seiri
     Seiri shimasu:
         Organize, sort out
         Categorizing, structuring, or throwing out unneeded items
+
+    Modoshimasu:
+        Restoring an object to its original, proper spot or prior state.
+        
+kadou vs ikebana:
+    kadou:
+        Traditional Art Form / Way of Flowers / Cultural Discipline
+        Literally translates to "The Way of Flowers" (using the "-dou" suffix seen in martial arts and traditional paths like sadou or judou). Emphasizes the philosophical, spiritual, and formal cultural discipline of flower arrangement as a traditional Japanese art.
+
+    ikebana:
+        Flower Arrangement / Practical Art / Arranged Flowers
+        Refers both to the practice of arranging flowers and to the physical arranged floral display itself. It is the everyday, practical term used when talking about taking flower arranging classes, creating arrangements, or admiring the finished floral piece.
+
+koonaa vs sumi vs kado:
+    koonaa:
+        Section / Retail Display Area / Segment
+        Loanword from English "corner". Refers to a dedicated section, booth, or display area inside a store, magazine, or broadcast program (e.g., book section, sale corner, TV segment). Also used for corners in sports like soccer or boxing.
+
+    sumi:
+        Interior Corner / Nook / Inner Angle
+        Refers to the inside corner of a room, box, or enclosed space where two walls or edges meet inward (e.g., corner of a room, corner of a page, tucked away in a nook).
+
+    kado:
+        Exterior Corner / Street Intersection / Sharp Edge
+        Refers to an outward-pointing corner, edge, or turn on the outside of an object, building, or street (e.g., street corner, turning the corner, sharp edge of a desk).
+        
+gomu vs keshigomu:
+    gomu:
+        Material / Elastic Band / Rubber Object
+        Loanword from Dutch "gom". Refers broadly to the elastic material rubber itself, or common rubber items such as rubber bands (wagomu), hair ties (kamigomu), or elastic waistbands.
+
+    keshigomu:
+        Stationery / Eraser / Pencil Eraser
+        Combines "keshi" (from kesu, to erase) and "gomu" (rubber). Refers specifically to a stationery eraser used for rubbing out pencil marks on paper.
+
+ochimasu vs otoshimasu:
+    ochimasu:
+        Intransitive / To Fall / To Drop on Its Own
+        Polite form of "ochiru". Describes something falling, dropping, or coming down by itself without an external agent causing it (e.g., leaves falling in autumn, an apple falling from a tree, grades dropping).
+
+    otoshimasu:
+        Transitive / To Drop Something / To Cause to Fall
+        Polite form of "otosu". Describes a subject intentionally or accidentally causing something else to fall or drop (e.g., dropping your keys or wallet, dropping a glass, lowering one's voice or gaze).
+
+suiei vs oyogimasu:
+    suiei:
+        Noun / Sport / Competitive or Organized Swimming
+        Refers to swimming as a sport, athletic discipline, school physical education subject, or formal activity (e.g., swimming competition, swimming club, practicing competitive swimming).
+
+    oyogimasu:
+        Verb / Physical Action / To Swim
+        Polite form of "oyogu". Describes the physical action of swimming in water, whether for leisure, exercise, or survival, and applies to both people and aquatic animals like fish (e.g., swimming in the ocean, swimming in a pool, fish swimming).
+
+daigakuin vs daigaku vs daigaukuinsei:
+    daigaukuinsei -> graduate student
+    daigakuin -> graduate school
+
+    The difference between 大学 (daigaku) and 大学院 (daigakuin) is 
+    undergraduate university/college versus graduate school (post-bachelor's study for a master's or PhD).
+
+Nyuuryoku:
+    Nyuuryoku is similar to Noryoku - means ability
+
+youi shimasu vs junbi shimasu:
+    youi shimasu:
+        Concrete Preparation / Gathering Needed Items or Materials
+        Focuses on preparing specific physical objects, tools, food, or documents needed right before an action or event (e.g., preparing a meal, getting tools ready, preparing change/cash, setting out ingredients).
+
+    junbi shimasu:
+        Broad Preparation / Overall Readiness & Planning
+        Refers to comprehensive, multi-step preparation, planning, or getting oneself/an event mentally and logistically ready over time (e.g., preparing for a trip, studying for an exam, setting up an entire event, warm-up exercises).
+
+kougyou vs sangyou:
+    kougyou:
+        Manufacturing Industry / Heavy & Light Industrial Production
+        Refers specifically to industries centered around factories, manufacturing, engineering, and processing raw materials into physical goods (e.g., automobile manufacturing, steel industry, chemical industry, industrial zone).
+
+    sangyou:
+        Broad Economic Industry / All Sectors of Production & Business
+        An umbrella term covering all economic sectors and productive activities in a country or region, including primary (agriculture, fishing), secondary (manufacturing), and tertiary (services, IT, tourism) industries (e.g., IT industry, tourism industry, industrial revolution).
         
 Miitingu vs kaigi:
     Kaigi
@@ -1314,6 +1385,50 @@ Keshoushitsu vs Otearai vs Toire
         Casual / Direct
         Best Used For: Casual conversations with friends, family, or close colleagues
 
+    Furoba:
+        Only the bathtub and a tiled washing area with a showerhead and stool—no toilet. Used primarily for homes, inns, and bathhouses.
+
+    Senmenjo:
+        The sink, mirror, toothbrush/face-washing area, and usually the washing machine. Typically sits right outside the furoba as a changing/drying room.
+
+Ofurikae:
+    is the polite noun form (specifically the masu-stem + honorific お) derived from the Group 2 transitive verb furikaemasu.
+
+Hakike ga shimasu vs Memai ga shimasu:
+    Hakike ga shimasu:
+        Queasiness in the stomach; feeling like you might vomit.
+
+    Memai ga shimasu:
+        Room spinning, loss of balance, or feeling faint (vertigo).
+
+douro vs shadou vs Toori:
+    douro:
+        refers to the entire road as a public route or transportation infrastructure (including both lanes and sidewalks)
+
+    shadou:
+        refers strictly to the roadway/carriageway—the specific paved portion meant for cars and vehicles, as opposed to the sidewalk (hodou).
+
+    Toori:
+        Street and road are same, but street is in urban area.
+
+Ippoutsuukou vs Katamichi:
+    Ippoutsuukou:
+        One-way street / One-way traffic
+        Road signs, narrow streets, mall aisles, or conversations where only one person talks.
+
+    Katamichi:
+        One-way (trip / ticket / distance)	
+        Train/flight tickets, travel time, or commuting distance (opposite of 往復 oufuku — round trip).
+
+shizen vs seishitsu:
+    shizen:
+        Nature / Natural / Unforced
+        Refers to the natural world (mountains, rivers, wildlife) or something occurring organically without artificial human intervention (e.g., "enjoying nature", "a natural smile", "happened naturally").
+
+    seishitsu:
+        Characteristic / Property / Inherent Quality
+        Refers to the specific internal traits, chemical/physical properties, or fundamental nature of an object, substance, or person's temperament (e.g., "properties of water", "the nature of the problem", "a gentle disposition").
+
 Airon teion:
     airon - "Iron" or "Ironing."
     Teion - Low temperature.
@@ -1326,7 +1441,8 @@ Teikyuubi:
     A fixed, recurring day off for a business or store.
 
 futsuu vs Kyuukou vs Tokkyuu vs Junkyuu vs Kaisoku vs shinkansen
-    Kyuu - here also means "hurry," "urgent," "sudden," or "speed."
+    Kyuu:
+        here also means "hurry," "urgent," "sudden," or "speed."
 
     futsuu:
         Stops at every single station.
@@ -1967,7 +2083,7 @@ Otsukaresama deshita vs Gokurousama
         Authoritative, appreciative from above
         Lit -> "Thank you for your trouble/labor"
 
-Chikoku shimasu vs okurimasu
+Chikoku shimasu vs okuremasu
     Although both concepts involve lateness or delay, Chikoku shimasu specifically means a person being late for an event or appointment, whereas Okuremasu is a broader verb meaning to be delayed, behind schedule, or late.
 
     Chikoku:
@@ -1977,6 +2093,37 @@ Chikoku shimasu vs okurimasu
     Okurimasu:
         People, vehicles, clocks, schedules, payments
         "To be delayed / run behind schedule"
+
+sengetsu:
+    getsu vs gatsu
+    gatsu is only for month names(ichigatsu), what month(nangatsu), in New Your (shougatsu)
+    every month = mai tsuki (it's not mai getsu)
+
+Sagashimasu vs Mitsukemasu:
+    sagashimasu is the action of searching (the process), 
+    while mitsukemasu is the moment of discovery (the result).
+
+Kibun ga ii vs Kimochi ga ii vs choushi ga ii:
+    Kibun ga ii:
+        Internal mood & mental/physical state
+
+        Being in a good mood, feeling refreshed, recovering from sickness/hangover.
+
+    Kimochi ga ii:
+        Sensory & emotional comfort
+
+        Pleasant weather, a soft bed, a hot bath, a refreshing breeze, or a kind act.
+
+    Choushi ga ii:
+        Condition, rhythm & performance
+
+        How your body is performing (sports/voice), or how a machine/PC is running.
+
+Sugoi:
+    does not actually have opposite meanings—its core meaning is "extreme," "intense," or "beyond normal limits."
+
+    In English, words like "terrific," "awesome," or "insane" work the exact same way: depending on the context and tone of voice, an "extreme" level of something can be either amazing or terrible/overwhelming.
+
 
 testo vs shiken:
     Testo:
@@ -2472,11 +2619,12 @@ Kachiki:
 
 Shinkeishitsu:
     remeber as - shinbun reading in an room, time(tokei) is less 
+    
+Senjitsu:
+    senjitsu - is other day used in formal setting
 
 Seijitsu:
-    senjitsu - is other day used in formal setting
     in formal setting we will be sincere.
-
     Obedient is Willing to comply with orders, rules, instructions, or authority figures (like parents, teachers, bosses, or law enforcement).
 
 Fumajime:
@@ -2949,6 +3097,15 @@ yume:
     yume o mimasu
     have a dream
 
+hatarakimasu vs ugokimasu:
+    hatarakimasu:
+        To Work / To Labor / To Function Purposefully
+        Polite form of "hataraku". Refers to working at a job, putting in effort or labor, or an organ/system/machine performing its intended function (e.g., working at an office, working hard, brain working well).
+
+    ugokimasu:
+        To Move / To Operate / To Change Position
+        Polite form of "ugoku" (intransitive). Primarily means physical movement or shifting position, and can also mean a device, clock, train, or plan running or operating (e.g., car moving, watch running, project starting to move).
+        
 Kousaten:
     kou - crossing
     sa - it's from chisa, omosa, okias..

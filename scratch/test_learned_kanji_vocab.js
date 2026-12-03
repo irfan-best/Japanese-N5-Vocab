@@ -146,6 +146,7 @@ let scriptCode = fs.readFileSync(path.join(__dirname, '..', 'script.js'), 'utf8'
 scriptCode = scriptCode.replace(/^let currentSettings\b/m, 'var currentSettings');
 scriptCode = scriptCode.replace(/^let currentWordsDb\b/m, 'var currentWordsDb');
 scriptCode = scriptCode.replace(/^let currentUltimateWordsDb\b/m, 'var currentUltimateWordsDb');
+scriptCode = scriptCode.replace(/^let currentOnlyN4AndN5WordsDb\b/m, 'var currentOnlyN4AndN5WordsDb');
 
 const ctx = vm.createContext(sandbox);
 vm.runInContext(scriptCode, ctx);
@@ -367,5 +368,70 @@ assert.strictEqual(modalEl.classList.contains('hidden'), false, 'Modal is shown'
 assert.strictEqual(inputEl.value, '末美', 'Pre-fills remembered kanjis from localStorage');
 
 console.log('  ✓ Modal opens and pre-fills stored kanjis');
+
+// ============================================================================
+// TEST 8: Preserves SAME Database and SAME Group across Standard, Ultimate, Only N4 and N5
+// ============================================================================
+console.log('Test 8: Kanji Filter creates category in SAME database and SAME group');
+
+// 8a. Standard DB: N5 Lessons stays in N5 Lessons (does NOT jump to N5 Others)
+ctx.currentWordsDb['Lesson 01'] = candidateWords;
+ctx.currentWordsDb['Lesson 01 - Hard'] = [];
+ctx.currentSettings.activeDbGroup = 'N5 Lessons';
+ctx.currentSettings.currentLesson = 'Lesson 01';
+inputEl.value = '末美';
+targetCatEl.value = 'N5 Lessons Kanji';
+sourceEl.value = 'group';
+ctx.submitLearnedKanjiFilter();
+
+assert.strictEqual(ctx.currentSettings.activeDbGroup, 'N5 Lessons', 'Must stay in N5 Lessons group');
+assert.strictEqual(ctx.currentSettings.currentLesson, 'N5 Lessons Kanji', 'Must select generated category');
+assert.ok(ctx.currentWordsDb['N5 Lessons Kanji'], 'Must create category in Standard DB');
+assert.ok(ctx.getLessonsForActiveGroup().includes('N5 Lessons Kanji'), 'New category must appear in N5 Lessons group');
+assert.strictEqual(ctx.determineGroupForCategory('N5 Lessons Kanji'), 'N5 Lessons', 'determineGroupForCategory must return N5 Lessons');
+
+// Ensure it does NOT leak into Others
+ctx.currentSettings.activeDbGroup = 'Others';
+assert.strictEqual(ctx.getLessonsForActiveGroup().includes('N5 Lessons Kanji'), false, 'N5 Lessons Kanji must NOT leak into Others');
+
+// 8b. Standard DB: N5 Extra stays in N5 Extra without altering category name or switching group
+ctx.currentWordsDb['Extra 01'] = candidateWords;
+ctx.currentWordsDb['Extra 01 - Hard'] = [];
+ctx.currentSettings.activeDbGroup = 'N5 Extra';
+ctx.currentSettings.currentLesson = 'Extra 01';
+targetCatEl.value = 'Extra Filtered';
+ctx.submitLearnedKanjiFilter();
+
+assert.strictEqual(ctx.currentSettings.activeDbGroup, 'N5 Extra', 'Must stay in N5 Extra group');
+assert.strictEqual(ctx.currentSettings.currentLesson, 'Extra Filtered', 'Must keep exact target category name');
+assert.ok(ctx.getLessonsForActiveGroup().includes('Extra Filtered'), 'Extra Filtered must appear in N5 Extra group');
+
+// 8c. Ultimate DB: running with same name in Ultimate Dumps updates partition to Dumps
+ctx.currentUltimateWordsDb['Lesson 01'] = candidateWords;
+ctx.currentUltimateWordsDb['Lesson 01 - Hard'] = [];
+ctx.currentSettings.activeDbGroup = 'Ultimate Dumps';
+ctx.currentSettings.currentLesson = 'Lesson 01';
+targetCatEl.value = 'Ultimate Learned';
+ctx.submitLearnedKanjiFilter();
+
+assert.strictEqual(ctx.currentSettings.activeDbGroup, 'Ultimate Dumps', 'Must stay in Ultimate Dumps');
+assert.strictEqual(ctx.currentSettings.ultimateCategoryPartitions['Ultimate Learned'], 'Dumps', 'Partition must update to Dumps');
+assert.ok(ctx.getLessonsForActiveGroup().includes('Ultimate Learned'), 'Category must appear in Ultimate Dumps');
+
+// 8d. Only N4 and N5 DB: stays in Only N4 and N5 database and group
+ctx.currentOnlyN4AndN5WordsDb['All N5'] = candidateWords;
+ctx.currentOnlyN4AndN5WordsDb['All N5 - Hard'] = [];
+ctx.currentSettings.activeDbGroup = 'Only N4 and N5';
+ctx.currentSettings.currentLesson = 'All N5';
+targetCatEl.value = 'Only N4 N5 Learned';
+ctx.submitLearnedKanjiFilter();
+
+assert.strictEqual(ctx.currentSettings.activeDbGroup, 'Only N4 and N5', 'Must stay in Only N4 and N5');
+assert.ok(ctx.currentOnlyN4AndN5WordsDb['Only N4 N5 Learned'], 'Category must be created in Only N4 and N5 DB');
+assert.ok(ctx.currentOnlyN4AndN5WordsDb['Only N4 N5 Learned - Hard'], 'Hard Category must be created in Only N4 and N5 DB');
+assert.strictEqual(ctx.currentWordsDb['Only N4 N5 Learned'], undefined, 'Must NOT leak into Standard DB');
+assert.ok(ctx.getLessonsForActiveGroup().includes('Only N4 N5 Learned'), 'Must appear in Only N4 and N5 group');
+
+console.log('  ✓ Same-database and same-group preservation verified across Standard, Ultimate, and Only N4 and N5!');
 
 console.log('\n🎉 ALL TESTS PASSED! Learned Kanji Vocab Filter feature verified 100%!');

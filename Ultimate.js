@@ -165,31 +165,6 @@ nanban
 
 allUltimateWords["Questions - Hard"] = ``;
 
-allUltimateWords["Lesson 28"] = `
-むすこ
-(my) son
-Musuko
-息子
-
-むすこさん
-(someone else's) son
-Musukosan
-息子さん
-
-むすめ
-(my) daughter
-Musume
-娘
-
-むすめさん
-(someone else's) daughter
-Musumesan
-娘さん
-
-`;
-
-allUltimateWords["Lesson 28 - Hard"] = ``;
-
 allUltimateWords["Lesson 29"] = `
 [みちが～] こみます
 [a road] get crowded
@@ -239,13 +214,7 @@ allUltimateWords["Lesson 31"] = ``;
 
 allUltimateWords["Lesson 31 - Hard"] = ``;
 
-allUltimateWords["Lesson 32"] = `
-い
-stomach
-I
-胃
-
-`;
+allUltimateWords["Lesson 32"] = ``;
 
 allUltimateWords["Lesson 32 - Hard"] = ``;
 
@@ -718,11 +687,6 @@ strange, peculiar
 Hen [na]
 変 [な]
 
-しあわせ [な]
-happy
-Shiawase [na]
-幸せ [な]
-
 センス [[ふくの]～があります]
 taste, sense ([of clothing] ~ があります: have good taste [in clothing])
 Sensu [[fuku no]~ga arimasu]
@@ -785,11 +749,6 @@ Nenrei
 [a button] come off
 [botan ga~] Toremasu
 [ボタンが～] とれます
-
-[にもつが～] おちます
-[baggage] fall down
-[nimotsu ga~] Ochimasu
-[荷物が～] 落ちます
 
 ばら
 rose
@@ -1071,11 +1030,6 @@ one part
 Ichi bubun
 一部分
 
-[～へ] むかいます
-head for
-[~ e] Mukaimasu
-[～へ] 向かいます
-
 ガスレンジ
 gas range, gas cooker
 Gasu renji
@@ -1105,11 +1059,6 @@ Kochira
 May I bother you now?
 Ima ii deshou ka。
 今 いいでしょうか。
-
-どちら様でしょうか。
-Who is this, please?
-Dochira sama deshou ka。
-どちら様でしょうか。
 
 パンフレット
 pamphlet
@@ -1401,11 +1350,6 @@ Kokoro
 `;
 
 allUltimateWords["Lesson 48 - Hard"] = `
-おろします
-put down, lower
-Oroshimasu
-下ろします、降ろします
-
 きょうそうします
 race
 Kyousou shimasu
@@ -1489,20 +1433,10 @@ have (respectful way of saying もっています)
 Omochi desu
 お持ちです
 
-しつれいいたします。
-Good-bye. (humble equivalent of しつれいします)
-Shitsurei itashimasu。
-失礼いたします。
-
 [かいしゃに～] つとめます
 work [for a company]
 [kaisha ni~] Tsutomemasu
 [会社に～] 勤めます
-
-すごします
-spend [time], pass [time]
-Sugoshimasu
-過ごします
 
 [ぎんこうに～] よります
 drop into [a bank]
@@ -1559,11 +1493,6 @@ class ~ of -th grade
 ~ nen ~ kumi
 ～年～組
 
-では
-well, then (polite equivalent of じゃ)
-Deha
-では
-
 よろしくおつたえください。
 Give my best regards./Please say hello.
 Yoroshiku otsutae kudasai。
@@ -1579,11 +1508,6 @@ many ~, much ~
 Ooku no ~
 多くの～
 
-さくひん
-work (of art, etc.)
-Sakuhin
-作品
-
 せかいてきに
 world-wide
 Sekaiteki ni
@@ -1593,11 +1517,6 @@ Sekaiteki ni
 novelist, writer
 Sakka
 作家
-
-ちょうなん
-one's eldest son
-Chounan
-長男
 
 しょうがい
 handicap, defect
@@ -1616,7 +1535,7 @@ Katsudou
 
 それでは
 well, so (indicating an end or beginning)
-Soredeha
+Soredewa
 それでは
 
 おおえ けんざぶろう
@@ -1634,66 +1553,6 @@ Nooberu bungakushou
 allUltimateWords["Lesson 49 - Hard"] = ``;
 
 allUltimateWords["Lesson 50"] = `
-まいります
-go, come (humble equivalent of いきます and きます)
-Mairimasu
-参ります
-
-おります
-be (humble equivalent of います)
-Orimasu
-おります
-
-いただきます
-receive (humble equivalent of もらいます)
-Itadakimasu
-頂きます
-
-いたします
-do (humble equivalent of します)
-Itashimasu
-いたします
-
-はいけんします
-see (humble equivalent of みます)
-Haikenshimasu
-拝見します
-
-ぞんじます
-know (humble equivalent of しっています)
-Zonjimasu
-存じます
-
-うかがいます
-ask, hear, visit (humble equivalent of ききます and いきます)
-Ukagaimasu
-伺います
-
-おめにかかります
-meet (humble equivalent of あいます)
-Ome ni kakarimasu
-お目にかかります
-
-わたくし
-I (humble equivalent of わたし)
-Watakushi
-私
-
-ございます
-be (polite equivalent of あります)
-Gozaimasu
-ございます
-
-～でございます
-be (polite equivalent of です)
-~ de gozaimasu
-～でございます
-
-きんちょうします
-become tense, be strained
-Kinchou shimasu
-緊張します
-
 ほうそうします
 broadcast
 Housou shimasu
@@ -1763,11 +1622,6 @@ Sarainen
 lastly
 Saigo ni
 最後に
-
-ただいま
-I'm home.
-tadaima
-只今・ただいま
 
 しょうきん
 prize money
@@ -2019,6 +1873,11 @@ ikeiyoushi
 nakeiyoushi
 な形容詞
 
+けいようしぶん
+adjective (predicate) sentence
+keiyoushibun
+形容詞文
+
 めいしぶん
 noun (predicate) sentence
 meishibun
@@ -2028,11 +1887,6 @@ meishibun
 verb (predicate) sentence
 doushibun
 動詞文
-
-けいようしぶん
-adjective (predicate) sentence
-keiyoushibun
-形容詞文
 
 れんしゅう
 exercise, practice
@@ -2202,11 +2056,6 @@ contents
 mokuji
 目次
 
-さくいん
-index
-sakuin
-索引
-
 たんご（ご）
 word
 tango (go)
@@ -2261,11 +2110,6 @@ doushi
 adjective
 keiyoushi
 形容詞
-
-しつもん
-question
-shitsumon
-質問
 
 だい -か
 Lesson - (Ex: Lesson 1)
@@ -2561,11 +2405,6 @@ Gift money (key money paid to owner)
 Reikin
 礼金
 
-かんりひ
-Maintenance fee
-Kanrihi
-管理費
-
 みなみむき
 Facing south
 Minamimuki
@@ -2611,16 +2450,6 @@ Train line
 Rosen
 路線
 
-ちく...ねん
-... years old (years since construction)
-Chiku...nen
-築...年
-
-ちく 3ねん
-3 years old (built 3 years ago)
-Chiku san-nen
-築 3年
-
 2かげつぶん
 2 months' worth
 Ni-kagetsu-bun
@@ -2630,11 +2459,6 @@ Ni-kagetsu-bun
 State
 Joutai
 状態
-
-やせます
-get slim, lose weight
-Yasemasu
-痩せます
 
 ふくらみます
 Bulging / To be swollen
@@ -2726,11 +2550,6 @@ Page 4
 Yon pēji
 4ページ
 
-すみ
-Corner (interior)
-Sumi
-隅
-
 ななめうしろ
 Diagonally behind
 Naname ushiro
@@ -2810,11 +2629,6 @@ Doboku kougaku
 mechanical engineering
 Kikai kougaku
 機械工学
-
-けんちくがく
-architecture
-Kenchikugaku
-建築学
 
 コンピューターこうがく
 computer science
@@ -2976,11 +2790,6 @@ sink
 Nagashi [dai]
 流し [台]
 
-かんきせん
-ventilation fan
-Kankisen
-換気扇
-
 からし (マスタード)
 mustard
 Karashi (Masutaado)
@@ -3106,11 +2915,6 @@ calcium
 Karushiumu
 カルシウム
 
-よく おさけを のむ
-drink a lot
-Yoku osake o nomu
-よく お酒を 飲む
-
 とうふ
 tofu
 Toufu
@@ -3160,11 +2964,6 @@ Uchimasu
 steal
 Nusumimasu
 盗みます
-
-ころします
-kill
-Koroshimasu
-殺します
 
 ハイジャックします
 hijack
@@ -3381,11 +3180,6 @@ Patterns
 Moyou
 模様
 
-たてじま
-vertical stripes
-Tatejima
-縦じま
-
 はながら
 floral print
 Hanagara
@@ -3490,11 +3284,6 @@ Gift money (key money paid to owner)
 Reikin
 礼金
 
-かんりひ
-Maintenance fee
-Kanrihi
-管理費
-
 みなみむき
 Facing south
 Minamimuki
@@ -3535,104 +3324,13 @@ Ikkodate
 Jukkai-date no hachi-kai
 10階建ての 8階
 
-ろせん
-Train line
-Rosen
-路線
-
-ちく...ねん
-... years old (years since construction)
-Chiku...nen
-築...年
-
-ちく 3ねん
-3 years old (built 3 years ago)
-Chiku san-nen
-築 3年
-
-2かげつぶん
-2 months' worth
-Ni-kagetsu-bun
-2か月分
-
 `;
 
 allUltimateWords["Extra 29"] = ``;
 
-allUltimateWords["Extra 29 - Hard"] = `
-じょうたい
-State
-Joutai
-状態
-
-やせます
-get slim, lose weight
-Yasemasu
-痩せます
-
-ふくらみます
-Bulging / To be swollen
-Fukuramimasu
-膨らみます
-
-ゆがみます
-Distorted / To be warped
-Yugamimasu
-ゆがみます
-
-へこみます
-Dented / To be sunken
-Hekomimasu
-へこみます
-
-ねじれます
-Twisted / To be twisted
-Nejiremasu
-ねじれます
-
-かけます
-Chipped / To be chipped
-Kakemasu
-欠けます
-
-ひびが はいります
-Cracked / Has a crack
-Hibi ga hairimasu
-ひびが入ります
-
-くさります
-Rotten / To be spoiled
-Kusarimasu
-腐ります
-
-こおります
-Frozen / To be frozen
-Koorimasu
-凍ります
-
-かわきます
-Dry / To be dry
-Kawakimasu
-乾きます
-
-ぬれます
-get wet, Wet / To be wet
-Nuremasu
-ぬれます
-
-`;
+allUltimateWords["Extra 29 - Hard"] = ``;
 
 allUltimateWords["Extra 30"] = `
-てまえ
-This side / Front
-Temae
-手前
-
-いち
-Location / Position
-Ichi
-位置
-
 ななめまえ
 Diagonally ahead / Diagonally in front
 Naname mae
@@ -3662,11 +3360,6 @@ Mannaka / (Kyoushitsu no) mannaka
 Page 4
 Yon pēji
 4ページ
-
-すみ
-Corner (interior)
-Sumi
-隅
 
 ななめうしろ
 Diagonally behind
@@ -3746,34 +3439,9 @@ geography
 Chirigaku
 地理学
 
-どぼくこうがく
-civil engineering
-Doboku kougaku
-土木工学
-
-きかいこうがく
-mechanical engineering
-Kikai kougaku
-機械工学
-
-けんちくがく
-architecture
-Kenchikugaku
-建築学
-
-コンピューターこうがく
-computer science
-Konpyuutaa kougaku
-コンピューター工学
-
 `;
 
 allUltimateWords["Extra 32"] = `
-ゆきがふります
-snow
-Yuki ga furimasu
-雪が降ります
-
 とうほくちほう
 Tohoku area
 Touhoku chihou
@@ -3812,16 +3480,6 @@ Kyuushuu chihou
 `;
 
 allUltimateWords["Extra 32 - Hard"] = `
-くもりときどき (いちじ) あめになります
-cloudy, occasionally rain
-Kumori tokidoki (ichiji) ame ni narimasu
-曇り時々 (一時) 雨になります
-
-くもりところによってあめ
-cloudy, partly rain
-Kumori tokoro ni yotte ame
-曇り所によって雨
-
 はれのちくもりになります
 fine, cloudy later
 Hare nochi kumori ni narimasu
@@ -3831,11 +3489,6 @@ Hare nochi kumori ni narimasu
 probability of rain
 Kousui kakuritsu paasento
 降水確率 % (パーセント)
-
-さわやか [な]
-refreshing
-Sawayaka [na]
-さわやか [な]
 
 ほっかいどうちほう
 Hokkaido area
@@ -3852,11 +3505,6 @@ Kaminari ga narimasu
 allUltimateWords["Extra 33"] = ``;
 
 allUltimateWords["Extra 33 - Hard"] = `
-ひょうしき
-Signs (traffic signs)
-Hyoushiki
-標識
-
 かきげんきん
 Flammable / Keep away from fire
 Kaki genkin
@@ -3937,11 +3585,6 @@ Potto
 sink
 Nagashi [dai]
 流し [台]
-
-かんきせん
-ventilation fan
-Kankisen
-換気扇
 
 からし (マスタード)
 mustard
@@ -4076,11 +3719,6 @@ calcium
 Karushiumu
 カルシウム
 
-よく おさけを のむ
-drink a lot
-Yoku osake o nomu
-よく お酒を 飲む
-
 とうふ
 tofu
 Toufu
@@ -4136,11 +3774,6 @@ Uchimasu
 steal
 Nusumimasu
 盗みます
-
-ころします
-kill
-Koroshimasu
-殺します
 
 ハイジャックします
 hijack
@@ -4378,11 +4011,6 @@ Patterns
 Moyou
 模様
 
-たてじま
-vertical stripes
-Tatejima
-縦じま
-
 はながら
 floral print
 Hanagara
@@ -4449,11 +4077,6 @@ Miura Guest House / Miura Pension
 Miura Gesuto Hausu / Minshuku Miura
 三浦 ゲスト ハウス / 民宿 三浦
 
-がくせいや たんしんしゃの ちいさい ひっこしを します。
-Can also do small moves for students or single persons.
-Gakusei ya tanshinsha no chiisai hikkoshi o shimasu.
-学生や 単身者の 小さい 引っ越しを します。
-
 しょうじんりょうりが たべられます
 vegetarian food
 Shoujin ryouri ga taberaremasu
@@ -4496,16 +4119,6 @@ draw (a line) / measure
 packaging tape
 Gamutēpu
 ガムテープ
-
-とじます
-staple
-Tojimasu
-綴じます
-
-とめます
-stop / park (something)
-Tomemasu
-止めます・留めます
 
 はさむ
 pinch, hold between
@@ -4679,11 +4292,6 @@ hairdye
 Headai
 ヘアダイ
 
-わける [かみを〜]
-part [hair]
-Wakeru [kami o ~]
-分ける [髪を〜]
-
 この しゃしんの ように
 so that it looks like this photograph.
 Kono shashin no you ni
@@ -4812,11 +4420,6 @@ Hinan suru baai wa
 Check the exterior of the house.
 Ie no mawari no tenken
 家の 周りの 点検
-
-きちょうひん
-Valuables
-Kichouhin
-貴重品
 
 しまつ
 disposal / settlement / management / outcome
@@ -5417,11 +5020,6 @@ hat; cap
 Booshi
 帽子
 
-おてあらい
-restroom
-Otearai
-お手洗い
-
 いらっしゃいませ
 Welcome (to our store)
 Irasshaimase
@@ -5467,11 +5065,6 @@ allUltimateWords["Genki 03"] = `
 date (romantic, not calendar)
 Deeto
 デート
-
-おさけ
-sake; alcohol
-Osake
-お酒
 
 おちゃ
 green tea
@@ -5700,11 +5293,6 @@ to ride; to board
 Noru
 乗る
 
-やさしい
-easy (problem); kind (person)
-Yasashii
-優しい / 易しい
-
 だいきらい（な）
 to hate
 Daikirai (na)
@@ -5831,11 +5419,6 @@ That would be fine.; That wouldn't be necessary.
 Kekkoo Desu
 結構です
 
-ゆっくり
-slowly; leisurely; unhurriedly
-Yukkuri
-ゆっくり
-
 あそぶ
 to play; to spend time pleasantly
 Asobu
@@ -5853,11 +5436,6 @@ Kyookasho
 Municipal Hospital
 Shiminbyooin
 市民病院
-
-わすれる
-to forget; to leave behind
-Wasureru
-忘れる
 
 テレビゲーム
 video game
@@ -6170,11 +5748,6 @@ ship; boat
 Fune
 船
 
-おそい
-slow; late
-Osoi
-遅い
-
 すずしい
 cool (weather)
 Suzushii
@@ -6309,25 +5882,10 @@ to tell a lie
 Uso O Tsuku
 嘘をつく
 
-おそくなる
-to be late (for ...)
-Osokunaru
-遅くなる
-
 サボる
 to cut classes
 Saboru
 サボる
-
-けんかする
-to have a fight; to quarrel
-Kenkasuru
-喧嘩する
-
-かう
-to own (a pet)
-Kau
-飼う
 
 とる
 to take (a class); to get (a grade)
@@ -6371,11 +5929,6 @@ Hoomushikku
 thing (concrete object)
 Mono
 物
-
-かのじょ
-girlfriend
-Kanojo
-彼女
 
 くもり
 cloudy, cloudy weather
@@ -6440,11 +5993,6 @@ to be interested (in ...)
 Kyoomi Ga Aru
 興味がある
 
-きんちょうする
-to get nervous
-Kinchoosuru
-緊張する
-
 `;
 
 allUltimateWords["Genki 13"] = `
@@ -6477,11 +6025,6 @@ Baiku
 yakuza; gangster
 Yakuza
 やくざ
-
-からい
-hot and spicy; salty
-Karai
-辛い
 
 ちかい
 close; near
@@ -6546,20 +6089,10 @@ to knit
 Amu
 編む
 
-みがく
-to brush (teeth); to polish
-Migaku
-磨く
-
 かんどうする
 to be moved/touched (by ...)
 Kandoosuru
 感動する
-
-しあわせ [な]
-happy (lasting happiness)
-Shiawase [na]
-幸せ [な]
 
 `;
 
@@ -6678,11 +6211,6 @@ Kankoo
 deadline
 Shimekiri
 締め切り
-
-ジャケット
-jacket
-Jaketto
-ジャケット
 
 ぜいきん
 tax
@@ -6994,11 +6522,6 @@ Congratulations!
 Omedetoo Gozaimasu
 おめでとうございます
 
-ずいぶん
-very
-Zuibun
-随分
-
 そうか
 I see. (casual)
 Sooka
@@ -7224,11 +6747,6 @@ serious; sober; diligent
 Majime [na]
 まじめ [な]
 
-いらっしゃる
-honorific expression for いく, くる, and いる
-Irassharu
-いらっしゃる
-
 おくる
 to walk/drive (someone)
 Okuru
@@ -7239,50 +6757,15 @@ to get angry
 Okoru
 怒る
 
-おっしゃる
-honorific expression for いう
-Ossharu
-おっしゃる
-
 きまる
 to be decided
 Kimaru
 決まる
 
-くださる
-honorific expression for くれる
-Kudasaru
-下さる
-
-ごらんになる
-honorific expression for みる
-Goran ni Naru
-ご覧になる
-
 しりあう
 to get acquainted with
 Shiriau
 知り合う
-
-〜ていらっしゃる
-honorific expression for 〜ている
-...te Irassharu
-〜ていらっしゃる
-
-なさる
-honorific expression for する
-Nasaru
-なさる
-
-ひっこす
-to move (to another place to live)
-Hikkosu
-引っ越す
-
-めしあがる
-honorific expression for たべる and のむ
-Meshiaagaru
-召し上がる
 
 よぶ
 to call (one's name); to invite
@@ -7399,11 +6882,6 @@ extra-modest expression for たべる and のむ
 Itadaku
 頂く
 
-いただく
-humble expression for もらう
-Itadaku
-頂く
-
 うかがう
 to humbly visit; to humbly ask
 Ukagau
@@ -7453,11 +6931,6 @@ Modoru
 to be audible
 Kikoeru
 聞こえる
-
-さしあげる
-humble expression for あげる
-Sashiageru
-差し上げる
 
 つたえる
 to convey (message)
@@ -7513,11 +6986,6 @@ Makotoni
 You have my apologies.
 Mooshiwakearimasen
 申し訳ありません
-
-よろしかったら
-if it is okay (polite)
-Yoroshikattara
-よろしかったら
 
 `;
 
@@ -7819,11 +7287,6 @@ to go to pick up (someone)
 Mukae ni Iku
 迎えに行く
 
-けいかくをたてる
-to make a plan
-Keikaku o Tateru
-計画を立てる
-
 そだてる
 to raise; to bring up
 Sodateru
@@ -7863,11 +7326,6 @@ Tetsuyasuru
 to oppose; to object to
 Hantaisuru
 反対する
-
-そんなことはない
-I don't think so.
-Sonna Koto wa Nai
-そんなことはない
 
 〜とか
 ...for example
@@ -8099,11 +7557,6 @@ Welcome home.
 okaerinasai
 お帰りなさい
 
-いらっしゃいます
-be (honorific equivalent of imasu)
-irasshaimasu
-いらっしゃいます
-
 そうですか
 I see.
 sou desu ka
@@ -8251,7 +7704,7 @@ mata kondo onegaishimasu
 
 〜はちょっと…
 ~ is a bit difficult. (used to decline an invitation)
-〜はちょっと…
+〜wa chotto…
 〜はちょっと…
 
 いいてんきですね
@@ -8374,11 +7827,6 @@ You're welcome. Don't mention it.
 dou itashimashite
 どういたしまして
 
-いただきます
-receive (humble equivalent of もらいます)
-Itadakimasu
-頂きます
-
 〜はいかがですか
 Would you like to have ~?
 ~ wa ikaga desu ka
@@ -8451,7 +7899,7 @@ Kore de owarimasu
 
 [ちょっと] おねがいが あるんですが。
 I have a favor to ask.
-[ちょっと] Onegai ga arun desu ga.
+[chotto] Onegai ga arun desu ga.
 [ちょっと] お願いが あるんですが。
 
 こまったなぁ
@@ -8573,11 +8021,6 @@ kamera
 computer
 konpyuutaa
 コンピューター
-
-カード
-(credit) card
-kaado
-カード
 
 ノート
 notebook
@@ -8794,11 +8237,6 @@ door
 doa
 ドア
 
-スパイスコーナー
-spice corner
-supaisu koonaa
-スパイスコーナー
-
 チリソース
 chili sauce
 chiri soosu
@@ -8988,6 +8426,16 @@ shaapupenshiru
 Shin-Osaka
 shin-oosaka
 新大阪
+
+ナンプラー
+nam pla
+nanpuraa
+ナンプラー
+
+レモン
+lemon
+remon
+レモン
 
 `;
 
@@ -9184,6 +8632,11 @@ niji
 sanji
 三時
 
+よじ
+4 o'clock
+yoji
+四時
+
 ごじ
 5 o'clock
 goji
@@ -9194,10 +8647,20 @@ goji
 rokuji
 六時
 
+しちじ
+7 o'clock
+shichiji
+七時
+
 はちじ
 8 o'clock
 hachiji
 八時
+
+くじ
+9 o'clock
+kuji
+九時
 
 じゅうじ
 10 o'clock
@@ -9229,6 +8692,11 @@ March
 sangatsu
 三月
 
+しがつ
+April
+shigatsu
+四月
+
 ごがつ
 May
 gogatsu
@@ -9239,10 +8707,20 @@ June
 rokugatsu
 六月
 
+しちがつ
+July
+shichigatsu
+七月
+
 はちがつ
 August
 hachigatsu
 八月
+
+くがつ
+September
+kugatsu
+九月
 
 じゅうがつ
 October
@@ -9269,6 +8747,11 @@ hyaku
 nihyaku
 二百
 
+さんびゃく
+300
+sanbyaku
+三百
+
 よんひゃく
 400
 yonhyaku
@@ -9279,10 +8762,20 @@ yonhyaku
 gohyaku
 五百
 
+ろっぴゃく
+600
+roppyaku
+六百
+
 ななひゃく
 700
 nanahyaku
 七百
+
+はっぴゃく
+800
+happyaku
+八百
 
 きゅうひゃく
 900
@@ -9298,6 +8791,11 @@ sen
 2000
 ni sen
 二千
+
+さんぜん
+3000
+sanzen
+三千
 
 よんせん
 4000
@@ -9318,6 +8816,11 @@ roku sen
 7000
 nana sen
 七千
+
+はっせん
+8000
+hassen
+八千
 
 きゅうせん
 9000
@@ -9399,10 +8902,25 @@ hundred million
 oku
 億
 
+ちか
+basement
+chika
+地下
+
+ちかいっかい
+Basement 1
+chika ikkai
+地下一階
+
 ちかにかい
 Basement 2
 chika nikai
 地下二階
+
+ちかさんがい
+Basement 3
+chika sangai
+地下三階
 
 ちかよんかい
 Basement 4
@@ -9414,15 +8932,30 @@ Basement 5
 chika gokai
 地下五階
 
+ちかろっかい
+Basement 6
+chika rokkai
+地下六階
+
 ちかななかい
 Basement 7
 chika nanakai
 地下七階
 
+ちかはっかい
+Basement 8
+chika hakkai
+地下八階
+
 ちかきゅうかい
 Basement 9
 chika kyuukai
 地下九階
+
+ちかじゅっかい
+Basement 10
+chika jukkai
+地下十階
 
 ちかじゅういっかい
 Basement 11
@@ -9769,95 +9302,9 @@ ten hours
 juujikan
 十時間
 
-ちか
-basement
-chika
-地下
-
 `;
 
-allUltimateWords["Number - Hard"] = `
-よじ
-4 o'clock
-yoji
-四時
-
-しちじ
-7 o'clock
-shichiji
-七時
-
-くじ
-9 o'clock
-kuji
-九時
-
-しがつ
-April
-shigatsu
-四月
-
-しちがつ
-July
-shichigatsu
-七月
-
-くがつ
-September
-kugatsu
-九月
-
-さんびゃく
-300
-sanbyaku
-三百
-
-ろっぴゃく
-600
-roppyaku
-六百
-
-はっぴゃく
-800
-happyaku
-八百
-
-さんぜん
-3000
-sanzen
-三千
-
-はっせん
-8000
-hassen
-八千
-
-ちかいっかい
-Basement 1
-chika ikkai
-地下一階
-
-ちかさんがい
-Basement 3
-chika sangai
-地下三階
-
-ちかろっかい
-Basement 6
-chika rokkai
-地下六階
-
-ちかはっかい
-Basement 8
-chika hakkai
-地下八階
-
-ちかじゅっかい
-Basement 10
-chika jukkai
-地下十階
-
-`;
+allUltimateWords["Number - Hard"] = ``;
 
 allUltimateWords["Similar Ones"] = `
 どうも
@@ -9990,21 +9437,6 @@ near (noun or adverb)
 chikai
 近い
 
-かど
-corner
-kado
-角
-
-かどう
-flower arranging
-Kadou
-華道
-
-カード
-(credit) card
-kaado
-カード
-
 読書
 reading
 dokusho
@@ -10065,16 +9497,6 @@ power switch
 Dengen
 電源
 
-[はんこを～] おします
-affix [a seal], stamp
-[hanko o~] Oshimasu
-[はんこを～] 押します
-
-きって
-postage stamp
-kitte
-切手
-
 こうむいん
 civil servant, public servant
 Koumuin
@@ -10084,26 +9506,6 @@ Koumuin
 Community Center Information
 Kouminkan kara no oshirase
 公民館からの お知らせ
-
-しょうたいします
-invite
-Shoutaishimasu
-招待します
-
-そうたいします
-leave [work or school] earlier than usual
-Soutai shimasu
-早退します
-
-そうさ
-operation
-Sousa
-操作
-
-ちょうさ
-investigation, survey
-Chousa
-調査
 
 `;
 
@@ -10450,11 +9852,6 @@ only ~, just
 ~dake
 〜だけ
 
-どちらも
-both
-dochiramo
-どちらも
-
 ほかに
 besides, else
 hokani
@@ -10505,6 +9902,16 @@ worried, anxious
 Shinpai[na]
 心配[な]
 
+ていねい [な]
+polite, courteous, careful
+Teinei [na]
+丁寧 [な]
+
+かちき [な]
+competitive, unyielding
+Kachiki [na]
+勝ち気 [な]
+
 すてき（な）
 fine, nice, wonderful
 suteki na
@@ -10519,6 +9926,11 @@ kirei na
 like
 suki na
 好き（な）
+
+だいすき [な]
+like very much, very fond of, to love
+Daisuki [na]
+大好き [な]
 
 きらい（な）
 dislike
@@ -10594,31 +10006,6 @@ taihen na
 wasteful, useless
 muda na
 無駄（な）
-
-むだ
-waste
-muda
-無駄
-
-やすい、しんせつ、かていてきな やど
-Nice accommodation with friendly atmosphere and warm service at a reasonable price.
-Yasui, shinsetsu, kateiteki na yako
-安い、親切、家庭的な宿
-
-かちき [な]
-competitive, unyielding
-Kachiki [na]
-勝ち気 [な]
-
-ていねい [な]
-polite, courteous, careful
-Teinei [na]
-丁寧 [な]
-
-だいすき [な]
-like very much, very fond of, to love
-Daisuki [na]
-大好き [な]
 
 `;
 
@@ -10770,26 +10157,6 @@ borrow
 karimasu
 借ります
 
-おしえます
-tell (an address)
-oshiemasu
-教えます
-
-おしえます
-teach
-oshiemasu
-教えます
-
-おします
-push, press
-oshimasu
-押します
-
-おろします ［おかねを～］
-withdraw
-oroshimasu [okane o ~]
-下ろします ［お金を～］
-
 います
 exist, be (people/animals)
 imasu
@@ -10870,21 +10237,6 @@ stay
 tomarimasu
 泊まります
 
-とります
-rob, steal
-Torimasu
-取ります
-
-とります
-rob, steal
-Torimasu
-取ります
-
-たります
-be enough, be sufficient
-tarimasu
-足ります
-
 たちます
 stand up
 tachimasu
@@ -10919,21 +10271,6 @@ sagarimasu
 move, work
 ugokimasu
 動きます
-
-ひっこしします
-move, relocate
-hikkoshi shimasu
-引っ越しします
-
-ひきます
-pull
-hikimasu
-引きます
-
-ひきます
-play (a string instrument or the piano)
-hikimasu
-弾きます
 
 （シャワーを）あびます
 bathe, take, (a shower)
@@ -11405,6 +10742,11 @@ extend
 Nobashimasu
 伸ばします
 
+のびます
+Stretch
+Nobimasu
+伸びます
+
 ころびます
 fall down
 Korobimasu
@@ -11445,11 +10787,6 @@ shallow fry / stir fry
 Itamemasu
 炒めます
 
-きざみます
-chop, mince
-Kizamimasu
-刻みます
-
 かきまぜます
 stir
 Kakimazemasu
@@ -11459,11 +10796,6 @@ Kakimazemasu
 Shrink
 Chijimimasu
 縮みます
-
-のびます
-Stretch
-Nobimasu
-伸びます
 
 (くぎを) うちます
 hit (a nail)
@@ -11555,20 +10887,10 @@ respectful equivalent of ～san
 allUltimateWords["Connectors - Hard"] = ``;
 
 allUltimateWords["Group I"] = `
-押します
-push, press
-oshimasu
-押します
-
 思い出します
 remember, recollect
 omoidashimasu
 思い出します
-
-下ろします
-withdraw [money]
-oroshimasu
-下ろします
 
 返します
 give back, return
@@ -11610,11 +10932,6 @@ break, destroy
 Kowashimasu
 壊します
 
-よごします
-make ~ dirty
-Yogoshimasu
-汚します
-
 くらします
 live, lead a life
 Kurashimasu
@@ -11623,71 +10940,6 @@ Kurashimasu
 `;
 
 allUltimateWords["Group I - Hard"] = ``;
-
-allUltimateWords["Group II"] = `
-とじます
-staple
-Tojimasu
-綴じます
-
-にます
-cook, boil
-Nimasu
-煮ます
-
-浴びます［シャワーを ～］
-take [a shower]
-abimasu
-浴びます［シャワーを ～］
-
-います
-exist, be (referring to animate things)
-imasu
-居ます
-
-います［こどもが ～］
-have [a child]
-imasu
-居ます［子供が ～］
-
-います［にほんに ～］
-stay, be [in Japan]
-imasu
-居ます［日本に ～］
-
-降ります［でんしゃを ～］
-get off [a train]
-orimasu
-降ります［電車を ～］
-
-借ります
-borrow
-karimasu
-借ります
-
-着ます
-put on (a shirt, etc.)
-kimasu
-着ます
-
-足ります
-be enough, be sufficient
-tarimasu
-足ります
-
-できます
-be able to, can
-dekimasu
-出来ます
-
-見ます
-see, look at, watch
-mimasu
-見ます
-
-`;
-
-allUltimateWords["Group II - Hard"] = ``;
 
 allUltimateWords["Group III"] = `
 来ます
@@ -11739,11 +10991,6 @@ kengakushimasu
 take a walk [in a park]
 sanposhimasu
 散歩します［公園を ～］
-
-出張します
-go on a business trip
-shutchoushimasu
-出張します
 
 `;
 
@@ -11835,26 +11082,6 @@ return / come back
 Modorimasu
 戻ります
 
-こわします
-break / destroy
-Kowashimasu
-壊します
-
-こわれます
-break / be broken
-Kowaremasu
-壊れます
-
-よごします
-make dirty / soil
-Yogoshimasu
-汚します
-
-よごれます
-get dirty / be soiled
-Yogoremasu
-汚れます
-
 あけます
 open
 akemasu
@@ -11909,26 +11136,6 @@ Todokemasu
 arrive / reach
 Todokimasu
 届きます
-
-ならべます
-line up / arrange
-Narabemasu
-並べます
-
-ならびます
-stand in a line / be lined up
-Narabimasu
-並びます
-
-かたづけます
-tidy up / put in order
-Katadukemasu
-片付けます
-
-かたづきます
-be tidied up / be put in order
-Katadukimasu
-片付きます
 
 つづけます
 continue (something)
@@ -12024,11 +11231,6 @@ get accustomed to [the customs]
 break, destroy
 Kowashimasu
 壊します
-
-よごします
-make ~ dirty
-Yogoshimasu
-汚します
 
 てに入れます
 obtain, get
@@ -12500,6 +11702,16 @@ toilet, rest room (polite)
 otearai
 お手洗い
 
+ふろば
+bathroom
+Furoba
+お風呂場
+
+せんめんじょ
+washroom
+Senmenjo
+洗面所
+
 けしょうしつ
 Toilet / Restroom
 Keshoushitsu
@@ -12605,11 +11817,6 @@ business card
 meishi
 名刺
 
-〜でございます
-polite form of "desu"
--de gozaimasu
-〜でございます
-
 ロサンゼルス
 Los Angeles
 rosanzerusu
@@ -12674,6 +11881,26 @@ Zuibun
 in total
 zenbude
 全部で
+
+ぜんぶ
+all
+zenbu
+全部
+
+じゅんび
+preparation
+junbi
+準備
+
+そなえます
+prepare (to provide / set up)
+Sonaemasu
+備えます
+
+そなわります
+be equipped with, be furnished, be endowed with
+Sonawarimasu
+備わります
 
 `;
 
@@ -12980,6 +12207,31 @@ graduate student
 Daigakuinsee
 大学院生
 
+〜ねんせい
+...year student
+...nensee
+〜年生
+
+ろうじん
+old age, old person
+Roujin
+老人
+
+せいねん
+youth
+Seinen
+青年
+
+りこんします
+get divorced
+Rikonshimasu
+離婚します
+
+さいこんします
+remarry
+Saikonshimasu
+再婚します
+
 `;
 
 allUltimateWords["Study - Hard"] = ``;
@@ -13210,6 +12462,111 @@ calling off, cancelling, suspension
 Chuushi
 中止
 
+けいさんします
+calculate
+Keisanshimasu
+計算します
+
+とじます
+staple
+Tojimasu
+綴じます
+
+ひきます
+pull
+hikimasu
+引きます
+
+ひきます
+play (a string instrument or the piano)
+hikimasu
+弾きます
+
+ひきます
+run over
+Hikimasu
+ひきます
+
+はねます
+hit
+Hanemasu
+はねます
+
+れんらくします
+contact
+Renrakushimasu
+連絡します
+
+しょうたいします
+invite
+Shoutaishimasu
+招待します
+
+かざります
+display, decorate
+Kazarimasu
+飾ります
+
+きざみます
+chop, mince
+Kizamimasu
+刻みます
+
+せいりします
+put (things) in order, tidy up
+Seiri shimasu
+整理します
+
+はります
+put up, post, paste
+Harimasu
+はります
+
+さします
+point
+Sashimasu
+指します
+
+よみます
+read
+yomimasu
+読みます
+
+すいます
+smoke
+suimasu
+吸います
+
+かいます
+buy
+kaimasu
+買います
+
+かいます
+keep (a pet), raise (an animal)
+Kaimasu
+飼います
+
+つかいます
+use
+tsukaimasu
+使えます・使います
+
+おします
+push, press
+oshimasu
+押します
+
+いけばなをします
+practice flower arrangement / do ikebana
+Ikebana o shimasu
+生け花をします
+
+しつもんします
+ask a question
+Shitsumonshimasu
+質問します
+
 `;
 
 allUltimateWords["Tadoushi - Hard"] = ``;
@@ -13325,6 +12682,66 @@ pay attention to, notice, focus on
 Chuumoku shimasu
 注目します
 
+うんどうします
+take exercise
+Undoushimasu
+運動します
+
+とじます
+staple
+Tojimasu
+綴じます
+
+ひっこしします
+to move (to another place to live), relocate
+hikkoshi shimasu
+引っ越しします
+
+しょうとつします
+crash
+Shoutotsu shimasu
+衝突します
+
+ついとつします
+crash into the rear of a car
+Tsuitotsu shimasu
+追突します
+
+ついらくします
+fall, crash
+Tsuiraku shimasu
+墜落します
+
+れんらくします
+contact
+Renrakushimasu
+連絡します
+
+そうたいします
+leave [work or school] earlier than usual
+Soutai shimasu
+早退します
+
+きんちょうします
+to get nervous
+Kinchoushimashu
+緊張します
+
+すみます
+to live, to reside
+sumimasu
+住みます
+
+およぎます
+swim
+oyogimasu
+泳ぎます
+
+[しつもんに～] こたえます
+answer [a question]
+[shitsumon ni~] Kotaemasu
+[質問に～] 答えます
+
 `;
 
 allUltimateWords["Jidoushi - Hard"] = ``;
@@ -13439,6 +12856,16 @@ Shimemasu
 [a door] close, shut
 [doa ga~] Shimarimasu
 [ドアが～] 閉まります
+
+しまいます
+put things in their proper place
+Shimaimasu
+しまいます
+
+しまります
+close, be closed, be shut (in the sense of closing)
+Shimarimasu
+閉まります
 
 だします
 put out, take out, hand in, send, to submit
@@ -13590,16 +13017,6 @@ be useful
 yakunitachimasu
 役に立ちます
 
-つかわれます
-be used / be employed
-Tsukawaremasu
-使われます
-
-つかいます
-use
-tsukaimasu
-使えます・使います
-
 つくります
 make, produce
 tsukurimasu
@@ -13660,6 +13077,236 @@ cross
 watarimasu
 渡ります
 
+ひえます
+grow cold / cool down
+Hiemasu
+冷えます
+
+ひやします
+cool
+Hiyashimasu
+冷やします
+
+あてます
+hit / guess right / win (a prize)
+Atemasu
+当てます
+
+[たからくじが～] あたります
+win [a lottery]
+[takarakuji ga~] Atarimasu
+[宝くじが～] 当たります
+
+はしらせます
+make run / drive (a vehicle)
+Hashirasemasu
+走らせます
+
+[みちを～] ハしります
+run, drive [along a road]
+[michi o~] Hashirimasu
+[道を～] 走ります
+
+にがします
+let escape / set free
+Nigashimasu
+逃がします
+
+にげます
+run away
+Nigemasu
+逃げます
+
+そなわります
+be equipped with, be furnished, be endowed with
+Sonawarimasu
+備わります
+
+そなえます
+prepare (to provide / set up)
+Sonaemasu
+備えます
+
+かたづきます
+be tidied up / be put in order
+Katadukimasu
+片付きます
+
+かたづけます
+tidy up / put in order
+Katadukemasu
+片付けます
+
+ならべます
+line up / arrange
+Narabemasu
+並べます
+
+ならびます
+stand in a line / be lined up
+Narabimasu
+並びます
+
+そのままになります
+remain as it is, be left unchanged
+Sono mama ni narimasu
+そのままになります
+
+そのままに します
+leave things as they are
+Sonomama ni shimasu
+そのままに します
+
+もどります
+return, go back, come back
+Modorimasu
+戻ります
+
+もどします
+return, put ~ back
+Modoshimasu
+戻します
+
+まとまります
+be put in order, be settled, come together
+Matomarimasu
+纏まります
+
+まとめます
+put ~ together, put ~ in shape, sum up
+Matomemasu
+まとめます
+
+[いすが～] こわれます
+[a chair] break
+[isu ga~] Kowaremasu
+[椅子が～] 壊れます
+
+こわします
+break / destroy
+Kowashimasu
+壊します
+
+[コップが～] われます
+[a glass] break, smash
+[koppu ga~] Waremasu
+[コップが～] 割れます
+
+わります
+break, smash, crack
+Warimasu
+割ります
+
+[きが～] おれます
+[a tree] break, snap
+[ki ga~] Oremasu
+[木が～] 折れます
+
+おります
+break, snap, fold
+Orimasu
+折ります
+
+[かみが～] やぶれます
+[the paper] tear
+[kami ga~] Yaburemasu
+[紙が～] 破れます
+
+やぶります
+tear, rip
+Yaburimasu
+破ります
+
+[ふくが～] よごれます
+[the clothes] get dirty
+[fuku ga~] Yogoremasu
+[服が～] 汚れます
+
+よごします
+make dirty, soil, stain
+Yogoshimasu
+汚します
+
+[～へ] むかいます
+head for
+[~ e] Mukaimasu
+[～へ] 向かいます
+
+むけます
+turn toward, point at, direct toward
+Mukemasu
+向けます
+
+つかれます
+get tired (when expressing the condition of being tired, つかれました is used)
+tsukaremasu
+疲れます
+
+つからします
+tire out, exhaust
+Tsukarashimasu
+疲らします
+
+たちます
+be built, be erected
+Tachimasu
+建ちます
+
+たてます
+build
+Tatemasu
+建てます
+
+けいかくがたちます
+a plan is made, a plan is formulated
+Keikaku ga Tachimasu
+計画が立ちます
+
+けいかくをたてます
+make a plan
+Keikaku o Tatemasu
+計画を立てます
+
+おそわります
+be taught, learn (from someone)
+Osowarimasu
+教わります
+
+おしえます
+teach
+oshiemasu
+教えます
+
+おります
+come down, go down
+Orimasu
+下ります
+
+おろします
+put down, lower
+Oroshimasu
+下ろします、降ろします
+
+すぎます
+pass, elapse
+Sugimasu
+過ぎます
+
+すごします
+spend [time], pass [time]
+Sugoshimasu
+過ごします
+
+しにます
+die
+Shinimasu
+死にます
+
+ころします
+kill
+Koroshimasu
+殺します
+
 `;
 
 allUltimateWords["Pair - Hard"] = ``;
@@ -13690,11 +13337,41 @@ put
 okimasu
 置きます
 
+ひやします
+cool
+Hiyashimasu
+冷やします
+
+さします
+point
+Sashimasu
+指します
+
+よごします
+make dirty, soil, stain
+Yogoshimasu
+汚します
+
+おします
+push, press
+oshimasu
+押します
+
+おろします
+put down, lower
+Oroshimasu
+下ろします、降ろします
+
 `;
 
 allUltimateWords["G1 - Hard"] = ``;
 
 allUltimateWords["Tsukemasu Close"] = `
+つけもの
+pickles
+Tsukemono
+漬物
+
 つけます
 turn on (light / appliance)
 Tsukemasu
@@ -13740,15 +13417,15 @@ Tsukemasu
 [poketto ga~] Tsukimasu
 [ポケットが～] 付きます
 
-きが つきます
-notice / realize
-Ki ga tsukimasu
-気がつきます
-
 きを つけます
 pay attention / be careful
 Ki o tsukemasu
 気をつけます
+
+きが つきます
+notice / realize
+Ki ga tsukimasu
+気がつきます
 
 [まるを～] つけます
 draw [a circle], mark [with a circle], to draw, to add, to mark
@@ -13774,6 +13451,11 @@ Mitsukemasu
 be found
 Mitsukarimasu
 見つかります
+
+さがします
+look for, search
+Sagashimasu
+探します、捜します
 
 [きょうしつを～] ひらきます
 set up [a class], open, hold
@@ -13814,11 +13496,6 @@ Shimemasu
 staple
 Tojimasu
 綴じます
-
-さがします
-look for, search
-Sagashimasu
-探します、捜します
 
 `;
 
@@ -13909,11 +13586,6 @@ Gakuchou
 [school] head teacher, principal
 Kouchou
 校長
-
-とうどり
-[bank] president
-Toudori
-頭取
 
 しょちょう
 officer in charge
@@ -14051,7 +13723,7 @@ tsukaimasu
 使えます・使います
 
 つかわれます
-be used / be employed
+be used / be employed (this is passive form)
 Tsukawaremasu
 使われます
 
@@ -14150,11 +13822,6 @@ Imperial Palace
 Koukyo
 皇居
 
-おふりこみ
-payment
-Ofurikomi
-お振り込み
-
 れんきゅう
 consecutive holidays
 Renkyuu
@@ -14214,6 +13881,26 @@ hiruyasumi
 earth
 Chikyuu
 地球
+
+ちく...ねん
+... years old (years since construction)
+Chiku...nen
+築...年
+
+ちく 3ねん
+3 years old (built 3 years ago)
+Chiku san-nen
+築 3年
+
+けんちくか
+architect
+Kenchikuka
+建築家
+
+けんちくがく
+architecture
+Kenchikugaku
+建築学
 
 きゅうり
 cucumber
@@ -14290,6 +13977,11 @@ Rapid
 kyuukou
 急行
 
+とくに
+especially
+tokuni
+特に
+
 たいせつ（な）
 important, precious
 taisetsu na
@@ -14330,15 +14022,40 @@ population
 jinkou
 人口
 
+こうかんします
+to exchange
+Koukanshimasu
+交換します
+
 とりかえます
 exchange
 Torikaemasu
 取り替えます
 
-こうかんします
-to exchange
-Koukanshimasu
-交換します
+おふりかえ
+transfer
+Ofurikae
+お振替
+
+おふりこみ
+payment
+Ofurikomi
+お振り込み
+
+おあずけいれ
+deposit
+Oazukeire
+お預け入れ
+
+つうちょうきにゅう
+updating your passbook
+Tsuuchoukinyuu
+通帳記入
+
+ざんだかしょうかい
+balance inquiry
+Zandakashoukai
+残高照会
 
 こうばん
 police box
@@ -14520,6 +14237,11 @@ alcohol, Japanese rice wine
 (o)sake
 （お）酒
 
+さけ
+salmon
+sake
+鮭
+
 みせ
 store, shop
 mise
@@ -14560,6 +14282,11 @@ already
 mou
 もう
 
+たま
+ball
+Tama
+玉
+
 みずたま
 polka-dot
 Mizutama
@@ -14573,7 +14300,7 @@ Otama
 しゃもじ
 rice paddle
 Shamoji
-しゃもじ
+杓文字
 
 こんど
 next time, another time
@@ -14634,6 +14361,21 @@ Riyuu
 use
 Riyoushimasu
 利用します
+
+ちょうりし
+cook
+Chourishi
+調理師
+
+びようし
+beautician
+Biyoushi
+美容師
+
+びよういん
+Beauty parlor
+Biyouin
+美容院
 
 りようし
 barber
@@ -14845,11 +14587,6 @@ Mitsukarimasu
 [kagi ga~] Mitsukarimasu
 [かぎが～] 見つかります
 
-〜ねんせい
-...year student
-...nensee
-〜年生
-
 `;
 
 allUltimateWords["Ryou Hair Mitsu - Hard"] = ``;
@@ -14989,6 +14726,11 @@ Mukemasu
 be known / become known
 Shiraremasu
 知られます
+
+しります
+get to know
+shirimasu
+知ります
 
 いそぎます
 hurry
@@ -15576,6 +15318,16 @@ Shimemasu
 [doa ga~] Shimarimasu
 [ドアが～] 閉まります
 
+しまいます
+put things in their proper place
+Shimaimasu
+しまいます
+
+しまります
+close, be closed, be shut (in the sense of closing)
+Shimarimasu
+閉まります
+
 でます
 come out / exit
 Demasu
@@ -15742,7 +15494,7 @@ participate [in the game]
 [試合に～] 出ます
 
 でます
-leave / attend
+(1) to appear; (2) to attend (3) to exit
 demasu
 出ます
 
@@ -16041,11 +15793,6 @@ use
 tsukaimasu
 使えます・使います
 
-つかわれます
-be used / be employed
-Tsukawaremasu
-使われます
-
 つくります
 make, produce
 tsukurimasu
@@ -16160,6 +15907,396 @@ Chuushi
 pay attention to, notice, focus on
 Chuumoku shimasu
 注目します
+
+けいさんします
+calculate
+Keisanshimasu
+計算します
+
+りゅうがくします
+study abroad
+ryuugaku shimasu
+留学します
+
+うんどうします
+take exercise
+Undoushimasu
+運動します
+
+ひやします
+cool
+Hiyashimasu
+冷やします
+
+ひえます
+grow cold / cool down
+Hiemasu
+冷えます
+
+にげます
+run away
+Nigemasu
+逃げます
+
+はしらせます
+make run / drive (a vehicle)
+Hashirasemasu
+走らせます
+
+[みちを～] ハしります
+run, drive [along a road]
+[michi o~] Hashirimasu
+[道を～] 走ります
+
+にがします
+let escape / set free
+Nigashimasu
+逃がします
+
+[たからくじが～] あたります
+win [a lottery]
+[takarakuji ga~] Atarimasu
+[宝くじが～] 当たります
+
+あてます
+hit / guess right / win (a prize)
+Atemasu
+当てます
+
+れんらくします
+contact
+Renrakushimasu
+連絡します
+
+ひっこしします
+to move (to another place to live), relocate
+hikkoshi shimasu
+引っ越しします
+
+ひきます
+pull
+hikimasu
+引きます
+
+ひきます
+play (a string instrument or the piano)
+hikimasu
+弾きます
+
+ひきます
+run over
+Hikimasu
+ひきます
+
+はねます
+hit
+Hanemasu
+はねます
+
+しょうとつします
+crash
+Shoutotsu shimasu
+衝突します
+
+ついとつします
+crash into the rear of a car
+Tsuitotsu shimasu
+追突します
+
+ついらくします
+fall, crash
+Tsuiraku shimasu
+墜落します
+
+あんないします
+show around, show(lead) the way
+annai shimasu
+案内します
+
+しょうかいします
+introduce
+shoukai shimasu
+紹介します
+
+しょうたいします
+invite
+Shoutaishimasu
+招待します
+
+そうたいします
+leave [work or school] earlier than usual
+Soutai shimasu
+早退します
+
+そなえます
+prepare (to provide / set up)
+Sonaemasu
+備えます
+
+そなわります
+be equipped with, be furnished, be endowed with
+Sonawarimasu
+備わります
+
+きんちょうします
+to get nervous
+Kinchoushimashu
+緊張します
+
+かたづけます
+tidy up / put in order
+Katadukemasu
+片付けます
+
+かたづきます
+be tidied up / be put in order
+Katadukimasu
+片付きます
+
+ならびます
+stand in a line / be lined up
+Narabimasu
+並びます
+
+ならべます
+line up / arrange
+Narabemasu
+並べます
+
+かざります
+display, decorate
+Kazarimasu
+飾ります
+
+きざみます
+chop, mince
+Kizamimasu
+刻みます
+
+せいりします
+put (things) in order, tidy up
+Seiri shimasu
+整理します
+
+そのままに します
+leave things as they are
+Sonomama ni shimasu
+そのままに します
+
+そのままになります
+remain as it is, be left unchanged
+Sono mama ni narimasu
+そのままになります
+
+もどします
+return, put ~ back
+Modoshimasu
+戻します
+
+もどります
+return, go back, come back
+Modorimasu
+戻ります
+
+まとめます
+put ~ together, put ~ in shape, sum up
+Matomemasu
+まとめます
+
+まとまります
+be put in order, be settled, come together
+Matomarimasu
+纏まります
+
+はります
+put up, post, paste
+Harimasu
+はります
+
+こわします
+break / destroy
+Kowashimasu
+壊します
+
+[いすが～] こわれます
+[a chair] break
+[isu ga~] Kowaremasu
+[椅子が～] 壊れます
+
+わります
+break, smash, crack
+Warimasu
+割ります
+
+[コップが～] われます
+[a glass] break, smash
+[koppu ga~] Waremasu
+[コップが～] 割れます
+
+おります
+break, snap, fold
+Orimasu
+折ります
+
+[きが～] おれます
+[a tree] break, snap
+[ki ga~] Oremasu
+[木が～] 折れます
+
+[かみが～] やぶれます
+[the paper] tear
+[kami ga~] Yaburemasu
+[紙が～] 破れます
+
+やぶります
+tear, rip
+Yaburimasu
+破ります
+
+よごします
+make dirty, soil, stain
+Yogoshimasu
+汚します
+
+[ふくが～] よごれます
+[the clothes] get dirty
+[fuku ga~] Yogoremasu
+[服が～] 汚れます
+
+さします
+point
+Sashimasu
+指します
+
+よみます
+read
+yomimasu
+読みます
+
+すみます
+to live, to reside
+sumimasu
+住みます
+
+すいます
+smoke
+suimasu
+吸います
+
+かいます
+buy
+kaimasu
+買います
+
+かいます
+keep (a pet), raise (an animal)
+Kaimasu
+飼います
+
+[～へ] むかいます
+head for
+[~ e] Mukaimasu
+[～へ] 向かいます
+
+むけます
+turn toward, point at, direct toward
+Mukemasu
+向けます
+
+つからします
+tire out, exhaust
+Tsukarashimasu
+疲らします
+
+つかれます
+get tired (when expressing the condition of being tired, つかれました is used)
+tsukaremasu
+疲れます
+
+たてます
+build
+Tatemasu
+建てます
+
+たちます
+be built, be erected
+Tachimasu
+建ちます
+
+けいかくがたちます
+a plan is made, a plan is formulated
+Keikaku ga Tachimasu
+計画が立ちます
+
+けいかくをたてます
+make a plan
+Keikaku o Tatemasu
+計画を立てます
+
+およぎます
+swim
+oyogimasu
+泳ぎます
+
+おします
+push, press
+oshimasu
+押します
+
+おしえます
+teach
+oshiemasu
+教えます
+
+おそわります
+be taught, learn (from someone)
+Osowarimasu
+教わります
+
+おります
+come down, go down
+Orimasu
+下ります
+
+おろします
+put down, lower
+Oroshimasu
+下ろします、降ろします
+
+すごします
+spend [time], pass [time]
+Sugoshimasu
+過ごします
+
+すぎます
+pass, elapse
+Sugimasu
+過ぎます
+
+ころします
+kill
+Koroshimasu
+殺します
+
+しにます
+die
+Shinimasu
+死にます
+
+いけばなをします
+practice flower arrangement / do ikebana
+Ikebana o shimasu
+生け花をします
+
+しつもんします
+ask a question
+Shitsumonshimasu
+質問します
+
+[しつもんに～] こたえます
+answer [a question]
+[shitsumon ni~] Kotaemasu
+[質問に～] 答えます
 
 `;
 
@@ -16412,13 +16549,8 @@ participate [in the game]
 [試合に～] 出ます
 
 でます
-leave / attend
+(1) to appear; (2) to attend (3) to exit
 demasu
-出ます
-
-でます
-(1) to appear; (2) to attend (2) to exit
-Demasu
 出ます
 
 だします
@@ -16631,6 +16763,11 @@ attend [a meeting]
 [kaigi ni~] Shussekishimasu
 [会議に～] 出席します
 
+[パーティーに～] さんかします
+attend [a party]
+[paatii ni~] Sankashimasu
+[パーティーに～] 参加します
+
 てんせきこけをしょうぜず
 A rolling stone gathers no moss.
 Tenseki koke o shouzezu
@@ -16725,11 +16862,6 @@ shuushoku
 to get a full-time job (at...)
 Shuushokushimasu
 就職します
-
-[パーティーに～] さんかします
-attend [a party]
-[paatii ni~] Sankashimasu
-[パーティーに～] 参加します
 
 しょくじします
 have a meal, dine
@@ -16958,7 +17090,7 @@ Kaigai
 
 かいがいりょこう
 trip to a foreign country
-Kaigairyokoo
+Kaigairyokou
 海外旅行
 
 がいこく
@@ -17091,6 +17223,16 @@ engineering
 Kougaku
 工学
 
+ひめじじょう
+Himeji Castle
+Himejijou
+姫路城
+
+ちゅうおうく
+Chuo Ward
+chuuouku
+中央区
+
 `;
 
 allUltimateWords["Kaigi Jou - Hard"] = ``;
@@ -17125,6 +17267,16 @@ Kaisha
 locomotive
 Kisha
 汽車
+
+きせん
+steam boat
+Kisen
+汽船
+
+ふうせん
+balloon
+Fuusen
+風船
 
 ~しゃいん
 employee of ～ company
@@ -17200,6 +17352,11 @@ dainingu kicchin
 front door, porch, entrance hall
 Genkan
 玄関
+
+げんきん
+cash
+genkin
+現金
 
 すいぞくかん
 aquarium
@@ -17390,6 +17547,11 @@ Keisatsukan
 police box
 Kouban
 交番
+
+けいかん
+policeman
+Keikan
+警官
 
 まず
 first of all
@@ -17801,10 +17963,40 @@ Kekkon'iwai
 allUltimateWords["Bag Presents - Hard"] = ``;
 
 allUltimateWords["G2"] = `
+にます
+cook, boil
+Nimasu
+煮ます
+
+浴びます［シャワーを ～］
+take [a shower]
+abimasu
+浴びます［シャワーを ～］
+
+とじます
+staple
+Tojimasu
+綴じます
+
 しんじます
 believe, trust
 Shinjimasu
 信じます
+
+います
+exist, be (referring to animate things)
+imasu
+居ます
+
+います［こどもが ～］
+have [a child]
+imasu
+居ます［子供が ～］
+
+います［にほんに ～］
+stay, be [in Japan]
+imasu
+居ます［日本に ～］
 
 [じこが～] おきます
 [an accident] happen
@@ -17816,11 +18008,46 @@ wake up, get up
 Okimasu
 起きます
 
+降ります［でんしゃを ～］
+get off [a train]
+orimasu
+降ります［電車を ～］
+
+借ります
+borrow
+karimasu
+借ります
+
+着ます
+put on (a shirt, etc.)
+kimasu
+着ます
+
+足ります
+be enough, be sufficient
+tarimasu
+足ります
+
+できます
+be able to, can
+dekimasu
+出来ます
+
+見ます
+see, look at, watch
+mimasu
+見ます
+
 `;
 
 allUltimateWords["G2 - Hard"] = ``;
 
 allUltimateWords["Family"] = `
+ちょうなん
+one's eldest son
+Chounan
+長男
+
 かぞく
 family
 kazoku
@@ -17896,6 +18123,36 @@ grandmother (someone else's)
 obaasan
 おばあさん
 
+おじ
+(my) uncle
+Oji
+おじ
+
+おば
+(my) aunt
+Oba
+おば
+
+おじさん
+(someone else's) uncle
+Ojisan
+おじさん
+
+おじさん
+uncle; middle-aged man
+Ojisan
+おじさん
+
+おばさん
+aunt; middle-aged woman
+Obasan
+おばさん
+
+おばさん
+(someone else's) aunt
+Obasan
+おばさん
+
 あに
 (my) elder brother
 ani
@@ -17960,36 +18217,6 @@ Futago
 grandchild
 Mago
 孫
-
-おじ
-(my) uncle
-Oji
-おじ
-
-おば
-(my) aunt
-Oba
-おば
-
-おじさん
-(someone else's) uncle
-Ojisan
-おじさん
-
-おじさん
-uncle; middle-aged man
-Ojisan
-おじさん
-
-おばさん
-aunt; middle-aged woman
-Obasan
-おばさん
-
-おばさん
-(someone else's) aunt
-Obasan
-おばさん
 
 こどものひ
 Children's Day
@@ -18100,6 +18327,26 @@ otoko no ko
 girl
 onna no ko
 女の子
+
+むすこ
+(my) son
+Musuko
+息子
+
+むすこさん
+(someone else's) son
+Musukosan
+息子さん
+
+むすめ
+(my) daughter
+Musume
+娘
+
+むすめさん
+(someone else's) daughter
+Musumesan
+娘さん
 
 `;
 
@@ -18261,11 +18508,6 @@ often, frequently, well
 Yoku
 良く・よく
 
-よく
-often, frequently, well
-Yoku
-良く・よく
-
 ときどき
 sometimes
 tokidoki
@@ -18361,16 +18603,6 @@ to feel sick, feel ill
 Kibun ga Warui
 気分が悪い
 
-つごうがいい
-convenient (concerning time)
-Tsugou ga ii
-都合がいい
-
-つごうがわるい
-inconvenient (concerning time), to have a scheduling conflict
-Tsugou ga warui
-都合が悪い
-
 きもちがいい
 pleasant, agreeable
 Kimochi ga ii
@@ -18390,6 +18622,21 @@ choushi ga ii
 be in a bad condition
 choushi ga warui
 調子が悪い
+
+ちょうし
+condition, state of health
+choushi
+調子
+
+つごうがいい
+convenient (concerning time)
+Tsugou ga ii
+都合がいい
+
+つごうがわるい
+inconvenient (concerning time), to have a scheduling conflict
+Tsugou ga warui
+都合が悪い
 
 （コーヒーが）いい
 prefer (coffee)
@@ -18435,6 +18682,16 @@ few (people), a little
 dark
 kurai
 暗い
+
+かるい
+light (adjective)
+karui
+軽い
+
+からい
+hot and spicy; salty
+Karai
+辛い
 
 ちいさい
 small, little
@@ -18521,6 +18778,16 @@ great-looking
 Kakkooii
 かっこいい
 
+ひやします
+cool
+Hiyashimasu
+冷やします
+
+ひえます
+grow cold / cool down
+Hiemasu
+冷えます
+
 すばらしい
 marvelous, wonderful
 Subarashii
@@ -18530,6 +18797,11 @@ Subarashii
 glad, happy
 Ureshii
 うれしい
+
+しあわせ [な]
+happy (lasting happiness)
+Shiawase [na]
+幸せ [な]
 
 うつくしい
 beautiful
@@ -18561,11 +18833,6 @@ strict, hard, severe
 Kibishii
 厳しい
 
-かるい
-light (adjective)
-karui
-軽い
-
 つよい
 strong
 tsuyoi
@@ -18595,11 +18862,6 @@ Osoi
 to be late (for ...)
 Osokunaru
 遅くなる
-
-ひやします
-cool
-Hiyashimasu
-冷やします
 
 `;
 
@@ -18651,16 +18913,36 @@ in a critical condition
 Kitoku
 危篤
 
+きんちょうします
+become tense, be strained
+Kinchou shimasu
+緊張します
+
+きちょうひん
+Valuables
+Kichouhin
+貴重品
+
+そうさ
+operation
+Sousa
+操作
+
+ちょうさ
+investigation, survey
+Chousa
+調査
+
+ばんりのちょうじょう
+the Great Wall of China
+banri no choujou
+万里の長城
+
 `;
 
 allUltimateWords["Box - Hard"] = ``;
 
 allUltimateWords["Single Letter"] = `
-き
-tree, wood
-ki
-木
-
 え
 picture, drawing, painting
 e
@@ -18676,16 +18958,81 @@ figure, drawing
 Zu
 図
 
+き
+tree, wood
+ki
+木
+
 ひ
 fire, heating
 Hi
 火
+
+い
+stomach
+I
+胃
 
 `;
 
 allUltimateWords["Single Letter - Hard"] = ``;
 
 allUltimateWords["Temp"] = `
+スパイスコーナー
+spice corner
+supaisu koonaa
+スパイスコーナー
+
+コーナー
+corner, section
+koonaa
+コーナー
+
+すみ
+Corner (interior)
+Sumi
+隅
+
+かど
+corner
+kado
+角
+
+カード
+(credit) card
+kaado
+カード
+
+キャッシュカード
+cash card, ATM Card
+kyasshu kaado
+キャッシュカード
+
+かどう
+flower arranging
+Kadou
+華道
+
+いけ
+pond
+Ike
+池
+
+いけばな
+flower arrangement
+ikebana
+生け花
+
+いけばなをします
+practice flower arrangement / do ikebana
+Ikebana o shimasu
+生け花をします
+
+もみじ
+maple, red leaves of autumn
+momiji
+紅葉
+
 こと
 thing, matter (intangible)
 koto
@@ -18705,16 +19052,6 @@ aida
 mandarin orange
 mikan
 蜜柑
-
-ナンプラー
-nam pla
-nanpuraa
-ナンプラー
-
-コーナー
-corner, section
-koonaa
-コーナー
 
 いちばん した
 the bottom
@@ -18766,26 +19103,6 @@ for the first time
 hajimete
 初めて
 
-いけ
-pond
-Ike
-池
-
-いけばな
-flower arrangement
-ikebana
-生け花
-
-いけばなをします
-practice flower arrangement / do ikebana
-Ikebana o shimasu
-生け花をします
-
-もみじ
-maple, red leaves of autumn
-momiji
-紅葉
-
 [お] まつり
 festival
 [o] matsuri
@@ -18795,16 +19112,6 @@ festival
 by far, the whole time, all the time, for a long time
 zutto
 ずっと
-
-つかれました
-I'm tired.
-tsukaremashita
-疲れました
-
-レモン
-lemon
-remon
-レモン
 
 ほしい
 to want, want (something)
@@ -18841,25 +19148,25 @@ salt
 shio
 塩
 
-ちず
-map
-chizu
-地図
-
 さとう
 sugar
 satou
 砂糖
 
+さどう
+tea ceremony
+sadou
+茶道
+
+ちず
+map
+chizu
+地図
+
 よみかた
 how to read, way of reading
 yomikata
 読み方
-
-とくに
-especially
-tokuni
-特に
 
 あたま
 head, brain
@@ -18880,11 +19187,6 @@ kao
 green, greenery
 midori
 緑
-
-キャッシュカード
-cash card, ATM Card
-kyasshu kaado
-キャッシュカード
 
 つぎに
 next, as a next step
@@ -18961,6 +19263,21 @@ question, problem, trouble, practice question
 mondai
 問題
 
+しつもん
+question
+shitsumon
+質問
+
+しつもんします
+ask a question
+Shitsumonshimasu
+質問します
+
+[しつもんに～] こたえます
+answer [a question]
+[shitsumon ni~] Kotaemasu
+[質問に～] 答えます
+
 あぶない
 dangerous
 abunai
@@ -19001,16 +19318,6 @@ underwear
 shitagi
 下着
 
-こくさい~
-international~
-kokusai
-国際〜
-
-げんきん
-cash
-genkin
-現金
-
 うま
 horse
 uma
@@ -19020,11 +19327,6 @@ uma
 day, date
 hi
 日
-
-さどう
-tea ceremony
-sadou
-茶道
 
 パチンコ
 Japanese pinball game
@@ -19076,11 +19378,6 @@ word, language
 kotoba
 言葉
 
-きっと
-surely, no doubt
-kitto
-きっと
-
 ゆめ
 dream
 yume
@@ -19096,20 +19393,10 @@ side job, part-time job
 arubaito
 アルバイト
 
-ふとん
-Japanese-style mattress and quilt
-futon
-布団
-
 ぼうし
 hat, cap
 boushi
 帽子
-
-おしいれ
-Japanese-style closet
-oshiire
-押し入れ
 
 しんごう
 traffic light
@@ -19120,11 +19407,6 @@ shingou
 break down, malfunction
 koshou
 故障
-
-たてもの
-building
-tatemono
-建物
 
 おと
 sound
@@ -19166,6 +19448,11 @@ tenkin
 allUltimateWords["Temp - Hard"] = ``;
 
 allUltimateWords["Shitsu"] = `
+おしいれ
+Japanese-style closet
+oshiire
+押し入れ
+
 わしつ
 Japanese-style room
 washitsu
@@ -19180,6 +19467,11 @@ Shinshitsu
 nervous
 Shinkeishitsu [na]
 神経質 [な]
+
+きんちょうします
+to get nervous
+Kinchoushimashu
+緊張します
 
 せいしつ
 nature
@@ -19226,9 +19518,9 @@ Taiwan
 Taiwan
 台湾
 
-ができます
+が できます
 know, can play
-Gadekimasu
+Ga dekimasu
 が出来ます
 
 コーチ
@@ -19260,11 +19552,6 @@ Kitchin
 is, there is, there are
 Garimasu
 があります
-
-ひっこします
-am going to move, is going to move, move
-Hikkoshimasu
-引越しします・引っ越します
 
 カフェ
 cafe
@@ -19366,11 +19653,6 @@ do ... like
 Hasukidesuka
 は好きですか
 
-あまい
-sweet
-Amai
-甘い
-
 すこし
 a bit, few, some
 Sukoshi
@@ -19421,11 +19703,6 @@ break
 Yasumi
 休み
 
-なつ
-summer
-Natsu
-夏
-
 うみにいきます
 go to the sea, go to the beach, go to the ocean
 Uminiikimasu
@@ -19451,14 +19728,9 @@ approximately
 Gurai
 位・ぐらい
 
-はやい
-fast, early, quick
-Hayai
-早い・速い
-
 つぎの
 next
-Tsuginik
+Tsugi no
 次の
 
 しぶや
@@ -19473,7 +19745,7 @@ Juuni
 
 シャワーをあびます
 take a shower
-Shawaaworabimasu
+Shawaa o abimasu
 シャワーを浴びます
 
 ヨガ
@@ -19656,40 +19928,15 @@ occasionally
 Tokidoki
 時々
 
-ざっし
-magazine
-Zasshi
-雑誌
-
-よく
-often, frequently, well
-Yoku
-良く・よく
-
 を
 through, with, for
 Wo
 を
 
-しずか [な]
-quiet
-Shizuka [na]
-静か [な]
-
-きれい [な]
-beautiful, pretty, clean
-Kirei [na]
-綺麗 [な]
-
 まち
 town
 Machi
 町
-
-とても
-very
-Totemo
-とても
 
 とし
 city
@@ -19745,11 +19992,6 @@ Sumaho
 thirty
 Han
 半
-
-いち
-one
-Ichi
-一
 
 あかるい
 bright, cheerful, well-lit
@@ -19970,11 +20212,6 @@ hamu
 potato
 jagaimo
 馬鈴薯
-
-だいこん
-Japanese radish / mooli
-daikon
-大根
 
 むらさき
 purple
@@ -20321,11 +20558,6 @@ fishmonger's, fish store
 Sakanaya
 魚屋
 
-きょうかい
-Christian church
-Kyoukai
-教会
-
 やおや
 greengrocer's, fruit and vegetable store
 Yaoya
@@ -20346,35 +20578,10 @@ platform
 [Puratto]hoomu
 ホーム
 
-［とうきょう］いき
-for [TOKYO]
-[Toukyou] iki
-［東京］行き
-
 えき
 Station
 Eki
 駅
-
-ひがしぐち
-east exit
-Higashiguchi
-東口
-
-にしぐち
-west exit
-Nishiguchi
-西口
-
-みなみぐち
-south exit
-Minamiguchi
-南口
-
-きたぐち
-north exit
-Kitaguchi
-北口
 
 コインロッカー
 coin locker
@@ -20596,11 +20803,6 @@ Manga
 allUltimateWords["Temp2 - Hard"] = ``;
 
 allUltimateWords["Rod"] = `
-さいこんします
-remarry
-Saikonshimasu
-再婚します
-
 ぶんぼうぐ
 stationery
 bunbougu
@@ -20621,150 +20823,10 @@ time signal
 jihou
 時報
 
-ちゅうおうく
-Chuo Ward
-chuuouku
-中央区
-
 ごう
 apartment number
 gou
 号
-
-けんぽうきねんび
-Constitution Memorial Day
-kenpou kinenbi
-憲法記念日
-
-けんこくきねんのひ
-National Foundation Day
-kenkoku kinen no hi
-建国記念の日
-
-けいろうのひ
-Respect-for-the-Aged Day
-keirou no hi
-敬老の日
-
-きんろうかんしゃのひ
-Labour Thanksgiving Day
-kinrou kansha no hi
-勤労感謝の日
-
-しゅんぶんのひ
-Vernal Equinox Day
-shunbun no hi
-春分の日
-
-しゅうぶんのひ
-Autumnal Equinox Day
-shuubun no hi
-秋分の日
-
-てんのうたんじょうび
-The Emperor's Birthday
-tennou tanjoubi
-天皇誕生日
-
-せいじんのひ
-Coming-of-Age Day
-seijin no hi
-成人の日
-
-いちがつのだいにげつようび
-2nd Monday of January
-ichigatsu no dai-ni getsuyoubi
-1月の第2月曜日
-
-ぶんかのひ
-Culture Day
-bunka no hi
-文化の日
-
-さけ
-salmon
-sake
-鮭
-
-はくさい
-Chinese cabbage
-hakusai
-白菜
-
-ほうれんそう
-spinach
-hourensou
-ほうれん草
-
-ぶどう
-grape
-budou
-葡萄
-
-なし
-Japanese pear
-nashi
-梨
-
-かき
-persimmon
-kaki
-柿
-
-いわし
-sardine
-iwashi
-鰯
-
-さば
-mackerel
-saba
-鯖
-
-さんま
-mackerel pike
-sanma
-秋刀魚
-
-たい
-sea bream
-tai
-鯛
-
-たら
-cod
-tara
-鱈
-
-えび
-lobster / shrimp
-ebi
-海老
-
-かに
-crab
-kani
-蟹
-
-いか
-cuttlefish / squid
-ika
-烏賊
-
-かい
-shellfish
-kai
-貝
-
-なす
-egg plant / aubergine
-nasu
-茄子
-
-まめ
-beans / peas
-mame
-豆
 
 みんよう
 folk
@@ -20786,35 +20848,15 @@ traditional Japanese popular songs
 Enka
 演歌
 
-ふろば
-bathroom
-Furoba
-お風呂場
+かんりひ
+Maintenance fee
+Kanrihi
+管理費
 
-せんめんじょ
-washroom
-Senmenjo
-洗面所
-
-やさいいため
-sautéed vegetables
-Yasai itame
-野菜炒め
-
-つけもの
-pickles
-Tsukemono
-漬物
-
-ひめじじょう
-Himeji Castle
-Himejijou
-姫路城
-
-まつりとめいしょ
-Festivals and places of note
-matsuri to meisho
-祭りと名所
+かんりにん
+janitor / caretaker
+Kanrinin
+管理人
 
 にゅうこくかんりきょく
 immigration bureau
@@ -20841,6 +20883,11 @@ arriving at ～
 ～chaku
 ～着
 
+いっぽうつうこう
+One Way
+Ippoutsuukou
+一方通行
+
 かたみち
 one way
 Katamichi
@@ -20850,46 +20897,6 @@ Katamichi
 return/round trip
 Oufuku
 往復
-
-ちょうりし
-cook
-Chourishi
-調理師
-
-びようし
-beautician
-Biyoushi
-美容師
-
-がか
-painter
-Gaka
-画家
-
-はいゆう
-actor
-Haiyuu
-俳優
-
-つうちょうきにゅう
-updating your passbook
-Tsuuchoukinyuu
-通帳記入
-
-ざんだかしょうかい
-balance inquiry
-Zandakashoukai
-残高照会
-
-おあずけいれ
-deposit
-Oazukeire
-お預け入れ
-
-おふりかえ
-transfer
-Ofurikae
-お振替
 
 もうちょう
 appendicitis
@@ -20906,15 +20913,15 @@ feel sick, nauseous
 Hakike ga shimasu
 吐き気が します
 
-さむけが します
-feel a chill
-Samuke ga shimasu
-寒気が します
-
 めまいが します
 feel dizzy
 Memai ga shimasu
 めまいが します
+
+さむけが します
+feel a chill
+Samuke ga shimasu
+寒気が します
 
 げりを します
 have diarrhoea
@@ -21016,10 +21023,10 @@ chin, jaw
 Ago
 顎
 
-ける
+けます
 kick
-Keru
-蹴る
+Kemasu
+蹴ます
 
 いご・しょうぎ
 go, shogi
@@ -21036,50 +21043,10 @@ Traditional culture and entertainment
 dentou bunka / goraku
 伝統文化・娯楽
 
-しょどう
-calligraphy
-Shodou
-書道
-
 とどうふけん
 prefecture (all 47 prefectures)
 Todoufuken
 都道府県
-
-どうろ
-Roads / Streets
-douro
-道路
-
-ほどう
-pavement, sidewalk
-Hodou
-歩道
-
-しゃどう
-road
-Shadou
-車道
-
-こうそくどうろ
-motorway, expressway
-Kousokudouro
-高速道路
-
-とおり
-street
-Toori
-通り
-
-ほどうきょう
-pedestrian bridge
-Hodoukyou
-歩道橋
-
-いっぽうつうこう
-One Way
-Ippoutsuukou
-一方通行
 
 しんにゅうきんし
 No Entry
@@ -21096,30 +21063,145 @@ Life / A person's lifetime
 hito no isshou
 人の一生
 
-せいねん
-youth
-Seinen
-青年
-
-ろうじん
-old age, old person
-Roujin
-老人
-
-りこんします
-get divorced
-Rikonshimasu
-離婚します
-
 もよおしもの かいじょう
 event hall
 moyooshimono kaijou
 催し物会場
 
-びよういん
-Beauty parlor
-Biyouin
-美容院
+やさいいため
+sautéed vegetables
+Yasai itame
+野菜炒め
+
+はくさい
+Chinese cabbage
+hakusai
+白菜
+
+ほうれんそう
+spinach
+hourensou
+ほうれん草
+
+ぶどう
+grape
+budou
+葡萄
+
+なし
+Japanese pear
+nashi
+梨
+
+かき
+persimmon
+kaki
+柿
+
+いわし
+sardine
+iwashi
+鰯
+
+さば
+mackerel
+saba
+鯖
+
+さんま
+mackerel pike
+sanma
+秋刀魚
+
+たい
+sea bream
+tai
+鯛
+
+たら
+cod
+tara
+鱈
+
+えび
+lobster / shrimp
+ebi
+海老
+
+かに
+crab
+kani
+蟹
+
+いか
+cuttlefish / squid
+ika
+烏賊
+
+かい
+shellfish
+kai
+貝
+
+なす
+egg plant / aubergine
+nasu
+茄子
+
+まめ
+beans / peas
+mame
+豆
+
+けんぽうきねんび
+Constitution Memorial Day
+kenpou kinenbi
+憲法記念日
+
+けんこくきねんのひ
+National Foundation Day
+kenkoku kinen no hi
+建国記念の日
+
+けいろうのひ
+Respect-for-the-Aged Day
+keirou no hi
+敬老の日
+
+きんろうかんしゃのひ
+Labour Thanksgiving Day
+kinrou kansha no hi
+勤労感謝の日
+
+しゅんぶんのひ
+Vernal Equinox Day
+shunbun no hi
+春分の日
+
+しゅうぶんのひ
+Autumnal Equinox Day
+shuubun no hi
+秋分の日
+
+てんのうたんじょうび
+The Emperor's Birthday
+tennou tanjoubi
+天皇誕生日
+
+せいじんのひ
+Coming-of-Age Day
+seijin no hi
+成人の日
+
+いちがつのだいにげつようび
+2nd Monday of January
+ichigatsu no dai-ni getsuyoubi
+1月の第2月曜日
+
+ぶんかのひ
+Culture Day
+bunka no hi
+文化の日
 
 `;
 
@@ -21146,10 +21228,95 @@ post card
 hagaki
 葉書
 
+きっと
+surely, no doubt
+kitto
+きっと
+
+きって
+postage stamp
+kitte
+切手
+
+[はんこを～] おします
+affix [a seal], stamp
+[hanko o~] Oshimasu
+[はんこを～] 押します
+
+おします
+push, press
+oshimasu
+押します
+
+おきます
+put
+okimasu
+置きます
+
+ひきます
+pull
+hikimasu
+引きます
+
+おしえます
+tell (an address)
+oshiemasu
+教えます
+
+おしえます
+teach
+oshiemasu
+教えます
+
+おそわります
+be taught, learn (from someone)
+Osowarimasu
+教わります
+
+おろします ［おかねを～］
+withdraw
+oroshimasu [okane o ~]
+下ろします ［お金を～］
+
+おろします
+put down, lower
+Oroshimasu
+下ろします、降ろします
+
+おります
+come down, go down
+Orimasu
+下ります
+
+すごします
+spend [time], pass [time]
+Sugoshimasu
+過ごします
+
+すぎます
+pass, elapse
+Sugimasu
+過ぎます
+
+ころします
+kill
+Koroshimasu
+殺します
+
+しにます
+die
+Shinimasu
+死にます
+
 ふうとう
 envelope
 fuutou
 封筒
+
+ふとん
+Japanese-style mattress and quilt
+futon
+布団
 
 そくたつ
 special delivery
@@ -21165,11 +21332,6 @@ kakitome
 sea mail
 funabin
 船便
-
-しけん
-examination
-shiken
-試験
 
 てんき
 weather
@@ -21191,19 +21353,24 @@ again
 mata
 又
 
-あとで
-later, later on
-atode
-後で
+もうすぐ
+very soon
+mou sugu
+もうすぐ
 
 もうすこし
 a little more
 mou sukoshi
 もう少し
 
+あとで
+later, later on
+atode
+後で
+
 せ
 height
-せ
+se
 背
 
 なかなか
@@ -21215,16 +21382,6 @@ nakanaka
 by all means, please
 zehi
 是非
-
-もうすぐ
-very soon
-mou sugu
-もうすぐ
-
-ちょうし
-condition, state of health
-choushi
-調子
 
 ぶっか
 commodity prices, (consumer) prices
@@ -21256,11 +21413,6 @@ politics
 seiji
 政治
 
-ばんりのちょうじょう
-the Great Wall of China
-banri no choujou
-万里の長城
-
 がいこくじんとうろくしょう
 alien registration card
 gaikokujin tourokushou
@@ -21275,21 +21427,6 @@ tsumami
 machine
 kikai
 機械
-
-ぜんぶ
-all
-zenbu
-全部
-
-じゅんび
-preparation
-junbi
-準備
-
-そなえます
-prepare (to provide / set up)
-Sonaemasu
-備えます
 
 `;
 
@@ -21336,6 +21473,41 @@ Asakusa
 Asakusa
 浅草
 
+ライトきょうだい
+Wright brothers, American pioneers in aviation
+Raito kyoudai
+ライト兄弟
+
+ウィルバー・ライト
+Wilbur Wright (1867-1912)
+Wirubaa Raito
+ウィルバー・ライト
+
+オーヴィル・ライト
+Orville Wright (1871-1948)
+Ooviru Raito
+オーヴィル・ライト
+
+グラハム・ベル
+Alexander Graham Bell, American inventor (1847-1922)
+Gurahamu Beru
+グラハム・ベル
+
+むらさきしきぶ
+Heian Period (9th century) female novelist who wrote "The Tale of Genji" (973?-1014?)
+Murasaki Shikibu
+紫式部
+
+とうしょうぐう
+Toshogu Shrine, shrine dedicated to Tokugawa Ieyasu in Nikko, Tochigi Prefecture
+Toushouguu
+東照宮
+
+ひだりじんごろう
+famous Japanese sculptor of the Edo Period (1594-1651)
+Hidari Jingorou
+左甚五郎
+
 `;
 
 allUltimateWords["Just Names - Hard"] = ``;
@@ -21351,16 +21523,6 @@ other
 Hoka no
 ほかの
 
-[にもつが] かたづきます
-[boxes] be put in order
-[nimotsu ga~] Katadukimasu (or) Katazukimasu
-[荷物が～] 片づきます
-
-かたづけます
-put things in order, tidy up
-Katadukemasu
-片づけます
-
 かたづけます
 tidy up / put in order
 Katadukemasu
@@ -21371,35 +21533,80 @@ be tidied up / be put in order
 Katadukimasu
 片付きます
 
-そのままに します
-leave things as they are
-Sonomama ni shimasu
-そのままに します
-
-もどします
-return, put ~ back
-Modoshimasu
-戻します
-
-まとめます
-put ~ together, put ~ in shape, sum up
-Matomemasu
-まとめます
-
-もとの ところ
-original place
-Moto no tokoro
-元の所
+[にもつが] かたづきます
+[boxes] be put in order
+[nimotsu ga~] Katadukimasu (or) Katazukimasu
+[荷物が～] 片づきます
 
 かざります
 display, decorate
 Kazarimasu
 飾ります
 
+きざみます
+chop, mince
+Kizamimasu
+刻みます
+
+ならべます
+line up / arrange
+Narabemasu
+並べます
+
+ならびます
+stand in a line / be lined up
+Narabimasu
+並びます
+
 しまいます
 put things in their proper place
 Shimaimasu
 しまいます
+
+しまります
+close, be closed, be shut (in the sense of closing)
+Shimarimasu
+閉まります
+
+せいりします
+put (things) in order, tidy up
+Seiri shimasu
+整理します
+
+そのままに します
+leave things as they are
+Sonomama ni shimasu
+そのままに します
+
+そのままになります
+remain as it is, be left unchanged
+Sono mama ni narimasu
+そのままになります
+
+もどします
+return, put ~ back
+Modoshimasu
+戻します
+
+もどります
+return, go back, come back
+Modorimasu
+戻ります
+
+まとめます
+put ~ together, put ~ in shape, sum up
+Matomemasu
+まとめます
+
+まとまります
+be put in order, be settled, come together
+Matomarimasu
+纏まります
+
+もとの ところ
+original place
+Moto no tokoro
+元の所
 
 はります
 put up, post, paste
@@ -21411,25 +21618,50 @@ hands (of a clock)
 Hari
 針
 
+こわします
+break / destroy
+Kowashimasu
+壊します
+
 [いすが～] こわれます
 [a chair] break
 [isu ga~] Kowaremasu
 [椅子が～] 壊れます
+
+わります
+break, smash, crack
+Warimasu
+割ります
 
 [コップが～] われます
 [a glass] break, smash
 [koppu ga~] Waremasu
 [コップが～] 割れます
 
+おります
+break, snap, fold
+Orimasu
+折ります
+
 [きが～] おれます
 [a tree] break, snap
 [ki ga~] Oremasu
 [木が～] 折れます
 
+やぶります
+tear, rip
+Yaburimasu
+破ります
+
 [かみが～] やぶれます
 [the paper] tear
 [kami ga~] Yaburemasu
 [紙が～] 破れます
+
+よごします
+make dirty, soil, stain
+Yogoshimasu
+汚します
 
 [ふくが～] よごれます
 [the clothes] get dirty
@@ -21471,6 +21703,11 @@ Sender's
 Sashidashinin
 差出人
 
+かんきせん
+ventilation fan
+Kankisen
+換気扇
+
 かん
 can
 Kan
@@ -21480,11 +21717,6 @@ Kan
 can opener
 Kankiri
 缶切り
-
-かんきせん
-ventilation fan
-Kankisen
-換気扇
 
 せんぬき
 cap opener, bottle opener
@@ -21561,6 +21793,11 @@ buy
 kaimasu
 買います
 
+むけます
+turn toward, point at, direct toward
+Mukemasu
+向けます
+
 [～へ] むかいます
 head for
 [~ e] Mukaimasu
@@ -21571,10 +21808,30 @@ use
 tsukaimasu
 使えます・使います
 
+つからします
+tire out, exhaust
+Tsukarashimasu
+疲らします
+
 つかれます
 get tired (when expressing the condition of being tired, つかれました is used)
 tsukaremasu
 疲れます
+
+つかれました
+I'm tired.
+tsukaremashita
+疲れました
+
+こくさい~
+international~
+kokusai
+国際〜
+
+こくさいでんわ
+international call
+Kokusaidenwa
+国際電話
 
 こくさいかんけい
 international relations
@@ -21586,35 +21843,35 @@ international relations
 Kokusai kankeigaku
 国際関係学
 
-こくさいでんわ
-international call
-Kokusaidenwa
-国際電話
-
-こくさい~
-international~
-kokusai
-国際〜
+たてもの
+building
+tatemono
+建物
 
 たてます
 build
 Tatemasu
 建てます
 
+たちます
+be built, be erected
+Tachimasu
+建ちます
+
+けいかくをたてます
+make a plan
+Keikaku o Tatemasu
+計画を立てます
+
+けいかくがたちます
+a plan is made, a plan is formulated
+Keikaku ga Tachimasu
+計画が立ちます
+
 たてじま
 vertical stripes
 Tatejima
 縦じま
-
-たてもの
-building
-tatemono
-建物
-
-けいかくをたてる
-to make a plan
-Keikaku o Tateru
-計画を立てる
 
 よこじま
 horizontal stripes
@@ -21630,16 +21887,6 @@ Hakkiri
 slowly; leisurely; unhurriedly
 Yukkuri
 ゆっくり
-
-かんりひ
-Maintenance fee
-Kanrihi
-管理費
-
-にゅうこくかんりきょく
-immigration bureau
-Nyuukokukanrikyoku
-入国管理局
 
 さくぶん
 essay, composition
@@ -21741,6 +21988,26 @@ Onaji
 allUltimateWords["Ue - Hard"] = ``;
 
 allUltimateWords["Raku"] = `
+ひっこしします
+to move (to another place to live), relocate
+hikkoshi shimasu
+引っ越しします
+
+ひきます
+pull
+hikimasu
+引きます
+
+[かぜを～] ひきます
+catch [a cold]
+[kaze o~] Hikimasu
+[風を~] 引きます
+
+ひきます
+play (a string instrument or the piano)
+hikimasu
+弾きます
+
 ひきます
 run over
 Hikimasu
@@ -21781,6 +22048,11 @@ lottery
 Takarakuji
 宝くじ
 
+あてます
+hit / guess right / win (a prize)
+Atemasu
+当てます
+
 [たからくじが～] あたります
 win [a lottery]
 [takarakuji ga~] Atarimasu
@@ -21816,20 +22088,25 @@ exactly, just right
 Pittari
 ぴったり
 
+はしらせます
+make run / drive (a vehicle)
+Hashirasemasu
+走らせます
+
 [みちを～] ハしります
 run, drive [along a road]
 [michi o~] Hashirimasu
 [道を～] 走ります
 
+にがします
+let escape / set free
+Nigashimasu
+逃がします
+
 にげます
 run away
 Nigemasu
 逃げます
-
-はしります
-runs, run
-Hashirimasu
-走ります
 
 `;
 
@@ -21926,11 +22203,6 @@ only ~ (used with negatives)
 ~shika
 ～しか
 
-ほとんど
-almost all (in affirmative sentences), hardly, scarcely (in negative sentences)
-Hotondo
-ほとんど
-
 どうぐ
 tool, instrument, equipment, implements
 Dougu
@@ -22006,11 +22278,6 @@ program, broadcast program
 Bangumi
 番組
 
-かんりにん
-janitor / caretaker
-Kanrinin
-管理人
-
 ひにち
 date / Fixed Day
 Hinichi
@@ -22070,11 +22337,6 @@ Thank goodness! (used to express a feeling of relief)
 the train which has just left
 Ima no densha
 今の電車
-
-にし
-west
-Nishi
-西
 
 [かぎが～] かかります
 be locked
@@ -22196,11 +22458,6 @@ trash can, dustbin
 Gomibako
 ごみ箱
 
-かけます
-hang
-Kakemasu
-掛けます
-
 カレンダー
 calendar
 Karendaa
@@ -22221,11 +22478,6 @@ drawer
 Hikidashi
 引き出し
 
-まだ
-not yet
-mada
-まだ
-
 ミュージカル
 musical
 Myuujikaru
@@ -22241,16 +22493,6 @@ Broadway
 Buroodowei
 ブロードウェイ
 
-よしゅうします
-prepare one's lesson
-Yoshuushimasu
-予習します
-
-ふくしゅうします
-review one's lesson
-Fukushuushimasu
-復習します
-
 そうだんします
 consult, discuss
 Soudanshimasu
@@ -22265,11 +22507,6 @@ Uemasu
 [a ceremony] begin, start
 [shiki ga~] Hajimarimasu
 [式が～] 始まります
-
-のこります
-remain, be left
-Nokorimasu
-残ります
 
 つきに
 per month
@@ -22326,30 +22563,10 @@ ordinary, common, usual
 Futsuu no
 普通の
 
-せいこうします
-succeed
-Seikoushimasu
-成功します
-
-[しけんに～] しっぱいします
-fail [an examination]
-[shiken ni~] Shippaishimasu
-[試験に～] 失敗します
-
-[しけんに～] ごうかくします
-pass [an examination]
-[shiken ni~] Goukakushimasu
-[試験に～] 合格します
-
 [あめが～] やみます
 [rain] stop
 [ame ga~] Yamimasu
 [雨が～] やみます
-
-[かぜを～] ひきます
-catch [a cold]
-[kaze o~] Hikimasu
-[風を~] 引きます
 
 すいどう
 faucet, tap, water supply
@@ -22436,6 +22653,11 @@ east
 Higashi
 東
 
+にし
+west
+Nishi
+西
+
 エンジン
 engine
 Enjin
@@ -22478,7 +22700,7 @@ rich person
 
 [ねつが～] つづきます
 [high temperature] continue
-[netsu ga~] Tsudukimasu
+[netsu ga~] Tsuzukimasu
 [熱が～] 続きます
 
 ほしうらない
@@ -22561,16 +22783,6 @@ ball
 Booru
 ボール
 
-いりぐち
-entrance
-Iriguchi
-入口
-
-でぐち
-exit
-Deguchi
-出口
-
 できるだけ
 as much as possible
 Dekirudake
@@ -22595,16 +22807,6 @@ Tsutaemasu
 well
 Soryaa
 そりゃあ
-
-たちいりきんし
-Keep out.
-Tachiirikinshi
-立入禁止
-
-しようきんし
-Do not use.
-Shiyoukinshi
-使用禁止
 
 ばっきん
 fine / penalty fee
@@ -22656,11 +22858,6 @@ Mou
 ~ki
 ～機
 
-こん
-navy blue, dark blue (noun)
-Kon
-紺
-
 しょうゆ
 soy, soy sauce
 Shouyu
@@ -22675,16 +22872,6 @@ Ocha o tatemasu
 thick (of large diameter)
 Futoi
 太い
-
-[ネクタイを～] します
-put on, wear [a tie]
-[nekutai o~] Shimasu
-[ネクタイを～] します
-
-しつもんします
-ask a question
-Shitsumonshimasu
-質問します
 
 おります
 bend, fold, break, snap
@@ -22791,30 +22978,10 @@ pan, pot
 Nabe
 鍋
 
-ほそい
-thin (of small diameter)
-Hosoi
-細い
-
-[ハを～] みがきます
-brush [one's teeth], polish
-[ha o~] Migakimasu
-[歯を～] 磨きます
-
 くみたてます
 assemble
 Kumitatemasu
 組み立てます
-
-のせます
-place on, load onto
-Nosemasu
-載せます
-
-ひにかけます
-put on the stove
-Hi ni kakemasu
-火にかけます
 
 にえます
 be cooked, be boiled
@@ -22931,40 +23098,10 @@ string (used for tying)
 Himo
 紐
 
-ひろいます
-pick up
-Hiroimasu
-拾います
-
-まじわります
-keep company with
-Majiwarimasu
-交わります
-
-きょか
-permission
-Kyoka
-許可
-
-きょく
-a piece of music
-Kyoku
-曲
-
-きかい
-chance, opportunity
-Kikai
-機会
-
 は
 leaf
 Ha
 葉
-
-しゅ
-red
-Shu
-朱
 
 かならず
 without fail, by all means
@@ -23046,46 +23183,6 @@ get slim, lose weight
 Yasemasu
 痩せます
 
-ライトきょうだい
-Wright brothers, American pioneers in aviation
-Raito kyoudai
-ライト兄弟
-
-ウィルバー・ライト
-Wilbur Wright (1867-1912)
-Wirubaa Raito
-ウィルバー・ライト
-
-オーヴィル・ライト
-Orville Wright (1871-1948)
-Ooviru Raito
-オーヴィル・ライト
-
-[7じを～] すぎます
-pass [7 o'clock]
-[7-ji o~] Sugimasu
-[7時を～] 過ぎます
-
-ちょきんします
-save money
-Chokinshimasu
-貯金します
-
-とおく
-far, remote place
-Tooku
-遠く
-
-かなり
-fairly
-Kanari
-かなり
-
-～ずつ
-~ (some amount) per (some suit)
-~zutsu
-～ずつ
-
 その [ほう] が ～
 That is more ~
 Sono [hou] ga ~
@@ -23095,11 +23192,6 @@ Sono [hou] ga ~
 ~, ~, and so on
 ~toka, ~toka
 ～とか、～とか
-
-きせん
-steam boat
-Kisen
-汽船
 
 [にもつが～] とどきます
 [parcels] be delivered
@@ -23131,11 +23223,6 @@ There is not a single (mouse).
 Ippiki mo imasen.
 一匹もいません。
 
-こめ
-rice
-Kome
-米
-
 むぎ
 barley, wheat
 Mugi
@@ -23146,25 +23233,10 @@ land
 Tochi
 土地
 
-ほめます
-praise
-Homemasu
-褒めます
-
-しかります
-scold
-Shikarimasu
-叱ります
-
 たのみます
 ask, request
 Tanomimasu
 頼みます
-
-とります
-rob, steal
-Torimasu
-取ります
 
 ねずみ
 mouse
@@ -23211,70 +23283,15 @@ access
 Akusesu
 アクセス
 
-けんちくか
-architect
-Kenchikuka
-建築家
-
 げんじものがたり
 "The Tale of Genji" (Japanese novel)
 Genji monogatari
 源氏物語
 
-グラハム・ベル
-Alexander Graham Bell, American inventor (1847-1922)
-Gurahamu Beru
-グラハム・ベル
-
-むらさきしきぶ
-Heian Period (9th century) female novelist who wrote "The Tale of Genji" (973?-1014?)
-Murasaki Shikibu
-紫式部
-
-とうしょうぐう
-Toshogu Shrine, shrine dedicated to Tokugawa Ieyasu in Nikko, Tochigi Prefecture
-Toushouguu
-東照宮
-
-ひだりじんごろう
-famous Japanese sculptor of the Edo Period (1594-1651)
-Hidari Jingorou
-左甚五郎
-
-ゆしゅつします
-export
-Yushutsushimasu
-輸出します
-
-ゆにゅうします
-import
-Yunyuushimasu
-輸入します
-
 せっけいします
 design, plan
 Sekkeishimasu
 設計します
-
-そうおん
-noise
-Souon
-騒音
-
-ごうか [な]
-gorgeous
-Gouka [na]
-豪華 [な]
-
-おこないます
-hold, carry out, practice
-Okonaimasu
-行います
-
-ふみます
-step on [someone's foot]
-Fumimasu
-踏みます
 
 うめたてます
 reclaim
@@ -23306,11 +23323,6 @@ turn off [the power switch]
 [dengen o~] Kirimasu
 [電源を～] 切ります
 
-～せい
-made in ~
-~sei
-～製
-
 ーーてん
 -- points
 -- ten
@@ -23320,11 +23332,6 @@ made in ~
 resemble, be like
 Nite imasu
 似ています
-
-じかんがたちます
-time pass by
-Jikan ga tachimasu
-時間がたちます
 
 [あ、] いけない。
 Oops!/ Oh, no! (used when one has made a mistake)
@@ -23376,45 +23383,10 @@ lie, fib
 Uso
 嘘
 
-そだてます
-breed, bring up, raise
-Sodatemasu
-育てます
-
-せいりします
-put (things) in order, tidy up
-Seiri shimasu
-整理します
-
-きちんと
-neatly, tidily
-Kichinto
-きちんと
-
 ～というほん
 the book titled ~
 ~ to iu hon
 ～という本
-
-ーーさつ
-(counter for books, etc.)
---satsu
-ーー冊
-
-しょるい
-document, papers
-Shorui
-書類
-
-にゅういんします
-enter hospital
-Nyuuinshimasu
-入院します
-
-たいいんします
-leave hospital
-Taiinshimasu
-退院します
 
 びっくりします
 be surprised
@@ -23425,16 +23397,6 @@ Bikkuri shimasu
 be disappointed
 Gakkari shimasu
 がっかりします
-
-せいようかします
-be Westernized
-Seiyoukashimasu
-西洋化します
-
-ようふく
-Western clothes
-Youfuku
-洋服
 
 あいます
 fit, suit
@@ -23466,11 +23428,6 @@ coming-of-age celebration
 Seijinshiki
 成人式
 
-[しつもんに～] こたえます
-answer [a question]
-[shitsumon ni~] Kotaemasu
-[質問に～] 答えます
-
 [ビルが～] たおれます
 [a building] fall down
 [biru ga~] Taoremasu
@@ -23491,25 +23448,10 @@ answer [a question]
 [niku ga~] Yakemasu
 [肉が～] 焼けます
 
-ーーごうしつ
-room number --
--- goushitsu
-ーー号室
-
-せっけん
-soap
-Sekken
-石鹸
-
 あんしんします
 be relieved
 Anshin shimasu
 安心します
-
-タオル
-towel
-Taoru
-タオル
 
 たいふう
 typhoon
@@ -23551,26 +23493,6 @@ dirty
 Kitanai
 汚い
 
-うかがいます。
-I'm coming. (humble way of saying いきます)
-Ukagaimasu.
-伺います。
-
-たしかめます
-confirm, make sure
-Tashikamemasu
-確かめます
-
-はかります
-measure, weigh
-Hakarimasu
-測ります、量ります
-
-にじかい
-second party
-Nijikai
-二次会
-
 きず
 defect, wound, scratch
 Kizu
@@ -23590,11 +23512,6 @@ Bakudan
 suspect, criminal
 Hannin
 犯人
-
-つみます
-load, pile up
-Tsumimasu
-積みます
 
 ながさ
 length
@@ -23620,11 +23537,6 @@ Ookisa
 I am not sure...., well let me see (used when unsure of something)
 Saa
 さあ
-
-どうでしょうか。
-How is ~? (polite way of saying どうですか)
-Dou deshou ka.
-どうでしょうか。
 
 テスト
 test, examination
@@ -23676,11 +23588,6 @@ truth, fact
 Hontou
 本当
 
-ようす
-situation, condition, appearance
-Yousu
-様子
-
 マラソン
 marathon
 Marason
@@ -23721,21 +23628,6 @@ driver
 Untenshu
 運転手
 
-かぞえます
-count
-Kazoemasu
-数えます
-
-とうちゃくします
-arrive
-Touchakushimasu
-到着します
-
-よいます
-get drunk
-Yoimasu
-酔います
-
 きけん [な]
 dangerous
 Kiken [na]
@@ -23771,26 +23663,6 @@ trousers
 Zubon
 ズボン
 
-オートバイ
-motorcycle
-Ootobai
-オートバイ
-
-はなれた
-remote
-Hanareta
-離れた
-
-[ーー] びん
-flight, flight number
-[--] bin
-[ーー]便
-
-ーーごう
-train number, typhoon number, etc.
--- gou
-ーー号
-
 ーーほん (ーーぽん、ーーぼん)
 (counter for long objects)
 -- hon (-- pon, -- bon)
@@ -23801,11 +23673,61 @@ train number, typhoon number, etc.
 -- hai (-- pai, -- bai)
 ーー杯 (ーーぱい、ーーばい)
 
+たります
+be enough, be sufficient
+tarimasu
+足ります
+
+とります
+rob, steal
+Torimasu
+取ります
+
 `;
 
 allUltimateWords["Temp 3 - Hard"] = ``;
 
 allUltimateWords["Setsu"] = `
+どうろ
+Roads / Streets
+douro
+道路
+
+しゃどう
+road
+Shadou
+車道
+
+しょどう
+calligraphy
+Shodou
+書道
+
+こうそくどうろ
+motorway, expressway
+Kousokudouro
+高速道路
+
+とうどり
+[bank] president
+Toudori
+頭取
+
+とおり
+street
+Toori
+通り
+
+ほどう
+pavement, sidewalk
+Hodou
+歩道
+
+ほどうきょう
+pedestrian bridge
+Hodoukyou
+歩道橋
+
 おうだん ほどう
 pedestrian crossing
 Oudan hodou
@@ -23831,11 +23753,6 @@ crossroad, intersection
 kousaten
 交差点
 
-こっせつ
-bone fracture
-Kossetsu
-骨折
-
 きっさてん
 coffee shop, cafe
 kissaten
@@ -23845,6 +23762,11 @@ kissaten
 season
 kisetsu
 季節
+
+こっせつ
+bone fracture
+Kossetsu
+骨折
 
 めんせつ
 interview
@@ -23881,10 +23803,20 @@ explanatory pamphlet, instruction book
 Setsumeisho
 説明書
 
+まつりとめいしょ
+Festivals and places of note
+matsuri to meisho
+祭りと名所
+
 あんないしょ
 guide book
 Annaisho
 案内書
+
+でんわばんごうあんない
+directory inquiries
+denwa bangou annai
+電話番号案内
 
 あんないします
 show around, show(lead) the way
@@ -23896,10 +23828,15 @@ introduce
 shoukai shimasu
 紹介します
 
-でんわばんごうあんない
-directory inquiries
-denwa bangou annai
-電話番号案内
+しょうたいします
+invite
+Shoutaishimasu
+招待します
+
+そうたいします
+leave [work or school] earlier than usual
+Soutai shimasu
+早退します
 
 せつ
 clause
@@ -24045,1896 +23982,1031 @@ Chuushakinshi
 
 allUltimateWords["Chuu - Hard"] = ``;
 
-allUltimateWords["Learned Kanjis"] = `
-〜でございます
-polite form of "desu"
--de gozaimasu
-〜でございます
-
-（オーバー）コート
-overcoat, coat
-(Oobaa) cooto
-（オーバー）コート
-
-ーーキロ
--- kilograms, -- kilometers
--- kiro
-ーーキロ
-
-ーーグラム
--- grams
--- guramu
-ーーグラム
-
-ーーセンチ
--- centimeters
--- senchi
-ーーセンチ
-
-ーーミリ
--- millimeters
--- miri
-ーーミリ
-
-ーグラム
-ー gram
--guramu
-ーグラム
-
-ＪＬ
-Japan Airlines
-Jeeru
-ＪＬ
-
-[あ、] いけない。
-Oops!/ Oh, no! (used when one has made a mistake)
-[A,] ikenai.
-[あ、] いけない。
-
-[ああ、] よかった。
-Thank goodness! (used to express a feeling of relief)
-[Aa,] Yokatta.
-[ああ、] よかった。
-
-あきらめます
-give up
-Akiramemasu
-諦めます
-
-アクション
-action
-Akushon
-アクション
-
-アクセサリー
-accessories
-akusesarii
-アクセサリー
-
-アクセス
-access
-Akusesu
-アクセス
-
-アクセント
-accent
-akusento
-アクセント
-
-あじ
-horse mackerel
-aji
-鰺
-
-アジア
-Asia
-ajia
-アジア
-
-あと～
-~ left
-Ato ~
-あと～
-
-アニメ
-cartoon, anime
-Anime
-アニメ
-
-アフリカ
-Africa
-Afurika
-アフリカ
-
-アメリカ
-U.S.A.
-amerika
-アメリカ
-
-ありがとうございます
-Thank you.
-arigatou gozaimasu
-ありがとうございます。
-
-ある～
-one ~, a certain ~
-Aru~
-ある～
-
-アルバイト
-side job, part-time job
-arubaito
-アルバイト
-
-いいえ
-no
-iie
-いいえ
-
-いいえ、わかりません
-No, I don't.
-iie, wakarimasen
-いいえ、わかりません。
-
-いいです
-That's fine.
-ii desu
-いいです。
-
-いか
-cuttlefish / squid
-ika
-烏賊
-
-イギリス
-U.K.
-igirisu
-イギリス
-
-イタリア
-Italy
-itaria
-イタリア
-
-いちご
-strawberry
-ichigo
-草苺
-
-いつか
-someday, sometime
-Itsuka
-いつか
-
-いつでも
-any time
-Itsudemo
-いつでも
-
-いらっしゃいます
-come (respectful equivalent of きます)
-Irasshaimasu
-いらっしゃいます
-
-イラン
-Iran
-iran
-イラン
-
-いわし
-sardine
-iwashi
-鰯
-
-インド
-India
-indo
-インド
-
-イントネーション
-intonation
-intoneeshon
-イントネーション
-
-インドネシア
-Indonesia
-indoneshia
-インドネシア
-
-インフルエンザ
-flu, influenza
-Infuruenza
-インフルエンザ
-
-ウィルバー・ライト
-Wilbur Wright (1867-1912)
-Wirubaa Raito
-ウィルバー・ライト
-
-うーん
-ummm...
-uun
-うーん
-
-ううん
-no (informal)
-uun
-ううん
-
-うそ
-lie, fib
-Uso
-嘘
-
-うどん
-Japanese noodles made from wheat flour
-Udon
-うどん
-
-うれしい
-glad, happy
-Ureshii
-うれしい
-
-うわさします
-gossip
-Uwasa shimasu
-噂します
-
-うん
-yes (informal)
-un
-うん
-
-ええ
-yes
-ee
-ええ
-
-エジプト
-Egypt
-ejiputo
-エジプト
-
-エスエフ
-science fiction
-Esuefu
-SF
-
-エドヤストア
-fictitious store
-Edoyasutora
-エドヤストア
-
-エヌエイチケー
-Nippon Hoso Kyokai (broadcasting company)
-NHK (Enueichikei)
-NHK
-
-えび
-lobster / shrimp
-ebi
-海老
-
-えびフライ
-fried shrimp
-Ebi furai
-えびフライ
-
-エンジン
-engine
-Enjin
-エンジン
-
-オーヴィル・ライト
-Orville Wright (1871-1948)
-Ooviru Raito
-オーヴィル・ライト
-
-オーストラリア
-Australia
-oosutoraria
-オーストラリア
-
-オートバイ
-motorcycle
-Ootobai
-オートバイ
-
-おかっぱ
-bobbed hair
-Okappa
-おかっぱ
-
-おじ
-(my) uncle
-Oji
-おじ
-
-おじいさん
-grandfather (someone else's)
-ojiisan
-おじいさん
-
-おじさん
-(someone else's) uncle
-Ojisan
-おじさん
-
-おじさん
-uncle; middle-aged man
-Ojisan
-おじさん
-
-おしゃべりします
-chat
-Oshaberishimasu
-おしゃべりします
-
-おたま
-ladle
-Otama
-お玉
-
-おにぎり
-rice ball
-Onigiri
-おにぎり
-
-おば
-(my) aunt
-Oba
-おば
-
-おばあさん
-grandmother (someone else's)
-obaasan
-おばあさん
-
-おばさん
-(someone else's) aunt
-Obasan
-おばさん
-
-おばさん
-aunt; middle-aged woman
-Obasan
-おばさん
-
-おはようございます
-Good morning.
-ohayou gozaimasu
-おはようございます。
-
-オペラ
-opera
-Opera
-オペラ
-
-オリンピック
-Olympic Games
-Orinpikku
-オリンピック
-
-オレンジ
-orange
-Orenji
-オレンジ
-
-～か～
-~ or ~
-~ka~
-～か～
-
-が
-but
-ga
-が
-
-カーテン
-curtain
-Kaaten
-カーテン
-
-かい
-shellfish
-kai
-貝
-
-かいぎしつ
-meeting room, conference room
-kaigishitsu
-会議室
-
-かいだん
-staircase
-kaidan
-階段
-
-かき
-persimmon
-kaki
-柿
-
-かしこまりました
-Certainly (sir, madam)
-kashikomarimashita
-かしこまりました
-
-ガス
-gas
-Gasu
-ガス
-
-ガソリンスタンド
-petrol station, gas station
-Gasorin sutando
-ガソリンスタンド
-
-がっかりします
-be disappointed
-Gakkari shimasu
-がっかりします
-
-かっこいい
-great-looking
-Kakkooii
-かっこいい
-
-カナダ
-Canada
-kanada
-カナダ
-
-かなり
-fairly
-Kanari
-かなり
-
-かに
-crab
-kani
-蟹
-
-ガム
-chewing gum
-Gamu
-ガム
-
-かゆい
-itchy
-Kayui
-痒い
-
-ガラス
-glass (material)
-Garasu
-ガラス
-
-カレー
-curry
-Karee
-カレー
-
-カレー[ライス]
-curry (and rice)
-karee [raisu]
-カレー[ライス]
-
-カレーライス
-curry with rice
-Kareeraisu
-カレーライス
-
-カレンダー
-calendar
-Karendaa
-カレンダー
-
-かわいい
-lovely, cute
-Kawaii
-かわいい
-
-かんきり
-can opener
-Kankiri
-缶切り
-
-キー
-key
-Kii
-キー
+allUltimateWords["All Forms n4 and n5"] = `
+あって
+あいます in te-form?
+Atte
+会って
+
+まって
+まちます in te-form?
+Matte
+待って
+
+とって
+とります in te-form?
+Totte
+取って / 撮って
+
+のんで
+のみます in te-form?
+Nonde
+飲んで
+
+しんで
+しにます in te-form?
+Shinde
+死んで
+
+あそんで
+あそびます in te-form?
+Asonde
+遊んで
+
+かいて
+かきます in te-form?
+Kaite
+書いて
+
+きいて
+ききます in te-form?
+Kiite
+聞いて / 聴いて
+
+およいで
+およぎます in te-form?
+Oyoide
+泳いで
+
+いそいで
+いそぎます in te-form?
+Isoide
+急いで
+
+はなして
+はなします in te-form?
+Hanashite
+話して
+
+けして
+けします in te-form?
+Keshite
+消して
+
+いって
+いきます in te-form?
+Itte
+行って
+
+たべて
+たべます in te-form?
+Tabete
+食べて
+
+みて
+みます in te-form?
+Mite
+見て
+
+おきて
+おきます in te-form?
+Okite
+起きて
+
+あけて
+あけます in te-form?
+Akete
+開けて
+
+して
+します in te-form?
+Shite
+して
+
+きて
+きます in te-form?
+Kite
+来て
+
+かく
+かきます in dictionary form?
+Kaku
+書く
+
+たべる
+たべます in dictionary form?
+Taberu
+食べる
+
+する
+します in dictionary form?
+Suru
+する
+
+くる
+きます in dictionary form?
+Kuru
+来る
+
+かかない
+かきます in nai-form?
+Kakanai
+書かない
+
+あわない
+あいます in nai-form?
+Awanai
+会わない
+
+たべない
+たべます in nai-form?
+Tabenai
+食べない
+
+しない
+します in nai-form?
+Shinai
+しない
+
+こない
+きます in nai-form?
+Konai
+来ない
+
+かいた
+かいて in ta-form?
+Kaita
+書いた
+
+よんだ
+よんで in ta-form?
+Yonda
+読んだ
+
+たべた
+たべて in ta-form?
+Tabeta
+食べた
+
+した
+して in ta-form?
+Shita
+した
 
 きた
-north
+きて in ta-form?
 Kita
-北
-
-きちんと
-neatly, tidily
-Kichinto
-きちんと
-
-きっと
-surely, no doubt
-kitto
-きっと
-
-キャッシュカード
-cash card, ATM Card
-kyasshu kaado
-キャッシュカード
-
-キャベツ
-cabbage
-kyabetsu
-キャベツ
-
-きゅうり
-cucumber
-kyuuri
-きゅうり
-
-きょうしつ
-classroom
-kyoushitsu
-教室
-
-クラス
-class
-kurasu
-クラス
-
-グラハム・ベル
-Alexander Graham Bell, American inventor (1847-1922)
-Gurahamu Beru
-グラハム・ベル
-
-クリーニング
-[dry] cleaning, laundry
-Kuriiningu
-クリーニング
-
-グレー
-gray
-Guree
-グレー
-
-ケータイ
-mobile phone, cell phone
-keetai
-携帯
-
-けが
-injury (~ を します : get injured)
-Kega
-けが
-
-けがを します
-get injured
-Kega wo shimasu
-けがを します
-
-ける
-kick
-Keru
-蹴る
-
-けんかします
-quarrel, fight
-Kenka shimasu
-喧嘩します
-
-コインロッカー
-coin locker
-Koin rokkaa
-コインロッカー
-
-こうこう
-senior high school
-koukou
-高校
-
-コーナー
-corner, section
-koonaa
-コーナー
-
-コーラ
-cola
-Koora
-コーラ
-
-ゴールデンウィーク
-Golden Week (29th april to 5th may)
-gooruden wiiku
-ゴールデンウィーク
-
-ココア
-cocoa, hot chocolate
-Kokoa
-ココア
-
-ごしゅじん
-(your/her) husband
-Goshujin
-ごしゅじん
-
-コップ
-tumbler, glass (vessel)
-Koppu
-コップ
-
-ゴッホ
-Vincent van Gogh, Dutch painter (1853-90)
-Goho
-ゴッホ
-
-ことわざ
-proverb
-Kotowaza
-ことわざ
-
-ごみ
-garbage, trash, dust
-Gomi
-ごみ
-
-ゴム
-rubber
-Gomu
-ゴム
-
-これでいいですか。
-Is this all right?
-Kore de ii desu ka.
-これでいいですか。
-
-コロッケ
-croquette
-Korokke
-コロッケ
-
-コンテスト
-contest
-Kontesto
-コンテスト
-
-こんにちは
-Hello.
-konnichiwa
-こんにちは。
-
-こんばんは
-Good evening.
-konbanwa
-こんばんは
-
-さあ
-I am not sure...., well let me see (used when unsure of something)
-Saa
-さあ
-
-サウジアラビア
-Saudi Arabia
-saujiarabia
-サウジアラビア
-
-さけ
-salmon
-sake
-鮭
-
-さっき
-a short while ago
-Sakki
-さっき
-
-さば
-mackerel
-saba
-鯖
-
-さようなら
-Goodbye.
-sayounara
-さようなら。
-
-サラダ
-salad
-Sarada
-サラダ
-
-さん
-Mr./Ms./Mrs.
--san
-さん
-
-さんま
-mackerel pike
-sanma
-秋刀魚
-
-シートベルト
-seat belt
-Shiitoberuto
-シートベルト
-
-～しか
-only ~ (used with negatives)
-~shika
-～しか
-
-しばらく
-a little while
-Shibaraku
-しばらく
-
-しまいます
-put things in their proper place
-Shimaimasu
-しまいます
-
-ジャーナリスト
-journalist
-Jaanarisuto
-ジャーナリスト
-
-じゃがいも
-potato
-jagaimo
-馬鈴薯
-
-ジャカルタ
-Jakarta
-jakaruta
-ジャカルタ
-
-しゃもじ
-rice paddle
-Shamoji
-しゃもじ
-
-しゅしょう
-prime minister
-shushou
-首相
-
-しょうゆ
-soy, soy sauce
-Shouyu
-醤油
-
-シンガポール
-Singapore
-shingapooru
-シンガポール
-
-すいか
-watermelon
-suika
-西瓜
-
-スイス
-Switzerland
-suisu
-スイス
-
-スウェーデン
-Sweden
-sueeden
-スウェーデン
-
-スープ
-soup
-Suupu
-スープ
-
-スケート
-skating
-Sukeeto
-スケート
-
-～ずつ
-~ (some amount) per (some suit)
-~zutsu
-～ずつ
-
-ずっと
-by far, the whole time, all the time, for a long time
-zutto
-ずっと
-
-ストッキング
-tights, panty hose
-Sutokkingu
-ストッキング
-
-ストレス
-stress
-Sutoresu
-ストレス
-
-スパゲッティ
-spaghetti
-Supagettii
-スパゲッティ
-
-すばらしさ
-goodness, virtue
-Subarashisa
-素晴らしさ
-
-スペイン
-Spain
-supein
-スペイン
-
-スポーツクラブ
-sports club
-Supootsu kurabu
-スポーツクラブ
-
-ズボン
-trousers
-Zubon
-ズボン
-
-すみません
-Excuse me./Sorry.
-sumimasen
-すみません。
-
-せき
-cough
-Seki
-せき
-
-せっけん
-soap
-Sekken
-石鹸
-
-せつび
-equipment, facilities
-Setsubi
-設備
-
-せんぬき
-cap opener, bottle opener
-Sennuki
-栓抜き
-
-ぞうり
-zori (one type slippers)
-Zouri
-草履
-
-ソース
-sauce, Worcestershire sauce
-Soosu
-ソース
-
-ソーセージ
-sausage
-sooseeji
-ソーセージ
-
-その [ほう] が ～
-That is more ~
-Sono [hou] ga ~
-その [ほう] が ～
-
-そのままに します
-leave things as they are
-Sonomama ni shimasu
-そのままに します
-
-そば
-Japanese noodles made from buckwheat flour, soba
-Soba
-そば
-
-ソバージュ
-shaggy perm
-Sobaaju
-ソバージュ
-
-ソフトボール
-softball
-Sofutobooru
-ソフトボール
-
-そりゃあ
-well
-Soryaa
-そりゃあ
-
-それは いいですね。
-That's a good idea./That sounds nice.
-Sore wa ii desu ne.
-それは いいですね。
-
-それはいけませんね
-That's too bad.
-Sore wa ikemasen ne
-それはいけませんね
-
-たい
-sea bream
-tai
-鯛
-
-タイ
-Thailand
-tai
-タイ
-
-たいてい
-usually, mostly
-Taitei
-たいてい
-
-だいとうりょう
-president (of an country)
-daitouryou
-大統領
-
-ダイニングキッチン
-kitchen with a dining area
-dainingu kicchin
-ダイニングキッチン
-
-タオル
-towel
-Taoru
-タオル
-
-たこ
-octopus
-tako
-蛸
-
-たび
-tabi (one type socks)
-Tabi
-足袋
-
-たまねぎ
-onion
-Tamanegi
-玉ねぎ
-
-だめ[な]
-no good, not permitted, impossible
-Dame[na]
-駄目[な]
-
-たら
-cod
-tara
-鱈
-
-だれか
-somebody
-Dareka
-誰か
-
-だれでも
-anybody
-Daredemo
-誰でも
-
-タンゴ
-tango
-Tango
-タンゴ
-
-チーム
-team
-Chiimu
-チーム
-
-チケット
-ticket
-chiketto
-チケット
-
-チャレンジします
-challenge
-Charenjishimasu
-チャレンジします
-
-ちゃん
-suffix added to a child's name
--chan
-ちゃん
-
-ちょうど
-just, exactly
-Choudo
-ちょうど
-
-ちょうどいい
-proper, just right
-Choudo ii
-ちょうどいい
-
-つきます
-arrive, reach
-tsukimasu
-着きます
-
-つけます
-turn on (light / appliance)
-Tsukemasu
-つけます
-
-つまみ
-knob, handle
-tsumami
-つまみ
-
-できるだけ
-as much as possible
-Dekirudake
-できるだけ
-
-デザイナー
-designer
-Dezainaa
-デザイナー
-
-テスト
-test, examination
-Tesuto
-テスト
-
-ドイツ
-Germany
-doitsu
-ドイツ
-
-トイレ
-toilet, rest room
-toire
-トイレ
-
-どう
-how (is it?)
-dou
-どう
-
-どういう～
-what kind of ~
-Dou iu ~
-どういう～
+来た
+
+かけます
+かきます in potential form?
+Kakemasu
+書けます
+
+たべられます
+たべます in potential form?
+Taberaremasu
+食べられます
+
+できます
+します in potential form?
+Dekimasu
+できます
+
+こられます
+きます in potential form?
+Koraremasu
+来られます
+
+かこう
+かきます in volitional form?
+Kakou
+書こう
+
+たべよう
+たべます in volitional form?
+Tabeyou
+食べよう
+
+しよう
+します in volitional form?
+Shiyou
+しよう
+
+こよう
+きます in volitional form?
+Koyou
+来よう
+
+かけ
+かきます in imperative form?
+Kake
+書け
+
+たべろ
+たべます in imperative form?
+Tabero
+食べろ
+
+しろ
+します in imperative form?
+Shiro
+しろ
+
+こい
+きます in imperative form?
+Koi
+来い
+
+かくな
+かく in prohibitive form?
+Kaku na
+書くな
+
+たべるな
+たべる in prohibitive form?
+Taberu na
+食べるな
+
+するな
+する in prohibitive form?
+Suru na
+するな
+
+くるな
+くる in prohibitive form?
+Kuru na
+来るな
+
+かけば
+かきます in conditional form?
+Kakeba
+書けば
+
+たべれば
+たべます in conditional form?
+Tabereba
+食べれば
+
+すれば
+します in conditional form?
+Sureba
+すれば
+
+くれば
+きます in conditional form?
+Kureba
+来れば
+
+あつければ
+あつい in conditional form?
+Atsukereba
+暑ければ / 熱ければ
+
+しずかなら
+しずか in conditional form?
+Shizuka nara
+静かなら
+
+がくせいなら
+がくせい in conditional form?
+Gakusei nara
+学生なら
+
+かかれます
+かきます in passive form?
+Kakaremasu
+書かれます
+
+あわれます
+あいます in passive form?
+Awaremasu
+会われます
+
+たべられます
+たべます in passive form?
+Taberaremasu
+食べられます
+
+されます
+します in passive form?
+Saremasu
+されます
+
+こられます
+きます in passive form?
+Koraremasu
+来られます
+
+かかせます
+かきます in causative form?
+Kakasemasu
+書かせます
+
+あわせます
+あいます in causative form?
+Awasemasu
+会わせます
+
+たべさせます
+たべます in causative form?
+Tabesasemasu
+食べさせます
+
+させます
+します in causative form?
+Sasemasu
+させます
+
+こさせます
+きます in causative form?
+Kosasemasu
+来させます
+
+`;
+
+allUltimateWords["All Forms n4 and n5 - Hard"] = ``;
+
+allUltimateWords["Polite and Humble and Honorific"] = `
+まいります
+go, come (humble equivalent of いきます and きます)
+Mairimasu
+参ります
+
+おります
+be (humble equivalent of います)
+Orimasu
+おります
+
+ハいけんします
+see (humble equivalent of みます)
+Haikenshimasu
+拝見します
+
+ぞんじます
+know (humble equivalent of しっています)
+Zonjimasu
+存じます
+
+おめにかかります
+meet (humble equivalent of あいます)
+Ome ni kakarimasu
+お目にかかります
+
+うかがいます
+ask, hear, visit (humble equivalent of ききます and いきます)
+Ukagaimasu
+伺います
+
+うかがいます。
+I'm coming. (humble way of saying いきます)
+Ukagaimasu.
+伺います。
+
+いたします
+do (humble equivalent of します)
+Itashimasu
+いたします
+
+いただきます
+receive (humble equivalent of もらいます)
+Itadakimasu
+頂きます
+
+さしあげます
+humble expression for あげます
+Sashiagemasu
+差し上げます
+
+もうします
+say (humble equivalent of iimasu)
+Moushimasu
+申します
+
+しつれいいたします。
+Good-bye. (humble equivalent of しつれいします)
+Shitsurei itashimasu。
+失礼いたします。
+
+わたくし
+I (humble equivalent of わたし)
+Watakushi
+私
+
+では
+well, then (polite equivalent of じゃ)
+Dewa
+では
+
+ございます
+be (polite equivalent of あります)
+Gozaimasu
+ございます
+
+～でございます
+be (polite equivalent of です)
+~ de gozaimasu
+～でございます
+
+よろしかったら
+if it is okay (polite)
+Yoroshikattara
+よろしかったら
 
 どうでしょうか。
 How is ~? (polite way of saying どうですか)
 Dou deshou ka.
 どうでしょうか。
 
-どうやって
-how, in what way
-douyatte
-どうやって
-
-トースト
-toast
-Toosuto
-トースト
-
-～とか、～とか
-~, ~, and so on
-~toka, ~toka
-～とか、～とか
-
-ドキュメンタリー
-documentary
-Dokyumentarii
-ドキュメンタリー
-
-とけい
-watch, clock
-tokei
-時計
-
-どこか
-somewhere, some place
-dokoka
-どこか
-
-どこでも
-anywhere
-Dokodemo
-どこでも
-
-ところで
-by the way
-Tokorode
-ところで
-
-としょかん
-library
-toshokan
-図書館
-
-とても
-very
-totemo
-とても
-
-どのぐらい
-how much; how long
-Donogurai
-どの位
-
-ドミニカ
-Dominica
-Dominika
-ドミニカ
-
-ドライクリーニング
-Dry clean only (on clothes tag)
-Dorai kuriiningu
-ドライクリーニング
-
-ドライクリーニング
-Dry cleaning
-Dorai kuriiningu
-ドライクリーニング
-
-ドラえもん
-name of a cartoon character
-Doraemon
-ドラえもん
-
-トラック
-truck, lorry
-Torakku
-トラック
-
-ドラマ
-drama
-Dorama
-ドラマ
-
-とります
-rob, steal
-Torimasu
-取ります
-
-どんな〜
-what kind of ~
-donna~
-どんな〜
-
-どんぶり
-ceramic bowl
-Donburi
-どんぶり
-
-なかなか
-not easily
-nakanaka
-なかなか
-
-なし
-Japanese pear
-nashi
-梨
-
-なす
-egg plant / aubergine
-nasu
-茄子
-
-なべ
-pan, pot
-Nabe
-鍋
-
-なります
-become
-narimasu
-成ります・なります
-
-なんでも
-anything
-Nandemo
-何でも
-
-ナンプラー
-nam pla
-nanpuraa
-ナンプラー
-
-ニューヨーク
-New York
-nyuuyooku
-ニューヨーク
-
-～によって
-by ~
-~ni yotte
-～によって
-
-にんじん
-carrot
-ninjin
-人参
-
-ねぎ
-spring onion / scallion
-negi
-葱
-
-[ネクタイを～] します
-put on, wear [a tie]
-[nekutai o~] Shimasu
-[ネクタイを～] します
-
-ねずみ
-mouse
-Nezumi
-鼠
-
-ねます
-to sleep, go to bed
-nemasu
-寝ます
-
-ねむい
-sleepy
-nemui
-眠い
-
-ねんざ
-sprain
-Nenza
-捻挫
-
-パーティールーム
-party room
-Paatiiruumu
-パーティールーム
-
-はい
-yes
-hai
-はい
-
-ハイキング
-hiking
-Haikingu
-ハイキング
-
-はじめに
-first
-Hajime ni
-はじめに
-
-バスケットボール
-basketball
-Basukettobooru
-バスケットボール
-
-バスターミナル
-bus terminal
-Basu taaminaru
-バスターミナル
-
-パチンコ
-Japanese pinball game
-pachinko
-パチンコ
-
-はっきり
-clearly
-Hakkiri
-はっきり
-
-バッグ
-bag
-Baggu
-バッグ
-
-バナナ
-banana
-banana
-バナナ
-
-はねます
-hit
-Hanemasu
-はねます
-
-ハム
-ham
-hamu
-ハム
-
-パリ
-Paris
-pari
-パリ
-
-はります
-put up, post, paste
-Harimasu
-はります
-
-バレーボール
-volleyball
-Bareebooru
-バレーボール
-
-パン
-bread
-pan
-パン
-
-バンコク
-Bangkok
-bankoku
-バンコク
-
-パンティー
-panties
-Pantii
-パンティー
-
-バンドン
-Bandung
-bandon
-バンドン
-
-ハンバーグ
-hamburg steak
-Hanbaagu
-ハンバーグ
-
-ピカソ
-Pablo Picasso, Spanish painter (1881-1973)
-Pikaso
-ピカソ
-
-ひきます
-run over
-Hikimasu
-ひきます
-
-ピザ
-pizza
-Piza
-ピザ
-
-ビジネス
-business
-Bijinesu
-ビジネス
-
-びっくりします
-be surprised
-Bikkuri shimasu
-びっくりします
-
-ぴったり
-exactly, just right
-Pittari
-ぴったり
-
-ひも
-string (used for tying)
-Himo
-紐
-
-ピンク
-pink
-Pinku
-ピンク
-
-ピンポン
-ping-pong
-Pinpon
-ピンポン
-
-ファイト
-fight
-Faito
-ファイト
-
-フィリピン
-Philippines
-firipin
-フィリピン
-
-ブーツ
-boots
-Buutsu
-ブーツ
-
-フエ
-Hue
-fue
-フエ
-
-フォーム
-form
-foomu
-フォーム
-
-ふた
-lid, cover, cap
-Futa
-蓋
-
-ぶつかります
-bump, collide
-Butsukarimasu
-ぶつかります
-
-ぶつけます
-hit, strike, or throw something against
-Butsukemasu
-ぶつけます
-
-ぶどう
-grape
-budou
-葡萄
-
-ふまじめ [な]
-frivolous
-Fumajime [na]
-ふまじめ [な]
-
-フライドチキン
-fried chicken
-Furaido chikin
-フライドチキン
-
-ブラウス
-blouse
-Burausu
-ブラウス
-
-ブラジル
-Brazil
-burajiru
-ブラジル
-
-フランケン
-Franken
-furanken
-フランケン
-
-フランス
-France
-furansu
-フランス
-
-プレイガイド
-(theater) ticket agency
-pureigaido
-プレイガイド
-
-プレゼント
-present
-purezento
-プレゼント
-
-ブロードウェイ
-Broadway
-Buroodowei
-ブロードウェイ
-
-フロント
-front desk, reception desk
-Furonto
-フロント
-
-ベージュ
-beige
-Beeju
-ベージュ
-
-ペット
-pet
-Petto
-ペット
-
-ベトナム
-Vietnam
-betonamu
-ベトナム
-
-ベラクルス
-Veracruz
-berakurusu
-ベラクルス
-
-ベランダ
-balcony
-Beranda
-ベランダ
-
-ベルト
-belt
-Beruto
-ベルト
-
-ベルリン
-Berlin
-berurin
-ベルリン
-
-ボウリング
-bowling
-Bouringu
-ボウリング
-
-ほうれんそう
-spinach
-hourensou
-ほうれん草
-
-ボーナス
-bonus
-Boonasu
-ボーナス
-
-ホーム
-platform
-[Puratto]hoomu
-ホーム
-
-ボール
-ball
-Booru
-ボール
-
-ほかの
-other
-Hoka no
-ほかの
-
-ポケット
-pocket
-Poketto
-ポケット
-
-ポスター
-poster
-Posutaa
-ポスター
-
-ホストファミリー
-host family
-Hosutofamirii
-ホストファミリー
-
-ホッチキス
-stapler
-hocchikisu
-ホッチキス
-
-ポップス
-pop
-Poppusu
-ポップス
+おっしゃいます
+honorific expression for いいます
+Osshaimasu
+おっしゃいます
+
+なさいます
+honorific expression for します
+Nasaimasu
+なさいます
+
+くださいます
+honorific expression for くれます
+Kudasaimasu
+下さいます
+
+ごらんになります
+honorific expression for みます
+Goran ni Narimasu
+ご覧になります
+
+いらっしゃいます
+honorific expression for いきます, きます, and います
+Irasshaimasu
+いらっしゃる -> いらっしゃいます
+
+いらっしゃいます
+be (honorific equivalent of imasu)
+irasshaimasu
+いらっしゃいます
+
+〜ていらっしゃいます
+honorific expression for 〜ています
+...te Irasshaimasu
+〜ていらっしゃいます
+
+めしあがります
+honorific expression for たべます and のみます
+Meshiagarimasu
+召し上がります
+
+おやすみになります
+sleep, rest (honorific equivalent of ねます)
+Oyasumi ni narimasu
+お休みになります
+
+`;
+
+allUltimateWords["Polite and Humble and Honorific - Hard"] = ``;
+
+allUltimateWords["Occupations"] = `
+がか
+painter
+Gaka
+画家
+
+はいゆう
+actor
+Haiyuu
+俳優
+
+`;
+
+allUltimateWords["Occupations - Hard"] = ``;
+
+allUltimateWords["Temp 3 Hard"] = `
+ーーごう
+train number, typhoon number, etc.
+-- gou
+ーー号
 
 ほとんど
 almost all (in affirmative sentences), hardly, scarcely (in negative sentences)
 Hotondo
 ほとんど
 
-ポニーテール
-ponytail
-Poniitēru
-ポニーテール
+[にもつが～] おちます
+[baggage] fall down
+[nimotsu ga~] Ochimasu
+[荷物が～] 落ちます
 
-ボブ
-bob
-Bobu
-ボブ
+かけます
+hang
+Kakemasu
+掛けます
 
-ホラー
-horror
-Horaa
-ホラー
+のこります
+remain, be left
+Nokorimasu
+残ります
 
-ボランティア
-volunteer
-Borantia
-ボランティア
+[ハを～] みがきます
+brush [one's teeth], polish
+[ha o~] Migakimasu
+[歯を～] 磨きます
 
-ほんとう
-truth, fact
-Hontou
-本当
+のせます
+place on, load onto
+Nosemasu
+載せます
 
-マーク
-mark
-Maaku
-マーク
+ひにかけます
+put on the stove
+Hi ni kakemasu
+火にかけます
 
-まじめ [な]
-Serious, Diligent, Honest, Reliable, earnest
-Majime [na]
-まじめ [な]
+ひろいます
+pick up
+Hiroimasu
+拾います
 
-また
-and
-Mata
-また
+まじわります
+keep company with
+Majiwarimasu
+交わります
 
-まだ
-not yet
-mada
-まだ
+きょか
+permission
+Kyoka
+許可
 
-まちがい
-mistake
-Machigai
-間違い
+きょく
+a piece of music
+Kyoku
+曲
 
-まちがえます
-make a mistake
-Machigaemasu
-間違えます
+きかい
+chance, opportunity
+Kikai
+機会
 
-まとめます
-put ~ together, put ~ in shape, sum up
-Matomemasu
-まとめます
+しゅ
+red
+Shu
+朱
 
-マフラー
-scarf, muffler, winter scarf
-Mafuraa
-マフラー
+[7じを～] すぎます
+pass [7 o'clock]
+[7-ji o~] Sugimasu
+[7時を～] 過ぎます
 
-まめ
-beans / peas
-mame
-豆
+とおく
+far, remote place
+Tooku
+遠く
 
-マラソン
-marathon
-Marason
-マラソン
+かなり
+fairly
+Kanari
+かなり
 
-マレーシア
-Malaysia
-mareeshia
-マレーシア
+～ずつ
+~ (some amount) per (some suit)
+~zutsu
+～ずつ
 
-マンション
-multistory apartment; condominium (reinforced concrete), condominium, apartment house
-Manshon
-マンション
+ほめます
+praise
+Homemasu
+褒めます
 
-ミーティング
-meeting
-Miitingu
-ミーティング
+しかります
+scold
+Shikarimasu
+叱ります
 
-ミステリー
-mystery
-Misuterii
-ミステリー
+そうおん
+noise
+Souon
+騒音
 
-ミュージカル
-musical
-Myuujikaru
-ミュージカル
+おこないます
+hold, carry out, practice
+Okonaimasu
+行います
 
-みるく
-milk
-Miruku
-ミルク
+ふみます
+step on [someone's foot]
+Fumimasu
+踏みます
 
-メール
-e-mail
-meeru
-メール
+～せい
+made in ~
+~sei
+～製
 
-メキシコ
-Mexico
-mekishiko
-メキシコ
+じかんがたちます
+time pass by
+Jikan ga tachimasu
+時間がたちます
 
-めまいが します
-feel dizzy
-Memai ga shimasu
-めまいが します
+そだてます
+breed, bring up, raise
+Sodatemasu
+育てます
 
-メモします
-take a memo
-Memoshimasu
-メモします
+きちんと
+neatly, tidily
+Kichinto
+きちんと
 
-もう
-(not) any longer (used with negatives)
-Mou
-もう
+ーーさつ
+(counter for books, etc.)
+--satsu
+ーー冊
 
-もう
-already
-mou
-もう
+しょるい
+document, papers
+Shorui
+書類
 
-もうすぐ
-very soon
-mou sugu
-もうすぐ
+ーーごうしつ
+room number --
+-- goushitsu
+ーー号室
 
-もしかしたら
-possibly, perhaps
-Moshikashitara
-もしかしたら
+せっけん
+soap
+Sekken
+石鹸
 
-もしもし
-hello (used on the phone)
-moshimoshi
-もしもし
+たしかめます
+confirm, make sure
+Tashikamemasu
+確かめます
 
-モスク
-Mosque
-Mosuku
-モスク
+はかります
+measure, weigh
+Hakarimasu
+測ります、量ります
 
-もっと
-more
-Motto
-もっと
+にじかい
+second party
+Nijikai
+二次会
 
-もも
-peach
-momo
-桃
+つみます
+load, pile up
+Tsumimasu
+積みます
 
-やけど
-burning (~ を します : get burned)
-Yakedo
-やけど
+ようす
+situation, condition, appearance
+Yousu
+様子
 
-やけどを します
-get burnt
-Yakedo wo shimasu
-やけどを します
+かぞえます
+count
+Kazoemasu
+数えます
 
-やさしい
-easy (problem); kind (person)
-Yasashii
-優しい / 易しい
+よいます
+get drunk
+Yoimasu
+酔います
 
-やせます
-get slim, lose weight
-Yasemasu
-痩せます
+オートバイ
+motorcycle
+Ootobai
+オートバイ
 
-やっと
-finally
-Yatto
-やっと
+はなれた
+remote
+Hanareta
+離れた
 
-ゆっくり
-slowly; leisurely; unhurriedly
-Yukkuri
-ゆっくり
+[ーー] びん
+flight, flight number
+[--] bin
+[ーー]便
 
-ゆっくりします
-take one's time
-Yukkurishimasu
-ゆっくりします
+よしゅうします
+prepare one's lesson
+Yoshuushimasu
+予習します
 
-ヨーロッパ
-Europe
-yooroppa
-ヨーロッパ
+ふくしゅうします
+review one's lesson
+Fukushuushimasu
+復習します
 
-よかったですね。
-That's lucky, isn't it?
-Yokatta desu ne.
-よかったですね。
+ちょきんします
+save money
+Chokinshimasu
+貯金します
 
-ラーメン
-Chinese noodles in soup with meat and vegetables
-Raamen
-ラーメン
+こめ
+rice
+Kome
+米
 
-ラグビー
-rugby
-Ragubii
-ラグビー
+ゆしゅつします
+export
+Yushutsushimasu
+輸出します
 
-ラテン
-Latin-American
-Raten
-ラテン
+ゆにゅうします
+import
+Yunyuushimasu
+輸入します
 
-ランチ
-western-style set meal
-Ranchi
-ランチ
+ごうか [な]
+gorgeous
+Gouka [na]
+豪華 [な]
 
-リーゼント
-ducktail
-Riizento
-リーゼント
+にゅういんします
+enter hospital
+Nyuuinshimasu
+入院します
 
-りゅうがくせい
-foreign student
-ryuugakusei
-留学生
+たいいんします
+leave hospital
+Taiinshimasu
+退院します
 
-レイヤーカット
-layered cut
-Reiyaa katto
-レイヤーカット
+せいようかします
+be Westernized
+Seiyoukashimasu
+西洋化します
 
-レインコート
-raincoat
-Reinkooto
-レインコート
+ようふく
+Western clothes
+Youfuku
+洋服
 
-レタス
-lettuce
-retasu
-レタス
+タオル
+towel
+Taoru
+タオル
 
-レモン
-lemon
-remon
-レモン
+とうちゃくします
+arrive
+Touchakushimasu
+到着します
 
-ロサンゼルス
-Los Angeles
-rosanzerusu
-ロサンゼルス
+せいこうします
+succeed
+Seikoushimasu
+成功します
 
-ロシア
-Russia
-roshia
-ロシア
+[しけんに～] しっぱいします
+fail [an examination]
+[shiken ni~] Shippaishimasu
+[試験に～] 失敗します
 
-ロック
-rock
-Rokku
-ロック
+[しけんに～] ごうかくします
+pass [an examination]
+[shiken ni~] Goukakushimasu
+[試験に～] 合格します
 
-ロボット
-robot
-Robotto
-ロボット
+たちいりきんし
+Keep out.
+Tachiirikinshi
+立入禁止
 
-ロンドン
-London
-rondon
-ロンドン
+しようきんし
+Do not use.
+Shiyoukinshi
+使用禁止
 
-ワイシャツ
-[white] shirt
-Waishatsu
-ワイシャツ
+こん
+navy blue, dark blue (noun)
+Kon
+紺
 
-ワンピース
-one-piece dress
-Wanpiisu
-ワンピース
+[ネクタイを～] します
+put on, wear [a tie]
+[nekutai o~] Shimasu
+[ネクタイを～] します
 
+ほそい
+thin (of small diameter)
+Hosoi
+細い
+
+きょうかい
+Christian church
+Kyoukai
+教会
+
+［とうきょう］いき
+for [TOKYO]
+[Toukyou] iki
+［東京］行き
+
+`;
+
+allUltimateWords["Temp 3 Hard - Hard"] = ``;
+
+allUltimateWords["Numbers Random Quiz"] = `
+にじゅうなな
+twenty-seven
+nijūnana
+二十七
+
+よんじゅうに
+forty-two
+yonjūni
+四十二
+
+はちじゅうきゅう
+eighty-nine
+hachijūkyū
+八十九
+
+さんびゃくごじゅうろく
+three hundred fifty-six
+sanbyakugojūroku
+三百五十六
+
+せんにひゃくさんじゅうよん
+one thousand two hundred thirty-four
+sennihyakusanjūyon
+千二百三十四
+
+ごせんきゅうひゃくはちじゅういち
+five thousand nine hundred eighty-one
+gosenkyūhyakuhachijūichi
+五千九百八十一
+
+いちまんよんせんひゃくななじゅう
+fourteen thousand one hundred seventy
+ichimanyonsenhyakunanajū
+一万四千百七十
+
+ななじゅうろく
+seventy-six
+nanajūroku
+七十六
+
+きゅうひゃくにじゅうはち
+nine hundred twenty-eight
+kyūhyakunijūhachi
+九百二十八
+
+さんぜんよんひゃくご
+three thousand four hundred five
+sanzenyonhyakugo
+三千四百五
+
+いちじさんじゅっぷん
+1:30
+ichiji sanjuppun
+一時三十分
+
+さんじじゅうごふん
+3:15
+sanji jūgofun
+三時十五分
+
+よじよんじゅうごふん
+4:45
+yoji yonjūgofun
+四時四十五分
+
+ろくじごふん
+6:05
+rokuji gofun
+六時五分
+
+しちじにじゅうにふん
+7:22
+shichiji nijūnifun
+七時二十二分
+
+はちじごじゅうきゅうふん
+8:59
+hachiji gojūkyūfun
+八時五十九分
+
+くじじゅっぷん
+9:10
+kuji juppun
+九時十分
+
+じゅういちじさんじゅうはっぷん
+11:38
+jūichiji sanjūhappun
+十一時三十八分
+
+じゅうにじよんじゅっぷん
+12:40
+jūniji yonjuppun
+十二時四十分
+
+ごごにじじゅうななふん
+2:17 PM
+gogo niji jūnanafun
+午後二時十七分
+
+ごぜんごじさんじゅういちふん
+5:31 AM
+gozen goji sanjūippun
+午前五時三十一分
+
+じゅうじごじゅうよんふん
+10:54
+jūji gojūyonfun
+十時五十四分
+
+にじにじゅうろっぷん
+2:26
+niji nijūroppun
+二時二十六分
+
+しちじよんじゅうさんぷん
+7:43
+shichiji yonjūsanpun
+七時四十三分
+
+いちがつついたち
+January 1st
+ichigatsu tsuitachi
+一月一日
+
+さんがつみっか
+March 3rd
+sangatsu mikka
+三月三月
+
+ごがついつか
+May 5th
+gogatsu itsuka
+五月五日
+
+しちがつなのか
+July 7th
+shichigatsu nanoka
+七月七日
+
+くがつここのか
+September 9th
+kugatsu kokonoka
+九月九日
+
+じゅういちがつはつか
+November 20th
+jūichigatsu hatsuka
+十一月二十日
+
+にがつじゅうよっか
+February 14th
+nigatsu jūyokka
+二月十四日
+
+しがつにじゅうよっか
+April 24th
+shigatsu nijūyokka
+四月二十四日
+
+はちがつじゅうごにち
+August 15th
+hachigatsu jūgonichi
+八月十五日
+
+じゅうがつさんじゅういちにち
+October 31st
+jūgatsu sanjūichinichi
+十月三十一日
+
+にせんにじゅうよねん
+year 2024
+nisen nijūyonen
+二千二十四年
+
+にせんじゅうきゅうねんじゅうにがつにじゅうごにち
+December 25, 2019
+nisen jūkyūnen jūnigatsu nijūgonichi
+二千十九年十二月二十五日
+
+げつようび
+Monday
+getsuyōbi
+月曜日
+
+すいようび
+Wednesday
+suiyōbi
+水曜日
+
+もくようび
+Thursday
+mokuyōbi
+木曜日
+
+どようび
+Saturday
+doyōbi
+土曜日
+
+`;
+
+allUltimateWords["Numbers Random Quiz - Hard"] = ``;
+
+allUltimateWords["Learned Kanjis"] = `
 〜かた
 how to ~, way of ~ing
 ~kata
 〜方
-
-〜ぐらい
-about (period of time), about (approximate measurement)
-~gurai
-〜位
 
 〜ご
 ~language
@@ -25951,11 +25023,6 @@ about (period of time), about (approximate measurement)
 ...nensee
 〜年生
 
-〜ばん
-number ~
-~ban
-〜番
-
 〜や
 person of ~ shop, ~shop, ~store
 ~ya
@@ -25965,11 +25032,6 @@ person of ~ shop, ~shop, ~store
 take a day off (work)
 (kaisha o) yasumimasu
 （会社を）休みます
-
-（コーヒーが）いい
-prefer (coffee)
-(koohii ga) ii
-（コーヒーが）良い
 
 （だいがくに）はいります
 enroll, enter (university)
@@ -25991,11 +25053,6 @@ few (people), a little
 (hito ga) sukunai
 （人が）少ない
 
-（みぎへ）まがります
-turn (to the right)
-(migi e) magarimasu
-（右へ）曲がります
-
 （みせに）はいります
 enter (a shop)
 (mise ni) hairimasu
@@ -26016,20 +25073,20 @@ for [TOKYO]
 [Toukyou] iki
 ［東京］行き
 
-ひだりじんごろう
-famous Japanese sculptor of the Edo Period (1594-1651)
-Hidari Jingorou
-左甚五郎
+ーーいか
+not more than, ~ under ~ (<=)
+-- ika
+ーー以下
 
-ーーごう
-train number, typhoon number, etc.
--- gou
-ーー号
+ーーいじょう
+not less than, ~ over (>=)
+-- ijou
+ーー以上
 
-ーーさつ
-(counter for books, etc.)
---satsu
-ーー冊
+[ーー] びん
+flight, flight number
+[--] bin
+[ーー]便
 
 ーーほん (ーーぽん、ーーぼん)
 (counter for long objects)
@@ -26091,15 +25148,25 @@ bright, light, colorful
 akarui
 明るい
 
-あけます
-open
-akemasu
-開けます
+あき
+autumn, fall
+aki
+秋
 
 あきます
 open, be vacant; be unoccupied
 akimasu
 空きます
+
+あけて
+あけます in te-form?
+Akete
+開けて
+
+あけます
+open
+akemasu
+開けます
 
 あげます
 raise, lift up
@@ -26121,6 +25188,16 @@ the day after tomorrow
 asatte
 明後日
 
+あじ
+taste / flavour
+Aji
+味
+
+アジアけんきゅう
+Asian studies
+Ajiakenkyuu
+アジア研究
+
 あした
 tomorrow
 ashita
@@ -26136,25 +25213,40 @@ tomorrow
 Asu
 明日
 
+あたま
+head, brain
+atama
+頭
+
 あたらしい
 new, fresh
 atarashii
 新しい
+
+あって
+あいます in te-form?
+Atte
+会って
+
+あつまります
+gather
+Atsumarimasu
+集まります
 
 あとで
 later, later on
 atode
 後で
 
-あなた
-you
-anata
-貴方
-
 あに
 (my) elder brother
 ani
 兄
+
+あね
+(my) elder sister
+ane
+姉
 
 あのかた
 that person (more polite)
@@ -26165,11 +25257,6 @@ anokata
 that person
 anohito
 あの人
-
-あまい
-sweet
-amai
-甘い
 
 あめ
 rain, rainy
@@ -26201,6 +25288,21 @@ on foot
 aruite
 歩いて
 
+あわせます
+あいます in causative form?
+Awasemasu
+会わせます
+
+あわない
+あいます in nai-form?
+Awanai
+会わない
+
+あわれます
+あいます in passive form?
+Awaremasu
+会われます
+
 あんしんします
 be relieved
 Anshin shimasu
@@ -26211,11 +25313,6 @@ safe
 Anzen [na]
 安全 [な]
 
-いい・よい
-good
-ii / yoi
-良い
-
 いいこ
 good child
 Iiko
@@ -26225,6 +25322,11 @@ Iiko
 British
 igirisujin
 イギリス人
+
+いけ
+pond
+Ike
+池
 
 いけばな
 flower arrangement
@@ -26246,10 +25348,30 @@ opinion, comment
 iken
 意見
 
-いこうけい
-volitional
-Ikoukei
-意向形
+いしゃ
+[medical] doctor
+isha
+医者
+
+いじょうです
+That's all.
+Ijou desu
+以上です
+
+いそいで
+いそぎます in te-form?
+Isoide
+急いで
+
+いそがせます
+hurry someone / rush
+Isogasemasu
+急がせます
+
+いそぎます
+hurry
+isogimasu
+急ぎます
 
 イタリアご
 Italian
@@ -26271,30 +25393,25 @@ not even once, never
 ichidomo
 一度も
 
-いちばん〜
-best, the number one, the most ~
-ichiban~
-一番〜
-
-いちばん した
-the bottom
-ichiban shita
-一番下
-
 いつ
 when
 itsu
 何時
 
-いっぴきもいません。
-There is not a single (mouse).
-Ippiki mo imasen.
-一匹もいません。
+いって
+いきます in te-form?
+Itte
+行って
 
-いなか
-countryside, rural area
-inaka
-田舎
+いっぽうつうこう
+One Way
+Ippoutsuukou
+一方通行
+
+～いない
+within ~
+~inai
+～以内
 
 いぬ
 dog
@@ -26321,6 +25438,21 @@ the train which has just left
 Ima no densha
 今の電車
 
+いみ
+meaning
+imi
+意味
+
+いもうと
+(my) younger sister
+imouto
+妹
+
+いもうとさん
+(someone else's) younger sister
+imoutosan
+妹さん
+
 イランじん
 Iranian
 iranjin
@@ -26341,10 +25473,20 @@ color
 Iro
 色
 
+[いろが～] かわります
+[the color] change
+[iro ga~] Kawarimasu
+[色が～] 変わります
+
 いんすたんとしょくひん
 instant food / instant food products
 Insutanto shokuhin
 インスタント食品
+
+いんちょう
+[hospital] director
+Inchou
+院長
 
 インドじん
 Indian
@@ -26366,30 +25508,35 @@ on, above, over
 ue
 上
 
-うけつけ
-reception desk
-uketsuke
-受付
+うごき
+Actions
+ugoki
+動き
 
-うけみけい
-passive
-Ukemikei
-受身形
+うた
+song
+uta
+歌
 
 うちのなか
 Inside the house
 uchi no naka
 うちの中
 
-うつくしい
-beautiful
-Utsukushii
-美しい
+うみ
+sea, ocean
+umi
+海
 
-うま
-horse
-uma
-馬
+うみのひ
+Marine Day
+umi no hi
+海の日
+
+うりば
+department, counter (in a shop)
+uriba
+売り場
 
 うります
 sell
@@ -26411,10 +25558,25 @@ driver
 Untenshu
 運転手
 
-えいご
-English
-eigo
-英語
+うんどうかい
+athletic meeting
+Undoukai
+運動会
+
+うんどうします
+take exercise
+Undoushimasu
+運動します
+
+えいが
+movie
+eiga
+映画
+
+えいがかん
+movie theater
+Eigakan
+映画館
 
 えいご
 English
@@ -26466,6 +25628,16 @@ YEN
 En
 円
 
+えんちょう
+[kindergarten] head teacher, principal
+Enchou
+園長
+
+おえます
+to finish / to end / to complete
+Oemasu
+終えます
+
 おおい
 there are many...
 Ooi
@@ -26506,15 +25678,35 @@ rich person
 [O]kanemochi
 [お]金持ち
 
-おきゃく[さん]
-visitor, guest, customer, client
-Okyaku[san]
-お客[さん]
+おきて
+おきます in te-form?
+Okite
+起きて
+
+おきます
+wake up, get up
+Okimasu
+起きます
 
 おくじょう
 rooftop
 Okujou
 屋上
+
+おくらせます
+delay, put off, postpone
+Okurasemasu
+遅らせます
+
+おくります
+escort / see (someone) off
+okurimasu
+送ります
+
+おくります
+send
+okurimasu
+送ります
 
 おこさん
 (someone else's) child
@@ -26526,30 +25718,50 @@ Okosan
 Okosan
 お子さん
 
+おこします
+wake (someone) up
+Okoshimasu
+起こします
+
 おこないます
 hold, carry out, practice
 Okonaimasu
 行います
-
-おさきに [しつれいします]。
-Excuse me (for leaving before you).
-Osaki ni [shitsurei shimasu].
-お先に [失礼します]。
 
 おさきに どうぞ。
 After you./Go ahead, please.
 Osaki ni douzo.
 お先に どうぞ。
 
-[お]さら
-plate, dish
-[O]sara
-[お]皿
-
 おじいさん・おじいちゃん
 grandfather, old man
 ojiisan / ojiichan
 お祖父さん・おじいちゃん
+
+おしいれ
+Japanese-style closet
+oshiire
+押し入れ
+
+おしえます
+teach
+oshiemasu
+教えます
+
+おしえます
+tell (an address)
+oshiemasu
+教えます
+
+おしごと
+work, business, job, occupation
+(o)shigoto
+（お）仕事
+
+おします
+push, press
+oshimasu
+押します
 
 おしょうがつ (1がつ1にち〜3にち)
 New Year's Day (Jan. 1st–3rd)
@@ -26561,25 +25773,45 @@ notice
 Oshirase
 お知らせ
 
+おそい
+slow; late
+Osoi
+遅い
+
+おそく
+late (time)
+Osoku
+遅く
+
+おそくなる
+to be late (for ...)
+Osokunaru
+遅くなる
+
+おそわります
+be taught, learn (from someone)
+Osowarimasu
+教わります
+
+おちゃ
+tea, green tea
+ocha
+お茶
+
+[お]ちゃわん
+rice bowl
+[O]chawan
+[お]茶わん
+
 おちゅうげん
 Gift for a person whose care you are under (Jul. or Aug.)
 Ochugen
 お中元
 
-おっと
-(my) husband
-otto
-夫
-
 おてあらい
 toilet, rest room (polite)
 otearai
 お手洗い
-
-おてら
-Buddhist temple
-otera
-お寺
 
 おと
 sound
@@ -26616,11 +25848,6 @@ man
 otoko no hito
 男の人
 
-おとしだま
-money given as a New Year's gift
-[O]toshidama
-お年玉
-
 おとな
 adult
 Otona
@@ -26641,45 +25868,50 @@ onamae wa
 oniisan
 お兄さん
 
-おねがいします
-Please.
-onegaishimasu
-お願いします。
+おねえさん
+(someone else's) elder sister
+oneesan
+お姉さん
 
 おばあさん・おばあちゃん
 grandmother, old woman
 obaasan / obaachan
 お祖母さん・おばあちゃん
 
-おび
-obi (kimono belt)
-Obi
-帯
-
 おひきだし
 withdrawal
 Ohikidashi
 お引き出し
-
-おふろ
-bath
-ofuro
-お風呂
-
-[お] まつり
-festival
-[o] matsuri
-[お] 祭り
 
 おみあい
 interview with a view to marriage
 [O] miai
 [お]見合い
 
+おみやげ
+souvenir, present
+[o]miyage
+お土産
+
+おめにかかります
+meet (humble equivalent of あいます)
+Ome ni kakarimasu
+お目にかかります
+
 おもさ
 weight
 Omosa
 重さ
+
+おやこどん
+a bowl of rice with chicken and egg
+Oyakodon
+親子どん
+
+おやこどんぶり
+a bowl of cooked rice with chicken and egg
+Oyakodonburi
+親子どんぶり
 
 おやすみなさい
 Good night.
@@ -26690,6 +25922,46 @@ oyasuminasai
 sleep, rest (honorific equivalent of ねます)
 Oyasumi ni narimasu
 お休みになります
+
+およいで
+およぎます in te-form?
+Oyoide
+泳いで
+
+およぎます
+swim
+oyogimasu
+泳ぎます
+
+おります
+come down, go down
+Orimasu
+下ります
+
+おろします
+put down, lower
+Oroshimasu
+下ろします、降ろします
+
+おろします ［おかねを～］
+withdraw
+oroshimasu [okane o ~]
+下ろします ［お金を～］
+
+おわり
+the end
+owari
+終わり
+
+おわりましょう
+Let's finish.
+owarimashou
+終わりましょう。
+
+おわります
+finish
+owarimasu
+終わります
 
 おんがく
 music
@@ -26706,15 +25978,15 @@ woman
 onna no hito
 女の人
 
-かいぎ
-meeting, conference, business meeting
-kaigi
-会議
+かいがい
+overseas
+Kaigai
+海外
 
-[かいぎに～] しゅっせきします
-attend [a meeting]
-[kaigi ni~] Shussekishimasu
-[会議に～] 出席します
+かいがいりょこう
+trip to a foreign country
+Kaigairyokou
+海外旅行
 
 がいこく
 foreign country
@@ -26746,15 +26018,30 @@ company employee/ office worker
 kaishain
 会社員
 
+かいじょう
+meeting place, hall
+Kaijou
+会場
+
 がいしょくが おおい
 often eat out
 Gaishoku ga oui
 外食が 多い
 
+かいた
+かいて in ta-form?
+Kaita
+書いた
+
 かいちょう
 chairman
 Kaichou
 会長
+
+かいて
+かきます in te-form?
+Kaite
+書いて
 
 かいます
 buy
@@ -26766,30 +26053,100 @@ conversation
 Kaiwa
 会話
 
+かお
+face
+kao
+顔
+
+がか
+painter
+Gaka
+画家
+
+かかせます
+かきます in causative form?
+Kakasemasu
+書かせます
+
+かかない
+かきます in nai-form?
+Kakanai
+書かない
+
+かかれます
+かきます in passive form?
+Kakaremasu
+書かれます
+
+[かぎが～] みつかります
+[a key] be found
+[kagi ga~] Mitsukarimasu
+[かぎが～] 見つかります
+
 [か] ぎょう
 ［か］row
 kagyou
 ［か］行
+
+かく
+かきます in dictionary form?
+Kaku
+書く
 
 がくせい
 student
 gakusei
 学生
 
+がくせいなら
+がくせい in conditional form?
+Gakusei nara
+学生なら
+
 がくちょう
 [university] president
 Gakuchou
 学長
 
-かさ
-umbrella
-kasa
-傘
+かくな
+かく in prohibitive form?
+Kaku na
+書くな
 
-[かさを～] さします
-put up [an umbrella]
-[kasa o~] Sashimasu
-[傘を～] さします
+かけ
+かきます in imperative form?
+Kake
+書け
+
+かけば
+かきます in conditional form?
+Kakeba
+書けば
+
+かけます
+かきます in potential form?
+Kakemasu
+書けます
+
+かこう
+かきます in volitional form?
+Kakou
+書こう
+
+かじ
+fire
+Kaji
+火事
+
+かじ
+household matters
+Kaji
+家事
+
+かしゅ
+singer
+Kashu
+歌手
 
 かぜ
 wind
@@ -26811,31 +26168,6 @@ person (respectful equivalent of ひと)
 Kata
 方
 
-かたち
-form, shape, shapes
-Katachi
-形
-
-かたづきます
-be tidied up / be put in order
-Katadukimasu
-片付きます
-
-かたづけます
-put things in order, tidy up
-Katadukemasu
-片づけます
-
-かたづけます
-tidy up / put in order
-Katadukemasu
-片付けます
-
-かたみち
-one way
-Katamichi
-片道
-
 がっこう
 school
 gakkou
@@ -26856,16 +26188,6 @@ Canadian
 kanadajin
 カナダ人
 
-かならず
-without fail, by all means
-Kanarazu
-必ず
-
-かのうけい
-potential
-Kanoukei
-可能形
-
 かみ
 paper
 kami
@@ -26881,65 +26203,70 @@ feel weary
 Karada ga darui
 体が だるい
 
-からだにいい
-good for one's body
-karada ni ii
-体に良い
+かるい
+light (adjective)
+karui
+軽い
 
 かわ
 river
 kawa
 川
 
-かん
-can
-Kan
-缶
-
 がんじつ
 New Year's Day
 ganjitsu
 元日
-
-かんりょう
-perfective
-kanryou
-完了
 
 き
 tree, wood
 ki
 木
 
-きいろ
-yellow (noun)
-Kiiro
-黄色
-
-きいろい
-yellow (adjective)
-Kiiroi
-黄色い
-
 きが つきます
 notice / realize
 Ki ga tsukimasu
 気がつきます
+
+きた
+north
+Kita
+北
+
+きた
+きて in ta-form?
+Kita
+来た
 
 きたぐち
 north exit
 Kitaguchi
 北口
 
+きって
+postage stamp
+kitte
+切手
+
+きて
+きます in te-form?
+Kite
+来て
+
 きぶんがいい
 feel well
 Kibun ga ii
 気分がいい
 
-きみ
-you (informal)
-kimi
-君
+きぶんがわるい
+to feel sick, feel ill
+Kibun ga Warui
+気分が悪い
+
+きめます
+decide
+Kimemasu
+決めます
 
 きもち
 feelings, feeling, enthusiasm
@@ -26951,40 +26278,75 @@ pleasant, agreeable
 Kimochi ga ii
 気持ちがいい
 
+きもちがわるい
+unpleasant, disgusting
+Kimochi ga warui
+気持ちが悪い
+
 きもの
 traditional Japanese attire
 kimono
 着物
 
-ぎゅうどん
-a bowl of rice with beef
-Gyudon
-牛丼
+きゅうこう
+express train
+Kyuukou
+急行
+
+きゅうこう
+Rapid
+kyuukou
+急行
+
+きゅうに
+suddenly
+Kyuu ni
+急に
 
 ぎゅうにく
 beef
 gyuuniku
 牛肉
 
+きゅうよう
+urgent business
+Kyuuyou
+急用
+
 きょう
 today
 kyou
 今日
+
+きょうかい
+Christian church
+Kyoukai
+教会
+
+～きょうしつ
+~ class
+~kyoushitsu
+～教室
+
+きょうしつ
+classroom
+kyoushitsu
+教室
+
+[きょうしつを～] ひらきます
+set up [a class], open, hold
+[kyoushitsu o~] Hirakimasu
+[教室を～] 開きます
 
 きょうだい
 brothers and sisters (my)
 kyoudai
 兄弟
 
-きょく
-a piece of music
-Kyoku
-曲
-
-きょくせん
-curved line
-Kyokusen
-曲線
+きょうと
+Kyoto
+Kyouto
+京都
 
 きょねん
 last year
@@ -27011,30 +26373,20 @@ neighborhood, vicinity
 Kinjo
 近所
 
-く
-phrase
-ku
-句
-
 くうき
 air
 Kuuki
 空気
 
-くうこう
-airport
-kuukou
-空港
+くすり
+medicine
+kusuri
+薬
 
-[くうこうが～] できます
-[an airport] be made, be completed, come into existence
-[kuukou ga~] Dekimasu
-[空港が～] できます
-
-くだもの
-fruit
-kudamono
-果物
+くださいます
+honorific expression for くれます
+Kudasaimasu
+下さいます
 
 くち
 mouth
@@ -27046,10 +26398,25 @@ neck
 Kubi
 首
 
+くらい
+dark
+kurai
+暗い
+
 クリーニングや
 Laundry shop / Dry cleaner's
 Kuriiningu-ya
 クリーニング屋
+
+くる
+きます in dictionary form?
+Kuru
+来る
+
+くるな
+くる in prohibitive form?
+Kuru na
+来るな
 
 くるま
 car, vehicle, wheel
@@ -27061,6 +26428,11 @@ be careful [of the cars], to give warning, advise
 [kuruma ni~] Chuuishimasu
 [車に～] 注意します
 
+くれば
+きます in conditional form?
+Kureba
+来れば
+
 くろ
 black (noun)
 Kuro
@@ -27071,20 +26443,35 @@ black (adjective)
 Kuroi
 黒い
 
-くん
-suffix added to a boy's name, Mr. (informal of ~san)
--kun
-君
+けいかくがたちます
+a plan is made, a plan is formulated
+Keikaku ga Tachimasu
+計画が立ちます
 
-～けい
-～ form
-～kei
-～形
+けいかくをたてます
+make a plan
+Keikaku o Tatemasu
+計画を立てます
 
 けさ
 this morning
 kesa
 今朝
+
+けしゴム
+eraser, rubber
+keshigomu
+消しゴム
+
+けして
+けします in te-form?
+Keshite
+消して
+
+けします
+turn off / extinguish
+Keshimasu
+消します
 
 げつ・すい・きん
 Monday, Wednesday and Friday
@@ -27101,50 +26488,75 @@ visit some place to study, field trip
 kengaku shimasu
 見学します
 
-げんかん
-front door, porch, entrance hall
-Genkan
-玄関
-
 げんき
 vigor
 Genki
 元気
 
-げんじものがたり
-"The Tale of Genji" (Japanese novel)
-Genji monogatari
-源氏物語
+けんきゅうしつ
+study room, professor's office, laboratory
+Kenkyuushitsu
+研究室
 
-けんどう
-kendo (Japanese style fencing)
-Kendou
-剣道
+けんきゅうします
+to research, to study
+kenkyuu shimasu
+研究します
+
+けんきゅうしゃ
+researcher, scholar, research worker
+kenkyuusha
+研究者
 
 ～ご
 ~ after (duration of time)
 ~go
 ～後
 
-ごう
-apartment number
-gou
-号
+こい
+きます in imperative form?
+Koi
+来い
+
+こうえん
+park
+kouen
+公園
 
 こうがく
 engineering
 Kougaku
 工学
 
+こうこう
+senior high school
+koukou
+高校
+
 こうこうせい
 high school student
 Koukousei
 高校生
 
+こうじちゅう
+Under construction
+Koujichuu
+工事中
+
+こうじょう
+factory
+Koujou
+工場
+
 こうちょう
 [school] head teacher, principal
 Kouchou
 校長
+
+こえ
+voice
+Koe
+声
 
 ごかぞく
 your family
@@ -27156,35 +26568,35 @@ brothers and sisters (someone else's)
 gokyoudai
 ご兄弟
 
-こくさい~
-international~
-kokusai
-国際〜
-
-こくさいでんわ
-international call
-Kokusaidenwa
-国際電話
-
 ごご
 p.m., afternoon
 gogo
 午後
+
+こさせます
+きます in causative form?
+Kosasemasu
+来させます
 
 ごぜん
 a.m., morning
 gozen
 午前
 
+こたえ
+answer
+kotae
+答え
+
+こと
+thing, matter (intangible)
+koto
+事
+
 ことし
 this year
 kotoshi
 今年
-
-ことば
-word, language
-kotoba
-言葉
 
 こども
 children (my)
@@ -27206,15 +26618,20 @@ Children's Day
 Kodomo no Hi
 こどもの日
 
+こどもふく
+children's clothes
+kodomofuku
+子ども服
+
+こない
+きます in nai-form?
+Konai
+来ない
+
 このあいだ
 the other day
 kono aida
 この間
-
-このへん
-this neighborhood, around here
-Kono hen
-この辺
 
 この子
 this child
@@ -27226,20 +26643,30 @@ a meal, cooked rice
 gohan
 ご飯
 
-ごふうふ
-married couple (someone else's)
-gofuufu
-ご夫婦
+こまります
+be in trouble, have a problem
+Komarimasu
+困ります
 
 [ごみを～] だします
 put out [the trash]
 [gomi o~] Dashimasu
 [ごみを～] 出します
 
-こめ
-rice
-Kome
-米
+こよう
+きます in volitional form?
+Koyou
+来よう
+
+こられます
+きます in passive form?
+Koraremasu
+来られます
+
+こられます
+きます in potential form?
+Koraremasu
+来られます
 
 こんかい
 this time
@@ -27265,11 +26692,6 @@ Kondo
 tonight, this evening
 konya
 今夜
-
-さいきん
-recently, these days
-saikin
-最近
 
 サウジアラビアじん
 Saudi Arabian
@@ -27306,6 +26728,21 @@ lower, pull down
 Sagemasu
 下げます
 
+さどう
+tea ceremony
+sadou
+茶道
+
+さむい
+cold (temperature) (weather-not used for objects)
+samui
+寒い
+
+さむけが します
+feel a chill
+Samuke ga shimasu
+寒気が します
+
 し
 city
 Shi
@@ -27316,30 +26753,55 @@ letter, character
 ji
 字
 
+しあい
+game, match
+shiai
+試合
+
+[しあいに～] でます
+participate [in the game]
+[shiai ni~] Demasu
+[試合に～] 出ます
+
 しいん
 consonant
 shiin
 子音
-
-じかい
-next time
-Jikai
-次回
 
 じかんがたちます
 time pass by
 Jikan ga tachimasu
 時間がたちます
 
+[じかんに～] おくれます
+be late [for an appointment, etc.]
+[jikan ni~] Okuremasu
+[時間に～] 遅れます
+
 [じかんに～] まにあいます
 be in time [for an appointment, etc.]
 [jikan ni~] Maniaimasu
 [時間に～] 間に合います
 
-しぜん
-nature
-Shizen
-自然
+[じかんを～] みます
+check [time]
+[jikan o~] Mimasu
+[時間を～] 見ます
+
+しけん
+test, examination
+shiken
+試験
+
+[しけんを～] うけます
+take [an examination]
+[shiken o~] Ukemasu
+[試験を～] 受けます
+
+しごとをやめます
+retire, stop working
+Shigoto o yamemasu
+仕事をやめます
 
 した
 under, below, beneath
@@ -27361,25 +26823,40 @@ know
 shitteimasu
 知っています
 
-してん
-branch office
-Shiten
-支店
+しつもん
+question
+shitsumon
+質問
+
+しつもんします
+ask a question
+Shitsumonshimasu
+質問します
+
+[しつもんに～] こたえます
+answer [a question]
+[shitsumon ni~] Kotaemasu
+[質問に～] 答えます
 
 じてんしゃ
 bicycle
 jitensha
 自転車
 
-してんちょう
-branch manager
-Shitenchou
-支店長
+じどうしゃ
+automobile, motor vehicle
+jidousha
+自動車
 
 しなもの
 goods
 Shinamono
 品物
+
+しにます
+die
+Shinimasu
+死にます
 
 じぶん
 oneself
@@ -27391,10 +26868,20 @@ Jibun
 Jibun de
 自分で
 
-しめい
-full name / name
-Shimei
-氏名
+しまい
+sisters
+Shimai
+姉妹
+
+しまります
+close, be closed, be shut (in the sense of closing)
+Shimarimasu
+閉まります
+
+しめます
+close / shut (something)
+Shimemasu
+閉めます
 
 じもと
 local / hometown / local area
@@ -27410,6 +26897,11 @@ ja mata [ashita]
 employee of ～ company
 shain
 〜社員
+
+しゃしん
+photograph
+shashin
+写真
 
 しゃちょう
 President of an company
@@ -27431,20 +26923,20 @@ address
 juusho
 住所
 
-じゆうに
-freely
-Jiyuu ni
-自由に
+しゅうでん
+last train
+Shuuden
+終電
 
 じゅうぶん[な]
 enough, sufficient
 Juubun[na]
 十分[な]
 
-しゅうまつ
-weekend
-shuumatsu
-週末
+しゅうぶんのひ
+Autumnal Equinox Day
+shuubun no hi
+秋分の日
 
 しゅご
 subject
@@ -27461,10 +26953,10 @@ hero, heroine
 Shujinkou
 主人公
 
-しゅふ
-housewife
-Shufu
-主婦
+しゅだい
+topic
+shudai
+主題
 
 しゅんぶんのひ
 Vernal Equinox Day
@@ -27486,10 +26978,30 @@ well, skillfully
 Jouzu ni
 上手に
 
-しょうらい
-future
-Shourai
-将来
+しょうせつ
+novel
+Shousetsu
+小説
+
+しょうせつか
+novelist
+Shousetsuka
+小説家
+
+しようちゅう
+in use
+Shiyouchuu
+使用中
+
+しょくじします
+have a meal, dine
+shokujishimasu
+食事します
+
+しょくどう
+dining hall, canteen
+shokudou
+食堂
 
 しょくひん
 food
@@ -27536,15 +27048,30 @@ Singaporean
 shingapoorujin
 シンガポール人
 
-しんかんせん
-bullet train
-shinkansen
-新幹線
-
 じんこう
 population
 jinkou
 人口
+
+しんしつ
+bedroom
+Shinshitsu
+寝室
+
+しんせつ（な）
+helpful, kind, considerate (not used about one's own family members)
+shinsetsu na
+親切（な）
+
+しんせつにします
+be kind to
+Shinsetsu ni shimasu
+親切にします
+
+しんで
+しにます in te-form?
+Shinde
+死んで
 
 しんねんかい
 New Year's party
@@ -27566,6 +27093,11 @@ figure, drawing
 Zu
 図
 
+すいえい
+swimming
+Suiei
+水泳
+
 すいぞくかん
 aquarium
 Suizokukan
@@ -27576,10 +27108,10 @@ faucet, tap, water supply
 Suidou
 水道
 
-すぐ
-immediately, right away
-sugu
-直ぐ
+スキーじょう
+ski resort, ski ground
+Sukiijou
+スキー場
 
 すくない
 a little; a few
@@ -27616,16 +27148,6 @@ live, reside
 sundeimasu
 住んでいます
 
-せいかがく
-biochemistry
-Seikagaku
-生化学
-
-せいじんのひ
-Coming-of-Age Day
-seijin no hi
-成人の日
-
 せいねん
 youth
 Seinen
@@ -27635,11 +27157,6 @@ Seinen
 biology
 Seibutsu-gaku
 生物学
-
-せいようかします
-be Westernized
-Seiyoukashimasu
-西洋化します
 
 せかい
 world
@@ -27665,6 +27182,16 @@ Seki ga demasu
 be away [from one's desk]
 [seki o~] Hazushimasu
 [席を～] 外します
+
+せつめいします
+explain
+setsumei shimasu
+説明します
+
+せつめいしょ
+explanatory pamphlet, instruction book
+Setsumeisho
+説明書
 
 せわをします
 take care
@@ -27701,35 +27228,15 @@ teacher, instructor (not used when referring to one's own job)
 sensei
 先生
 
-せんたくします
-do the laundry, wash
-sentaku shimasu
-洗濯します
+ぜんぶ
+all
+zenbu
+全部
 
-せんたくもの
-washing, laundry
-Sentakumono
-洗濯物
-
-せんめんじょ
-washroom
-Senmenjo
-洗面所
-
-せんもん
-major, specialty, field of study, Fields of study
-senmon
-専門
-
-せんもんがっこう
-technical college, professional school
-Senmongakkou
-専門学校
-
-ぞう
-elephant
-zou
-象
+ぜんぶで
+in total
+zenbude
+全部で
 
 そと
 outside
@@ -27776,25 +27283,45 @@ university; college
 daigaku
 大学
 
+だいがくいん
+postgraduate course, graduate school
+Daigakuin
+大学院
+
+だいがくいんせい
+graduate student
+Daigakuinsee
+大学院生
+
 だいがくせい
 university student
 daigakusei
 大学生
+
+[だいがくに～] かよいます
+go to and from [university]
+[daigaku ni~] Kayoimasu
+[大学に～] 通います
 
 [だいがくに～] にゅうがくします
 enter [a university]
 [daigaku ni~] Nyuugakushimasu
 [大学に～] 入学します
 
+たいけん
+experience
+Taiken
+体験
+
 タイご
 Thai
 taigo
 タイ語
 
-だいこん
-Japanese radish / mooli
-daikon
-大根
+たいしかん
+embassy
+taishikan
+大使館
 
 タイじん
 Thai
@@ -27836,15 +27363,10 @@ height
 Takasa
 高さ
 
-たからくじ
-lottery
-Takarakuji
-宝くじ
-
-[たからくじが～] あたります
-win [a lottery]
-[takarakuji ga~] Atarimasu
-[宝くじが～] 当たります
+タクシーのりば
+taxi rank
+Takushii noriba
+タクシー乗り場
 
 だします
 put out, take out, hand in, send, to submit
@@ -27855,6 +27377,21 @@ Dashimasu
 correct, right
 Tadashii
 正しい
+
+たちます
+be built, be erected
+Tachimasu
+建ちます
+
+たてます
+build
+Tatemasu
+建てます
+
+たてもの
+building
+tatemono
+建物
 
 たのしい
 pleasant, enjoyable, fun
@@ -27871,30 +27408,80 @@ probably, perhaps, maybe
 tabun
 多分
 
+たべさせます
+たべます in causative form?
+Tabesasemasu
+食べさせます
+
+たべた
+たべて in ta-form?
+Tabeta
+食べた
+
+たべて
+たべます in te-form?
+Tabete
+食べて
+
+たべない
+たべます in nai-form?
+Tabenai
+食べない
+
 たべもの
 food
 tabemono
 食べ物
 
-たまご
-egg
-tamago
-卵
+たべよう
+たべます in volitional form?
+Tabeyou
+食べよう
 
-たんご（ご）
-word
-tango (go)
-単語（語）
+たべられます
+たべます in passive form?
+Taberaremasu
+食べられます
 
-たんじょうび
-birthday
-tanjoubi
-誕生日
+たべられます
+たべます in potential form?
+Taberaremasu
+食べられます
 
-たんしんしゃ
-single person / person living alone (away from family)
-Tanshinsha
-単身者
+たべる
+たべます in dictionary form?
+Taberu
+食べる
+
+たべるな
+たべる in prohibitive form?
+Taberu na
+食べるな
+
+たべれば
+たべます in conditional form?
+Tabereba
+食べれば
+
+たべろ
+たべます in imperative form?
+Tabero
+食べろ
+
+たります
+be enough, be sufficient
+tarimasu
+足ります
+
+たんだい
+junior college
+Tandai
+短大
+
+たんぱくしつ
+protein
+Tanpakushitsu
+たんぱく質
 
 ちいさい
 small, little
@@ -27911,15 +27498,15 @@ subway, underground train
 chikatetsu
 地下鉄
 
-ちが でます
-bleed
-Chi ga demasu
-血が 出ます
-
 ちから
 power
 Chikara
 力
+
+ちじ
+governor
+Chiji
+知事
 
 ちじん
 acquaintance
@@ -27936,6 +27523,16 @@ chizu
 chichi
 父
 
+ちゃいろ
+brown (noun)
+Chairo
+茶色
+
+ちゃいろい
+brown (adjective)
+Chairoi
+茶色い
+
 ～ちゃく
 arriving at ～
 ～chaku
@@ -27945,21 +27542,6 @@ arriving at ～
 ~ing
 ~chuu
 ～中
-
-ちゅうおうく
-Chuo Ward
-chuuouku
-中央区
-
-ちゅうおうぐち
-central exit
-Chuuouguchi
-中央口
-
-ちゅうおうせん
-Central Line
-Chuuou-sen
-中央線
 
 ちゅうがくせい
 junior high school student
@@ -28006,65 +27588,90 @@ place an order, order
 Chuumon shimasu
 注文します
 
-ちょくせん
-straight line
-Chokusen
-直線
+ちょうし
+condition, state of health
+choushi
+調子
 
-ちょっと
-a little while, a little bit
-chotto
-ちょっと
+ちょうしがわるい
+be in a bad condition
+choushi ga warui
+調子が悪い
+
+ちょうちょう
+town mayor
+Chouchou
+町長
+
+ちょうなん
+one's eldest son
+Chounan
+長男
+
+ちょうみりょう
+seasoning, flavoring
+Choumiryou
+調味料
+
+つうがく
+commuting to school / attending school
+Tsuugaku
+通学
+
+つうち
+notice / notification / report
+Tsuuchi
+通知
+
+つかいます
+use
+tsukaimasu
+使えます・使います
+
+つかわれます
+be used / be employed (this is passive form)
+Tsukawaremasu
+使われます
 
 つき
 moon
 Tsuki
 月
 
-つぎ
-next
-tsugi
-次
-
 つきに
 per month
 Tsuki ni
 月に
 
-つぎに
-next, as a next step
-tsugi ni
-次に
-
-つぎの でんしゃ
-next train
-tsugino densha
-次の電車
+つきます
+arrive, reach
+tsukimasu
+着きます
 
 つくります
 make, produce
 tsukurimasu
 作ります
 
-つけます
-attach, put on
-Tsukemasu
-付けます
+つごうがいい
+convenient (concerning time)
+Tsugou ga ii
+都合がいい
+
+つごうがわるい
+inconvenient (concerning time), to have a scheduling conflict
+Tsugou ga warui
+都合が悪い
 
 つたえます
 convey (a message)
 Tsutaemasu
 伝えます
 
-つま
-(my) wife
-tsuma
-妻
-
-つめ
-nail
-Tsume
-爪
+つよい
+strong
+tsuyoi
+強い
 
 て
 hand
@@ -28081,14 +27688,19 @@ letter
 tegami
 手紙
 
+できます
+be able to, can
+dekimasu
+出来ます
+
 でぐち
 exit
 Deguchi
 出口
 
 でます
-(1) to appear; (2) to attend (2) to exit
-Demasu
+(1) to appear; (2) to attend (3) to exit
+demasu
 出ます
 
 でます
@@ -28099,11 +27711,6 @@ demasu
 でます
 come out / exit
 Demasu
-出ます
-
-でます
-leave / attend
-demasu
 出ます
 
 てんいん
@@ -28121,6 +27728,11 @@ electricity, light
 denki
 電気
 
+[でんきが～] きえます
+[a light] go off, disappear
+[denki ga~] Kiemasu
+[電気が～] 消えます
+
 [でんきが～] つきます
 [a light] come on
 [denki ga~] Tsukimasu
@@ -28135,21 +27747,6 @@ Denki kougaku
 electrician, electronics/appliance store
 denkiya
 電気屋
-
-[でんげんを～] いれます
-turn on [the power switch]
-[dengen o~] Iremasu
-[電源を～] 入れます
-
-[でんげんを～] きります
-turn off [the power switch]
-[dengen o~] Kirimasu
-[電源を～] 切ります
-
-てんさい
-genius
-tensai
-天才
 
 でんし～
 electronic ~
@@ -28181,6 +27778,11 @@ microwave oven
 Denshirenji
 電子レンジ
 
+でんち
+battery
+denchi
+電池
+
 てんどん
 a bowl of rice with fried seafood and vegetables
 Tendon
@@ -28211,6 +27813,16 @@ Saturday
 Do
 土
 
+[ドアが～] あきます
+[a door] open
+[doa ga~] Akimasu
+[ドアが～] 開きます
+
+[ドアが～] しまります
+[a door] close, shut
+[doa ga~] Shimarimasu
+[ドアが～] 閉まります
+
 ～というほん
 the book titled ~
 ~ to iu hon
@@ -28231,55 +27843,85 @@ Tokyo
 Toukyou
 東京
 
-とうだいじ
-Todai-ji Temple
-Toudaiji
-東大寺
+とうどり
+[bank] president
+Toudori
+頭取
 
-どうろ
-Roads / Streets
-douro
-道路
+どうぶつ
+animal
+doubutsu
+動物
 
-ときどき
-sometimes
-tokidoki
-時々
+どうぶつえん
+zoo
+Doubutsuen
+動物園
+
+とおい
+far (away)
+Tooi
+遠い
+
+とおく
+far, remote place
+Tooku
+遠く
+
+とおり
+street
+Toori
+通り
+
+とかい
+city
+Tokai
+都会
 
 とくに
 especially
 tokuni
 特に
 
-とこや
-barber's
-Tokoya
-床屋
+とくべつ [な]
+special
+Tokubetsu [na]
+特別 [な]
+
+とけい
+watch, clock
+tokei
+時計
 
 ところ
 place
 tokoro
 所
 
-としだま
-Small gift of money given by parents and relatives to children on New Year’s Day
-Toshidama
-お年玉
+としょかん
+library
+toshokan
+図書館
 
 とち
 land
 Tochi
 土地
 
+とっきゅう
+Express
+tokkyuu
+特急
+
+とっきゅう
+super-express train / limitted express
+Tokkyuu
+特急
+
 どなた
 who (polite)
 donata
 何方
-
-どのぐらい
-how long
-donokurai
-どの位
 
 とまれ
 Stop
@@ -28290,6 +27932,11 @@ Tomare
 bird
 Tori
 鳥
+
+とります
+rob, steal
+Torimasu
+取ります
 
 なか
 in, inside
@@ -28306,30 +27953,10 @@ length
 Nagasa
 長さ
 
-なかま
-colleague, friend
-Nakama
-仲間
-
-なかよくします
-be on good terms with
-Nakayokushimasu
-仲よくします
-
-なくします
-lose (something)
-Nakushimasu
-無くします・なくします
-
-なくなります
-be lost / disappear
-Nakunarimasu
-無くなります・なくなります
-
-なくなります
-be lost / disappear
-Nakunarimasu
-無くなります・なくなります
+なつ
+summer
+natsu
+夏
 
 なに
 what
@@ -28340,11 +27967,6 @@ nani
 something
 nanika
 何か
-
-なみ
-wave
-Nami
-波
 
 なん~
 what~, how many~
@@ -28371,6 +27993,11 @@ Yes? (lit: What is it?)
 nan desu ka
 何ですか
 
+なんでも
+anything
+Nandemo
+何でも
+
 なんにち
 which day of the month, how many days
 nannichi
@@ -28381,11 +28008,6 @@ what year
 nannen
 何年
 
-なんばん
-what number
-nanban
-何番
-
 なんぷん
 what minute
 nanpun
@@ -28395,11 +28017,6 @@ nanpun
 what day of the week
 nanyoubi
 何曜日
-
-にえます
-be cooked, be boiled
-Niemasu
-煮えます
 
 にく
 meat
@@ -28415,11 +28032,6 @@ Nikuya
 west
 Nishi
 西
-
-にじかい
-second party
-Nijikai
-二次会
 
 にしぐち
 west exit
@@ -28441,15 +28053,15 @@ Japanese
 nihongo
 日本語
 
-にほんご
-Japanese
-nihongo
-日本語
-
 にほんじん
 Japanese
 nihonjin
 日本人
+
+にゅういんします
+enter hospital
+Nyuuinshimasu
+入院します
 
 にわかあめ
 sudden rain
@@ -28461,15 +28073,20 @@ popularity (be popular [with students])
 Ninki
 人気
 
-にんぎょう
-doll
-Ningyou
-人形
+ねます
+to sleep, go to bed
+nemasu
+寝ます
 
-のう
-Noh
-Nou
-能
+ねんちゅうぎょうじ
+Annual events
+Nenchuu gyouji
+年中行事
+
+のこります
+remain, be left
+Nokorimasu
+残ります
 
 ～のほう
 place toward ~, direction of ~
@@ -28481,40 +28098,60 @@ drinks
 nomimono
 飲み物
 
-は
-leaf
-Ha
-葉
+のりば
+a fixed place to catch taxis, trains, etc.
+noriba
+乗り場
 
-は
-tooth
-ha
-歯
+のりもの
+vehicle, means of transportation
+Norimono
+乗り物
+
+のんで
+のみます in te-form?
+Nonde
+飲んで
 
 ばいてん
 kiosk
 Baiten
 売店
 
-はがき
-post card
-hagaki
-葉書
+はくさい
+Chinese cabbage
+hakusai
+白菜
 
 はこびます
 carry, transport, to carry from one place to another
 Hakobimasu
 運びます
 
-はしります
-runs, run
-Hashirimasu
-走ります
+はじめましょう
+Let's begin.
+hajimemashou
+始めましょう。
+
+ばしょ
+place
+Basho
+場所
+
+はしらせます
+make run / drive (a vehicle)
+Hashirasemasu
+走らせます
 
 [バスが～] でます
 [a bus] leave, depart
 [basu ga~] Demasu
 [バスが～] 出ます
+
+はたらきすぎ
+working too much
+Hatarakisugi
+働きすぎ
 
 ～はつ
 departing ～
@@ -28530,6 +28167,11 @@ Hakkenshimasu
 invent
 Hatsumeishimasu
 発明します
+
+はなして
+はなします in te-form?
+Hanashite
+話して
 
 はなび
 fireworks
@@ -28551,10 +28193,10 @@ half
 han
 半
 
-ばんごう
-number
-bangou
-番号
+[はんこを～] おします
+affix [a seal], stamp
+[hanko o~] Oshimasu
+[はんこを～] 押します
 
 はんとし
 half a year
@@ -28596,6 +28238,16 @@ drawer
 Hikidashi
 引き出し
 
+ひきます
+pull
+hikimasu
+引きます
+
+ひくい
+low
+hikui
+低い
+
 ひだり
 left (side)
 hidari
@@ -28616,11 +28268,6 @@ How to address people
 hito no yobikata
 人の呼び方
 
-ひとびと
-people
-Hitobito
-人々
-
 ひとりで
 alone, by oneself
 hitoride
@@ -28635,6 +28282,21 @@ Hi ni kakemasu
 date / Fixed Day
 Hinichi
 日にち
+
+びょういん
+hospital
+byouin
+病院
+
+びょうき
+illness, disease
+byouki
+病気
+
+びょうめい
+name of a disease / illness name
+Byoumei
+病名
 
 ひる
 daytime, noon
@@ -28661,6 +28323,11 @@ wide, spacious
 hiroi
 広い
 
+ひろいます
+pick up
+Hiroimasu
+拾います
+
 ヒンディーご
 Hindi
 hindiigo
@@ -28676,25 +28343,30 @@ Filipino
 firipinjin
 フィリピン人
 
-ふうふ
-married couple; husband and wife
-Fuufu
-夫婦
-
-ふたご
-twins
-Futago
-双子
-
-ぶたにく
-pork
-butaniku
-豚肉
+ふく
+clothes
+fuku
+服
 
 ふたり
 couple
 Futari
 二人
+
+ぶちょう
+club president
+Buchou
+部長
+
+ぶちょう
+department head
+Buchou
+部長
+
+ぶつりがく
+physics
+Butsurigaku
+物理学
 
 ふとい
 thick (of large diameter)
@@ -28736,11 +28408,6 @@ sentence
 bun
 文
 
-ぶんかのひ
-Culture Day
-bunka no hi
-文化の日
-
 ぶんらく
 Bunraku
 Bunraku
@@ -28750,6 +28417,11 @@ Bunraku
 Beijing
 pekin
 北京
+
+べつの
+another
+Betsu no
+別の
 
 ベトナムご
 Vietnamese
@@ -28766,20 +28438,25 @@ baby goods
 Bebii youhin
 ベビー用品
 
-[～へ] むかいます
-head for
-[~ e] Mukaimasu
-[～へ] 向かいます
+へや
+room
+heya
+部屋
 
 ペルシアご
 Persian
 perushiago
 ペルシア語
 
-～へん
-the place around ~
-~hen
-～辺
+べんきょう
+study (noun)
+benkyou
+勉強
+
+へんじ
+reply
+Henji
+返事
 
 ぼいん
 vowel
@@ -28791,20 +28468,10 @@ direction
 Hou
 方
 
-ほうこ
-treasury
-Houko
-宝庫
-
-ぼく
-I (informal used by men)
-boku
-僕
-
-[ポケットが～] つきます
-[a pocket] be attached
-[poketto ga~] Tsukimasu
-[ポケットが～] 付きます
+ぼうねんかい
+year-end party
+Bounenkai
+忘年会
 
 [ボタンが～] はずれます
 [a button] be undone/ miss
@@ -28815,11 +28482,6 @@ boku
 pavement, sidewalk
 Hodou
 歩道
-
-ほね
-bone
-Hone
-骨
 
 ポルトガルご
 Portuguese
@@ -28891,65 +28553,25 @@ front, before, a time in the past, before
 Mae
 前
 
-まがります
-bent / to be curved
-Magarimasu
-曲がります
+またせます
+keep (someone) waiting
+Matasemasu
+待たせます
 
-まげます
-bend / curve
-Magemasu
-曲げます
+まち
+town, city
+machi
+町
 
-まげる
-bend
-Mageru
-曲げる
+まちます
+wait
+machimasu
+待ちます
 
-まず
-first of all
-mazu
-まず
-
-また
-again
-mata
-又
-
-まだ
-not yet
-mada
-まだ
-
-まっすぐ
-straight
-massugu
-真っ直ぐ
-
-まつりとめいしょ
-Festivals and places of note
-matsuri to meisho
-祭りと名所
-
-まもります
-keep, follow, obey, protect, defend
-Mamorimasu
-守ります
-
-まるい
-round
-Marui
-丸い
-
-まるがつきます
-to be marked with a circle, to have a circle attached
-Maru ga tsukimasu
-丸が付きます
-
-[まるを～] つけます
-draw [a circle], mark [with a circle], to draw, to add, to mark
-[maru o~] Tsukemasu
-[丸を～] 付けます
+まって
+まちます in te-form?
+Matte
+待って
 
 マレーシアご
 Malaysian
@@ -28961,35 +28583,25 @@ Malaysian
 mareeshiajin
 マレーシア人
 
-まわり
-round, around
-Mawari
-周り
-
 まんなか
 center
 Mannaka
 真ん中
-
-みかんりょう
-imperfective
-mikanryou
-未完了
 
 みぎ
 right (side)
 migi
 右
 
+みじかく
+shortly, briefly
+Mijikaku
+短く
+
 みず
 water
 mizu
 水
-
-みずたま
-polka-dot
-Mizutama
-水玉
 
 みせ
 store, shop
@@ -29000,6 +28612,11 @@ mise
 road, way
 michi
 道
+
+[みちを～] とおります
+pass [along a street]
+[michi o~] Toorimasu
+[道を～] 通ります
 
 [みちを～] ハしります
 run, drive [along a road]
@@ -29016,15 +28633,15 @@ find
 Mitsukemasu
 見つけます
 
+みて
+みます in te-form?
+Mite
+見て
+
 みどりのひ
 Greenery Day
 midori no hi
 みどりの日
-
-みなと
-port, harbor
-Minato
-港
 
 みなみ
 south
@@ -29041,21 +28658,6 @@ ear
 mimi
 耳
 
-むかし
-old days, ancient times, past
-Mukashi
-昔
-
-むぎ
-barley, wheat
-Mugi
-麦
-
-むこう
-over there, the other side
-Mukou
-向こう
-
 むら
 village
 Mura
@@ -29071,25 +28673,10 @@ Mexican
 mekishikojin
 メキシコ人
 
-もういちど［おねがいします］
-Once more [please].
-mou ichido [onegaishimasu]
-もう一度［お願いします］。
-
-もうします
-say (humble equivalent of iimasu)
-Moushimasu
-申します
-
 もうすこし
 a little more
 mou sukoshi
 もう少し
-
-もくじ
-contents
-mokuji
-目次
 
 もたせます
 let hold / give / entrust to
@@ -29106,20 +28693,30 @@ original place
 Moto no tokoro
 元の所
 
-もともと
-originally / from the start / naturally
-Motomoto
-元々 / 元元
+もんだい
+question, problem, trouble, practice question
+mondai
+問題
 
 やおや
 greengrocer's, fruit and vegetable store
 Yaoya
 八百屋
 
+やくがく
+pharmacology
+Yakugaku
+薬学
+
 やこうバス
 night bus
 Yakou basu
 夜行バス
+
+やさい
+vegetable
+yasai
+野菜
 
 やすい
 inexpensive; cheap (thing)
@@ -29135,6 +28732,11 @@ yasumi
 rest, have rest, have a day off, be absent
 yasumimasu
 休みます
+
+[やすみを～] とります
+take [a holiday]
+[yasumi o~] Torimasu
+[休みを～] 取ります
 
 やま
 mountain
@@ -29191,20 +28793,20 @@ celebrity
 Yuumeijin
 有名人
 
+ようじ
+something to do, errand
+youji
+用事
+
 ようしょく
 Western dish
 Youshoku
 洋食
 
-よく
-often, frequently, well
-Yoku
-良く・よく
-
-よく
-often, frequently, well
-Yoku
-良く・よく
+ようふく
+Western clothes
+Youfuku
+洋服
 
 よみかた
 how to read, way of reading
@@ -29225,6 +28827,16 @@ yomimono
 night
 yoru
 夜
+
+よわい
+weak
+yowai
+弱い
+
+よんだ
+よんで in ta-form?
+Yonda
+読んだ
 
 よんぶんのいち
 one fourth
@@ -29266,10 +28878,45 @@ use
 Riyoushimasu
 利用します
 
+りょうり
+dish (cooked food), cooking
+ryouri
+料理
+
+りょかん
+Japanese-style hotel, inn
+Ryokan
+旅館
+
+りょこうがいしゃ
+travel agency
+Ryokougaisha
+旅行会社
+
+りょこう ようひん
+leisure goods / travel goods
+ryokou youhin
+旅行用品
+
+りょこうをします
+travel, make a trip
+ryokou o shimasu
+旅行をします
+
 レジャーようひん
 recreational equipment
 Rejaa youhin
 レジャー用品
+
+れんきゅう
+consecutive holidays
+Renkyuu
+連休
+
+れんしゅう
+exercise, practice
+renshuu
+練習
 
 ロシアご
 Russian
@@ -29281,25 +28928,80 @@ Russian
 roshiajin
 ロシア人
 
+わかい
+young
+wakai
+若い
+
+わかれます
+break up / separate / part ways
+Wakaremasu
+別れます / 分かれます
+
+わけます
+divide / separate / share
+Wakemasu
+別けます / 分けます
+
 ワゴンしゃ
 station wagon, wagon car/vehicle
 wagon sha
 ワゴン車
+
+わすれもの
+things left behind, lost property
+Wasuremono
+忘れ物
+
+わたくし
+I (humble equivalent of わたし)
+Watakushi
+私
 
 わたし
 I
 watashi
 私
 
-わたします
-hand over, pass across
-Watashimasu
-渡します
+わるい
+bad
+warui
+悪い
 
-わたります
-cross
-watarimasu
-渡ります
+わるぐちをいいます
+talk behind someone's back, speak ill of
+Waruguchi o iimasu
+悪口を言います
+
+見ます
+see, look at, watch
+mimasu
+見ます
+
+降ります［でんしゃを ～］
+get off [a train]
+orimasu
+降ります［電車を ～］
+
+借ります
+borrow
+karimasu
+借ります
+
+足ります
+be enough, be sufficient
+tarimasu
+足ります
+
+着ます
+put on (a shirt, etc.)
+kimasu
+着ます
+
+閉店
+Closed
+Heiten
+閉店
 
 母のひ
 Mother's Day
@@ -29309,25 +29011,15 @@ haha no hi
 `;
 
 allUltimateWords["Learned Kanjis - Hard"] = `
-（けんこう）ほけんしょう
-(health) insurance card
-(kenkou) hokenshou
-（健康）保険証
+（みぎへ）まがります
+turn (to the right)
+(migi e) magarimasu
+（右へ）曲がります
 
 ［おつりが～］でます
 [change] come out
 [otsuri ga ~] demasu
 ［お釣りが～］ 出ます
-
-ーーいか
-not more than, ~ under ~ (<=)
--- ika
-ーー以下
-
-ーーいじょう
-not less than, ~ over (>=)
--- ijou
-ーー以上
 
 ーーごうしつ
 room number --
@@ -29354,10 +29046,25 @@ foot, leg
 ashi
 足・脚
 
+あたまが いたい
+have a headache
+Atama ga itai
+頭が 痛い
+
+あつければ
+あつい in conditional form?
+Atsukereba
+暑ければ / 熱ければ
+
 あなが あきます
 Have a hole / There is a hole
 Ana ga akimasu
 穴が開きます
+
+あなた
+you
+anata
+貴方
 
 あんしょうばんごう
 personal identification number, PIN
@@ -29379,35 +29086,15 @@ class leader
 Iinchou
 委員長
 
-いけいようし
-い-adjective
-ikeiyoushi
-い形容詞
-
-いご・しょうぎ
-go, shogi
-Igo, Shougi
-囲碁・将棋
-
-いしゃ
-[medical] doctor
-isha
-医者
-
-いじょうです
-That's all.
-Ijou desu
-以上です
+いこうけい
+volitional
+Ikoukei
+意向形
 
 いす
 chair
 isu
 椅子
-
-いず
-peninsula in Shizuoka Prefecture
-Izu
-伊豆
 
 [いすが～] こわれます
 [a chair] break
@@ -29424,6 +29111,16 @@ sit on [a chair]
 ichigatsu no dai-ni getsuyoubi
 1月の第2月曜日
 
+いちばん〜
+best, the number one, the most ~
+ichiban~
+一番〜
+
+いちばん した
+the bottom
+ichiban shita
+一番下
+
 いっしょうけんめい
 with all one's effort
 Isshoukenmei
@@ -29434,20 +29131,20 @@ together
 isshoni
 一緒に
 
-いっぽうつうこう
-One Way
-Ippoutsuukou
-一方通行
+いっぴきもいません。
+There is not a single (mouse).
+Ippiki mo imasen.
+一匹もいません。
 
 いでんしこうがく
 genetic engineering
 Idenshi kougaku
 遺伝子工学
 
-～いない
-within ~
-~inai
-～以内
+いなか
+countryside, rural area
+inaka
+田舎
 
 いふく
 Clothes
@@ -29459,10 +29156,15 @@ living room
 Ima
 居間
 
-いみ
-meaning
-imi
-意味
+います［こどもが ～］
+have [a child]
+imasu
+居ます［子供が ～］
+
+います［にほんに ～］
+stay, be [in Japan]
+imasu
+居ます［日本に ～］
 
 いりょう
 clothes
@@ -29474,15 +29176,15 @@ make (coffee tea), brew
 iremasu
 淹れます・入れます
 
-[いろが～] かわります
-[the color] change
-[iro ga~] Kawarimasu
-[色が～] 変わります
+うけつけ
+reception desk
+uketsuke
+受付
 
-いんちょう
-[hospital] director
-Inchou
-院長
+うけみけい
+passive
+Ukemikei
+受身形
 
 うせつきんし
 No Right Turn
@@ -29499,45 +29201,20 @@ astronaut
 Uchuuhikoushi
 宇宙飛行士
 
-うみのひ
-Marine Day
-umi no hi
-海の日
-
 うめたてます
 reclaim
 Umetatemasu
 埋め立てます
-
-うりば
-department, counter (in a shop)
-uriba
-売り場
 
 うんてんしょしんしゃちゅうい
 Beginner driver
 Unten shoshinsha chuui
 運転初心者注意
 
-うんどうかい
-athletic meeting
-Undoukai
-運動会
-
 うんどうぐつ
 trainers, sneakers
 Undougutsu
 運動靴
-
-うんどうします
-take exercise
-Undoushimasu
-運動します
-
-えいがかん
-movie theater
-Eigakan
-映画館
 
 えいぎょう
 business, sales
@@ -29554,10 +29231,20 @@ Edo Period (1603-1868)
 Edo jidai
 江戸時代
 
-えんちょう
-[kindergarten] head teacher, principal
-Enchou
-園長
+えび
+lobster / shrimp
+ebi
+海老
+
+えんか
+traditional Japanese popular songs
+Enka
+演歌
+
+えんぎがわるい
+unlucky, ill-omened
+Engi ga warui
+縁起が悪い
 
 おあずけいれ
 deposit
@@ -29599,10 +29286,10 @@ sweets, snacks
 okashi
 お菓子
 
-おきゃくさま
-Mr./Ms. Customer, guest
-Okyakusama
-お客様
+おきば
+place where something is put
+Okiba
+置き場
 
 おくじょう ゆうえんち
 amusement area
@@ -29614,20 +29301,30 @@ gift, present
 Okurimono
 贈り物
 
-おしいれ
-Japanese-style closet
-oshiire
-押し入れ
+おこのみやき
+a type of pancake grilled with meat, vegetables and egg
+Okonomiyaki
+お好み焼き
 
-おしごと
-work, business, job, occupation
-(o)shigoto
-（お）仕事
+おさきに [しつれいします]。
+Excuse me (for leaving before you).
+Osaki ni [shitsurei shimasu].
+お先に [失礼します]。
+
+おちゃをたてます
+make green tea
+Ocha o tatemasu
+お茶を点てます
 
 おといあわせのばんごう
 the number being inquired about
 otoiawase no bangou
 お問い合わせの番号
+
+おとしだま
+money given as a New Year's gift
+[O]toshidama
+お年玉
 
 おととい
 the day before yesterday
@@ -29644,50 +29341,35 @@ It looks good on you / You two look great together
 oniai desu yo
 お似合いですよ
 
-おふりかえ
-transfer
-Ofurikae
-お振替
-
-おふりこみ
-payment
-Ofurikomi
-お振り込み
+おふろ
+bath
+ofuro
+お風呂
 
 おみまい
 Present given when visiting a sick or injured person (flowers, fruit, etc.)
 [O]mimai
 お見舞い
 
-おみやげ
-souvenir, present
-[o]miyage
-お土産
+かいがん
+seaside, seashore
+Kaigan
+海岸
 
-おやこどん
-a bowl of rice with chicken and egg
-Oyakodon
-親子どん
+かいぎ
+meeting, conference, business meeting
+kaigi
+会議
 
-おやこどんぶり
-a bowl of cooked rice with chicken and egg
-Oyakodonburi
-親子どんぶり
+かいぎしつ
+meeting room, conference room
+kaigishitsu
+会議室
 
-おんせん
-hot spring, spa
-Onsen
-温泉
-
-かいがい
-overseas
-Kaigai
-海外
-
-かいがいりょこう
-trip to a foreign country
-Kaigairyokoo
-海外旅行
+[かいぎに～] しゅっせきします
+attend [a meeting]
+[kaigi ni~] Shussekishimasu
+[会議に～] 出席します
 
 がいこうかん
 diplomat, foreign affairs officer
@@ -29699,20 +29381,10 @@ alien registration card
 gaikokujin tourokushou
 外国人登録証
 
-かいさつ
-ticket gate
-Kaisatsu
-改札
-
 かいさつぐち
 ticket barrier
 Kaisatsuguchi
 改札口
-
-かいじょう
-meeting place, hall
-Kaijou
-会場
 
 かいすうけん
 coupon ticket / Multiride Ticket
@@ -29729,20 +29401,10 @@ circular, sending round
 Kairan
 回覧
 
-がか
-painter
-Gaka
-画家
-
 かがくしゃ
 scientist
 Kagakusha
 科学者
-
-[かぎが～] みつかります
-[a key] be found
-[kagi ga~] Mitsukarimasu
-[かぎが～] 見つかります
 
 かきとめ
 registered mail
@@ -29759,30 +29421,10 @@ tuition / school expenses
 Gakuhi
 学費
 
-かくほ
-securing / reservation / arrest
-Kakuho
-確保
-
 かこ
 past
 kako
 過去
-
-かじ
-fire
-Kaji
-火事
-
-かじ
-household matters
-Kaji
-家事
-
-かしゅ
-singer
-Kashu
-歌手
 
 かぜ
 cold, flu
@@ -29794,15 +29436,20 @@ kaze
 [kaze ga~] Fukimasu
 [風が～] 吹きます
 
+かたみち
+one way
+Katamichi
+片道
+
 かちょう
 section head
 Kachou
 課長
 
 がっき
-school term / semester
+musical instrument
 Gakki
-学期
+楽器
 
 がっき
 school term / semester
@@ -29824,6 +29471,11 @@ Household Electrical appliances
 Katei denki seihin
 家庭 電気 製品
 
+かどう
+flower arranging
+Kadou
+華道
+
 かのじょ
 she, her, girlfriend
 kanojo
@@ -29833,6 +29485,11 @@ kanojo
 vase
 Kabin
 花瓶
+
+かぶき
+Traditional Japanese musical drama, traditional Japanese theatrical art
+kabuki
+歌舞伎
 
 [かみが～] やぶれます
 [the paper] tear
@@ -29844,10 +29501,20 @@ Glass products
 Garasu seihin
 ガラス 製品
 
+からだにいい
+good for one's body
+karada ni ii
+体に良い
+
 かんきせん
 ventilation fan
 Kankisen
 換気扇
+
+かんきり
+can opener
+Kankiri
+缶切り
 
 かんこく
 South Korea
@@ -29879,6 +29546,26 @@ janitor / caretaker
 Kanrinin
 管理人
 
+かんりひ
+Maintenance fee
+Kanrihi
+管理費
+
+きいて
+ききます in te-form?
+Kiite
+聞いて / 聴いて
+
+きいろ
+yellow (noun)
+Kiiro
+黄色
+
+きいろい
+yellow (adjective)
+Kiiroi
+黄色い
+
 きおん
 temperature (weather)
 Kion
@@ -29899,15 +29586,15 @@ Kikai
 [ki ga~] Oremasu
 [木が～] 折れます
 
-きげき
-comedy
-Kigeki
-喜劇
-
 きしゃ
 locomotive
 Kisha
 汽車
+
+きちょうひん
+Valuables
+Kichouhin
+貴重品
 
 きっさてん
 coffee shop, cafe
@@ -29929,20 +29616,10 @@ yesterday
 kinou
 昨日
 
-きぶんがわるい
-to feel sick, feel ill
-Kibun ga Warui
-気分が悪い
-
 きまつしけん
 final examination
 Kimatsushiken
 期末試験
-
-きもちがわるい
-unpleasant, disgusting
-Kimochi ga warui
-気持ちが悪い
 
 ぎもんし
 interrogative
@@ -29959,15 +29636,10 @@ take a break, take a rest
 Kyuukeishimasu
 休憩します
 
-きゅうこう
-express train
-Kyuukou
-急行
-
-きゅうこう
-Rapid
-kyuukou
-急行
+ぎゅうどん
+a bowl of rice with beef
+Gyudon
+牛丼
 
 ぎゅうどん
 bowl of rice topped with beef
@@ -29979,25 +29651,25 @@ milk
 Gyuunyuu
 牛乳
 
-きゅうよう
-urgent business
-Kyuuyou
-急用
+きゅうりょう
+salary
+Kyuuryou
+給料
 
-きょうかい
-Christian church
-Kyoukai
-教会
+きょうし
+teacher
+Kyoushi
+教師
 
-きょうと
-Kyoto
-Kyouto
-京都
+きょうし
+teacher, instructor
+kyoushi
+教師
 
-きょか
-permission
-Kyoka
-許可
+きょくせん
+curved line
+Kyokusen
+曲線
 
 きんえんせき
 No smoking seat
@@ -30024,6 +29696,21 @@ Labour Thanksgiving Day
 kinrou kansha no hi
 勤労感謝の日
 
+くうこう
+airport
+kuukou
+空港
+
+[くうこうが～] できます
+[an airport] be made, be completed, come into existence
+[kuukou ga~] Dekimasu
+[空港が～] できます
+
+くだもの
+fruit
+kudamono
+果物
+
 くみたてます
 assemble
 Kumitatemasu
@@ -30039,30 +29726,35 @@ business administration
 Keieigaku
 経営学
 
-けいかくをたてる
-to make a plan
-Keikaku o Tateru
-計画を立てる
+けいけん
+experience
+Keiken
+経験
 
 けいざいがく
 economics
 Keizaigaku
 経済学
 
-けいたい～
-portable ~
-Keitai~
-携帯～
+けいさん
+Calculation
+Keisan
+計算
+
+けいさんき
+calculator
+Keisanki
+計算機
+
+けいさんします
+calculate
+Keisanshimasu
+計算します
 
 けいたいでんわ
 cellular phones
 Keitai denwa
 携帯電話
-
-けいようし
-adjective
-keiyoushi
-形容詞
 
 けいようしぶん
 adjective (predicate) sentence
@@ -30079,11 +29771,6 @@ scenery, view
 Keshiki
 景色
 
-けしょう
-makeup
-Keshou
-化粧
-
 けしょうしつ
 Toilet / Restroom
 Keshoushitsu
@@ -30094,15 +29781,15 @@ cosmetics
 Keshouhin
 化粧品
 
+けってい
+decision, determination
+Kettei
+決定
+
 げりを します
 have diarrhoea
 Geri wo shimasu
 下痢を します
-
-けんきゅうしゃ
-researcher, scholar, research worker
-kenkyuusha
-研究者
 
 げんきん
 cash
@@ -30119,6 +29806,11 @@ National Foundation Day
 kenkoku kinen no hi
 建国記念の日
 
+げんじものがたり
+"The Tale of Genji" (Japanese novel)
+Genji monogatari
+源氏物語
+
 けんじょうご
 humble
 Kenjougo
@@ -30129,10 +29821,15 @@ architect
 Kenchikuka
 建築家
 
-げんばくドーム
-Atomic Bomb Dome, dome commemorating the atomic bombing of Hiroshima
-Genbaku doomu
-原爆ドーム
+けんちくがく
+architecture
+Kenchikugaku
+建築学
+
+けんどう
+kendo (Japanese style fencing)
+Kendou
+剣道
 
 けんぽうきねんび
 Constitution Memorial Day
@@ -30149,40 +29846,25 @@ sweetheart, boyfriend, girlfriend
 Koibito
 恋人
 
-こうえん
-park
-kouen
-公園
-
-ごうか [な]
-gorgeous
-Gouka [na]
-豪華 [な]
-
-こうぎ
-lecture
-Kougi
-講義
-
 こうきょう りょうきん ふりこみ
 Payment of utility charges
 Koukyou ryoukin furikomi
 公共 料金 振り込み
 
-こうじちゅう
-Under construction
-Koujichuu
-工事中
-
-こうじょう
-factory
-Koujou
-工場
-
 こうそくどうろ
 motorway, expressway
 Kousokudouro
 高速道路
+
+こうちゃ
+black tea
+koucha
+紅茶
+
+こうつう
+transportation, traffic
+koutsuu
+交通
 
 こうとうがっこう
 upper secondary (senior high) school
@@ -30194,15 +29876,15 @@ high school student
 Koutougakkou seito
 高等学校生徒
 
-こうばん
-police box
-Kouban
-交番
-
 こうべし
 Kobe City
 koubeshi
 神戸市
+
+こくさい~
+international~
+kokusai
+国際〜
 
 こくさいかんけい
 international relations
@@ -30214,15 +29896,15 @@ international relations
 Kokusai kankeigaku
 国際関係学
 
-こっせつ
-bone fracture
-Kossetsu
-骨折
+こくさいでんわ
+international call
+Kokusaidenwa
+国際電話
 
-こどもふく
-children's clothes
-kodomofuku
-子ども服
+ことば
+word, language
+kotoba
+言葉
 
 ごりょうしん
 parents (someone else's)
@@ -30239,20 +29921,25 @@ this evening, tonight
 konban
 今晩
 
+さいきん
+recently, these days
+saikin
+最近
+
 さいこうきおん ど
 the highest temperature
 Saikou kion do
 最高気温 ℃ (ど)
 
-さいしょに
-first of all
-Saisho ni
-最初に
-
 さいていきおん ど
 the lowest temperature
 Saitei kion do
 最低気温 ℃ (ど)
+
+ざいりょう
+material, ingredient
+Zairyou
+材料
 
 さかや
 off-licence, liquor store
@@ -30264,25 +29951,15 @@ index
 sakuin
 索引
 
+さしあげます
+humble expression for あげます
+Sashiagemasu
+差し上げます
+
 さしだしにん
 Sender's
 Sashidashinin
 差出人
-
-さしみ
-sliced raw fish
-sashimi
-刺身
-
-さどう
-tea ceremony
-sadou
-茶道
-
-さむけが します
-feel a chill
-Samuke ga shimasu
-寒気が します
 
 さらいしゅう
 the week after next
@@ -30294,35 +29971,35 @@ balance inquiry
 Zandakashoukai
 残高照会
 
-しあい
-game, match
-shiai
-試合
-
-[しあいに～] でます
-participate [in the game]
-[shiai ni~] Demasu
-[試合に～] 出ます
+さんま
+mackerel pike
+sanma
+秋刀魚
 
 しえきけい
 causative
 Shiekikei
 使役形
 
-しおからい
-salty
-Shiokarai
-塩辛い
+じかい
+next time
+Jikai
+次回
 
-[じかんに～] おくれます
-be late [for an appointment, etc.]
-[jikan ni~] Okuremasu
-[時間に～] 遅れます
+[しきが～] はじまります
+[a ceremony] begin, start
+[shiki ga~] Hajimarimasu
+[式が～] 始まります
 
-[じかんを～] みます
-check [time]
-[jikan o~] Mimasu
-[時間を～] 見ます
+じけん
+incident / crime / event
+Jiken
+事件
+
+じけん
+incident, case
+Jiken
+事件
 
 [しけんに～] ごうかくします
 pass [an examination]
@@ -30334,10 +30011,15 @@ fail [an examination]
 [shiken ni~] Shippaishimasu
 [試験に～] 失敗します
 
-[しけんを～] うけます
-take [an examination]
-[shiken o~] Ukemasu
-[試験を～] 受けます
+じこ
+accident / incident
+Jiko
+事故
+
+[じこが～] おきます
+[an accident] happen
+[jiko ga~] Okimasu
+[事故が～] 起きます
 
 じこくひょう
 timetable, chart
@@ -30349,10 +30031,20 @@ Please introduce yourself. / Self-introduction please.
 jiko shoukai o onegaishimasu
 自己紹介をお願いします。
 
-しごとをやめます
-retire, stop working
-Shigoto o yamemasu
-仕事をやめます
+[じこに～] あいます
+encounter [an accident]
+[jiko ni~] Aimasu
+[事故に～] 遭います
+
+ししつ
+fat, oil
+Shishitsu
+脂質
+
+じじつ
+fact / truth
+Jijitsu
+事実
 
 じしょ
 dictionary
@@ -30363,6 +30055,16 @@ jisho
 earthquake
 Jishin
 地震
+
+しぜん
+nature
+Shizen
+自然
+
+じっけん
+experiment
+Jikken
+実験
 
 じっこう
 execution / practice / implementation
@@ -30384,6 +30086,16 @@ real ability / actual capacity
 Jitsuryoku
 実力
 
+してん
+branch office
+Shiten
+支店
+
+してんちょう
+branch manager
+Shitenchou
+支店長
+
 じどうけんばいき
 ticket machine
 Jidou kenbaiki
@@ -30393,11 +30105,6 @@ Jidou kenbaiki
 intransitive verb
 Jidoushi
 自動詞
-
-じどうしゃ
-automobile, motor vehicle
-jidousha
-自動車
 
 じどうはんばいき
 vending machine
@@ -30424,35 +30131,45 @@ office supplies
 Jimuyouhin
 事務用品
 
+しめい
+full name / name
+Shimei
+氏名
+
 しやくしょ
 town hall, city hall, municipal office
 shiyakusho
 市役所
 
-しゃしん
-photograph
-shashin
-写真
+しゃもじ
+rice paddle
+Shamoji
+杓文字
 
-しゅうでん
-last train
-Shuuden
-終電
+しゅうてん
+last stop / terminal (of a train/bus line)
+Shuuten
+終点
 
 じゅうどう
 judo
 Juudou
 柔道
 
+じゆうに
+freely
+Jiyuu ni
+自由に
+
 しゅうにゅう
 income
 Shuunyuu
 収入
 
-しゅうぶんのひ
-Autumnal Equinox Day
-shuubun no hi
-秋分の日
+しゅうまつ
+weekend
+shuumatsu
+週末
 
 じゅうやく
 director
@@ -30474,10 +30191,15 @@ national holiday
 shukusaijitsu
 祝祭日
 
-しゅだい
-topic
-shudai
-主題
+しゅくだい
+homework
+shukudai
+宿題
+
+しゅしょう
+prime minister
+shushou
+首相
 
 じゅつご
 predicate
@@ -30494,20 +30216,25 @@ go on a business trip
 shucchoushimasu
 出張します
 
+しゅふ
+housewife
+Shufu
+主婦
+
 じゅんかいいん
 associate member / semi-regular member
 Jun-kaiin
 準会員
 
+じゅんきゅう
+semi-express train
+Junkyuu
+準急
+
 じゅんびちゅう
 In preparation
 Junbichuu
 準備中
-
-しょうかいします
-introduce
-shoukai shimasu
-紹介します
 
 しょうかき
 fire extinguisher
@@ -30524,25 +30251,20 @@ Do not use.
 Shiyoukinshi
 使用禁止
 
-じょうけんけい
-conditional
-Joukenkei
-条件形
+しょうたいします
+invite
+Shoutaishimasu
+招待します
 
-しょうせつ
-novel
-Shousetsu
-小説
+しょうぼうしょ
+fire/ambulance station
+shoubousho
+消防署
 
-しょうせつか
-novelist
-Shousetsuka
-小説家
-
-しようちゅう
-in use
-Shiyouchuu
-使用中
+しょうらい
+future
+Shourai
+将来
 
 しょうわのひ
 Showa Day
@@ -30553,16 +30275,6 @@ shouwa no hi
 Occupations
 shokugyou
 職業
-
-しょくじします
-have a meal, dine
-shokujishimasu
-食事します
-
-しょくどう
-dining hall, canteen
-shokudou
-食堂
 
 しょくひ
 food expenses
@@ -30599,10 +30311,20 @@ document, papers
 Shorui
 書類
 
-しんごう
-traffic light
-shingou
-信号
+しりょう
+materials, data
+shiryou
+資料
+
+しんかんせん
+bullet train
+shinkansen
+新幹線
+
+しんけいしつ [な]
+nervous
+Shinkeishitsu [na]
+神経質 [な]
 
 しんごうをみぎへまがってください
 Turn to the right at the signal.
@@ -30624,25 +30346,20 @@ Shinto shrine
 jinja
 神社
 
-しんせつ（な）
-helpful, kind, considerate (not used about one's own family members)
-shinsetsu na
-親切（な）
-
-しんせつにします
-be kind to
-Shinsetsu ni shimasu
-親切にします
+しんせき
+relatives
+Shinseki
+親戚
 
 しんにゅうきんし
 No Entry
 Shinnyuukinshi
 進入禁止
 
-すいえい
-swimming
-Suiei
-水泳
+すいか
+watermelon
+suika
+西瓜
 
 ずいぶん
 very
@@ -30654,16 +30371,6 @@ mathematics
 Suugaku
 数学
 
-すし
-rice with vinegar topped with raw fish
-sushi
-寿司
-
-すなお [な]
-obedient, gentle
-Sunao [na]
-素直 [な]
-
 すばやく
 quickly / swiftly / nimbly
 Subayaku
@@ -30674,10 +30381,10 @@ athlete
 Supootsu senshu
 スポーツ選手
 
-せいかく
-Personality, character
-Seikaku
-性格
+せいかがく
+biochemistry
+Seikagaku
+生化学
 
 せいかつ
 life; living
@@ -30694,11 +30401,6 @@ living expenses
 Seikatsuhi
 生活費
 
-せいこうします
-succeed
-Seikoushimasu
-成功します
-
 せいじか
 politician
 Seijika
@@ -30714,10 +30416,10 @@ coming-of-age celebration
 Seijinshiki
 成人式
 
-せいせき
-performance, score, result, grade (on a test, etc.)
-Seiseki
-成績
+せいじんのひ
+Coming-of-Age Day
+seijin no hi
+成人の日
 
 せいとかいちょう
 student council president
@@ -30729,10 +30431,15 @@ products, manufactured goods
 seihin
 製品
 
-せいよく
-sexual desire / libido
-Seiyoku
-性欲
+せいようかします
+be Westernized
+Seiyoukashimasu
+西洋化します
+
+せいりします
+put (things) in order, tidy up
+Seiri shimasu
+整理します
 
 せがたかい
 tall (person)
@@ -30744,55 +30451,70 @@ take responsibility / hold responsibility
 Sekinin o mochimasu
 責任を 持ちます
 
-せきゆ
-oil
-Sekiyu
-石油
+せっけいします
+design, plan
+Sekkeishimasu
+設計します
 
-せつめいします
-explain
-setsumei shimasu
-説明します
-
-せつめいしょ
-explanatory pamphlet, instruction book
-Setsumeisho
-説明書
+せつぞくし
+conjunction
+setsuzokushi
+接続詞
 
 せなか
 back
 Senaka
 背中
 
-ぜひ
-by all means, please
-zehi
-是非
-
 せんたくき
 washing machine
 Sentakuki
 洗濯機
 
-ぜんぶ
-all
-zenbu
-全部
+せんたくします
+do the laundry, wash
+sentaku shimasu
+洗濯します
 
-ぜんぶで
-in total
-zenbude
-全部で
+せんたくもの
+washing, laundry
+Sentakumono
+洗濯物
+
+せんめんじょ
+washroom
+Senmenjo
+洗面所
+
+せんもん
+major, specialty, field of study, Fields of study
+senmon
+専門
+
+せんもんがっこう
+technical college, professional school
+Senmongakkou
+専門学校
 
 そうおん
 noise
 Souon
 騒音
 
-そうだんします
-consult, discuss
-Soudanshimasu
-相談します
+そうさ
+operation
+Sousa
+操作
+
+そうたいします
+leave [work or school] earlier than usual
+Soutai shimasu
+早退します
+
+ぞうとうのしゅうかん
+Exchanging gifts
+zoutou no shuukan
+贈答の習慣
 
 そくど
 speed / velocity
@@ -30824,40 +30546,30 @@ Health and Sports Day
 taiiku no hi
 体育の日
 
-だいがくいん
-postgraduate course, graduate school
-Daigakuin
-大学院
-
-だいがくいんせい
-graduate student
-Daigakuinsee
-大学院生
-
-[だいがくに～] かよいます
-go to and from [university]
-[daigaku ni~] Kayoimasu
-[大学に～] 通います
+たいいんします
+leave hospital
+Taiinshimasu
+退院します
 
 [だいがくを～] そつぎょうします
 graduate [from a university]
 [daigaku o~] Sotsugyoushimasu
 [大学を～] 卒業します
 
-たいけん
-experience
-Taiken
-体験
-
-たいしかん
-embassy
-taishikan
-大使館
+だいこん
+Japanese radish / mooli
+daikon
+大根
 
 たいせき
 volume / cubic content
 Taiseki
 体積
+
+だいとうりょう
+president (of an country)
+daitouryou
+大統領
 
 だいぶつ
 Great Buddha
@@ -30879,45 +30591,85 @@ Keep out.
 Tachiirikinshi
 立入禁止
 
-たてもの
-building
-tatemono
-建物
+たどうし
+transitive verb
+Tadoushi
+他動詞
+
+たび
+tabi (one type socks)
+Tabi
+足袋
+
+だめ[な]
+no good, not permitted, impossible
+Dame[na]
+駄目[な]
+
+たんご（ご）
+word
+tango (go)
+単語（語）
+
+たんじょうび
+birthday
+tanjoubi
+誕生日
+
+たんしんしゃ
+single person / person living alone (away from family)
+Tanshinsha
+単身者
 
 たんすいかぶつ
 carbohydrates
 Tansuikabutsu
 炭水化物
 
-たんだい
-junior college
-Tandai
-短大
-
 たんんにんのせんせい
 homeroom teacher
 Tannin no sensei
 担任の先生
+
+ちが でます
+bleed
+Chi ga demasu
+血が 出ます
 
 ちきゅう
 earth
 Chikyuu
 地球
 
-ちじ
-governor
-Chiji
-知事
+ちく...ねん
+... years old (years since construction)
+Chiku...nen
+築...年
 
-ちゃいろ
-brown (noun)
-Chairo
-茶色
+ちく 3ねん
+3 years old (built 3 years ago)
+Chiku san-nen
+築 3年
 
-ちゃいろい
-brown (adjective)
-Chairoi
-茶色い
+ちこくします
+be late, come late
+Chikoku shimasu
+遅刻します
+
+ちゅうおうく
+Chuo Ward
+chuuouku
+中央区
+
+ちゅうおうぐち
+central exit
+Chuuouguchi
+中央口
+
+ちゅうおうせん
+Central Line
+Chuuou-sen
+中央線
 
 ちゅうしゃ
 injection
@@ -30939,55 +30691,55 @@ parking lot, car park
 chuushajou
 駐車場
 
-ちょうし
-condition, state of health
-choushi
-調子
+ちょうさ
+investigation, survey
+Chousa
+調査
 
 ちょうしがいい
 be in a good condition
 choushi ga ii
 調子が良い
 
-ちょうしがわるい
-be in a bad condition
-choushi ga warui
-調子が悪い
-
-ちょうちょう
-town mayor
-Chouchou
-町長
+ちょうせつします
+adjust
+Chousetsushimasu
+調節します
 
 ちょうはつ
 long hair
 Chouhatsu
 長髪
 
+ちょうりし
+cook
+Chourishi
+調理師
+
 ちょきんします
 save money
 Chokinshimasu
 貯金します
 
-ちょくせつ
-directly
-Chokusetsu
-直接
+ちょくせん
+straight line
+Chokusen
+直線
 
-つうがく
-commuting to school / attending school
-Tsuugaku
-通学
+ついらくします
+fall, crash
+Tsuiraku shimasu
+墜落します
+
+つうきん
+commuting to work
+Tsuukin
+通勤
 
 つうしんはんばい
 mail order, mail-order sales
 Tsuushinhanbai
 通信販売
-
-つうち
-notice / notification / report
-Tsuuchi
-通知
 
 つうちょうきにゅう
 updating your passbook
@@ -30999,20 +30751,15 @@ be made / be produced
 Tsukaremasu
 作られます / 造られます
 
+つぎの でんしゃ
+next train
+tsugino densha
+次の電車
+
 つけもの
 pickles
 Tsukemono
 漬物
-
-つごうがいい
-convenient (concerning time)
-Tsugou ga ii
-都合がいい
-
-つごうがわるい
-inconvenient (concerning time), to have a scheduling conflict
-Tsugou ga warui
-都合が悪い
 
 ていきゅうび
 Regular holiday
@@ -31029,11 +30776,6 @@ polite style of speech
 teineitai
 丁寧体
 
-てきとう [な]
-suitable, proper
-Tekitou [na]
-適当 [な]
-
 てちょう
 personal organiser, pocket notebook, dairy
 techou
@@ -31044,15 +30786,25 @@ electrical appliances
 denka seihin
 電化製品
 
-[でんきが～] きえます
-[a light] go off, disappear
-[denki ga~] Kiemasu
-[電気が～] 消えます
-
 てんきん
 job transfer / relocation
 tenkin
 転勤
+
+[でんげんを～] いれます
+turn on [the power switch]
+[dengen o~] Iremasu
+[電源を～] 入れます
+
+[でんげんを～] きります
+turn off [the power switch]
+[dengen o~] Kirimasu
+[電源を～] 切ります
+
+てんさい
+genius
+tensai
+天才
 
 でんしじしょ
 electronic dictionary
@@ -31073,11 +30825,6 @@ Tenseki koke o shouzezu
 dotted line
 Tensen
 点線
-
-でんち
-battery
-denchi
-電池
 
 でんとうぶんか・ごらく
 Traditional culture and entertainment
@@ -31114,6 +30861,11 @@ tool, instrument, equipment, implements
 Dougu
 道具
 
+どうし
+verb
+doushi
+動詞
+
 どうして
 why
 doushite
@@ -31129,45 +30881,45 @@ Toshogu Shrine, shrine dedicated to Tokugawa Ieyasu in Nikko, Tochigi Prefecture
 Toushouguu
 東照宮
 
+とうだいじ
+Todai-ji Temple
+Toudaiji
+東大寺
+
 とうちゃくします
 arrive
 Touchakushimasu
 到着します
 
-どうぶつ
-animal
-doubutsu
-動物
+どうろ
+Roads / Streets
+douro
+道路
 
-どうぶつえん
-zoo
-Doubutsuen
-動物園
+ときどき
+sometimes
+tokidoki
+時々
 
-とかい
-city
-Tokai
-都会
+とこや
+barber's
+Tokoya
+床屋
 
-とくべつ [な]
-special
-Tokubetsu [na]
-特別 [な]
+としだま
+Small gift of money given by parents and relatives to children on New Year’s Day
+Toshidama
+お年玉
 
 とちゅうで
 on the way, in the midst of
 Tochuu de
 途中で
 
-とっきゅう
-Express
-tokkyuu
-特急
-
-とっきゅう
-super-express train / limitted express
-Tokkyuu
-特急
+とって
+とります in te-form?
+Totte
+取って / 撮って
 
 とどうふけん
 prefecture (all 47 prefectures)
@@ -31179,6 +30931,11 @@ friend
 tomodachi
 友達
 
+とりかえます
+exchange
+Torikaemasu
+取り替えます
+
 とりにく
 chicken
 toriniku
@@ -31189,15 +30946,15 @@ prime minister
 Naikaku souri daijin
 内閣総理大臣
 
-なけいようし
-な-adjective
-nakeiyoushi
-な形容詞
+なかま
+colleague, friend
+Nakama
+仲間
 
-なら
-Nara
-Nara
-奈良
+なす
+egg plant / aubergine
+nasu
+茄子
 
 なんかい
 what floor
@@ -31214,10 +30971,20 @@ how old
 nansai
 何歳
 
+なんばん
+what number
+nanban
+何番
+
 [にくが～] やけます
 [meat] be roasted, be grilled
 [niku ga~] Yakemasu
 [肉が～] 焼けます
+
+にじかい
+second party
+Nijikai
+二次会
 
 にじがでます
 rainbow
@@ -31244,6 +31011,11 @@ luggage, baggage, parcel
 nimotsu
 荷物
 
+[にもつが～] おちます
+[baggage] fall down
+[nimotsu ga~] Ochimasu
+[荷物が～] 落ちます
+
 [にもつが] かたづきます
 [boxes] be put in order
 [nimotsu ga~] Katadukimasu (or) Katazukimasu
@@ -31254,11 +31026,6 @@ nimotsu
 [nimotsu ga~] Todokimasu
 [荷物が～] 届きます
 
-にゅういんします
-enter hospital
-Nyuuinshimasu
-入院します
-
 にゅうがくいわい
 Gift celebrating admission to school (money, stationery, book, etc.)
 Nyuugakuiwai
@@ -31268,6 +31035,21 @@ Nyuugakuiwai
 immigration bureau
 Nyuukokukanrikyoku
 入国管理局
+
+にんぎょう
+doll
+Ningyou
+人形
+
+にんじん
+carrot
+ninjin
+人参
+
+[ねつが～] つづきます
+[high temperature] continue
+[netsu ga~] Tsuzukimasu
+[熱が～] 続きます
 
 ねっしん [な]
 Earnest, Enthusiastic, Passionate, Zealous
@@ -31284,55 +31066,35 @@ New Year's greeting card
 nengajou
 年賀状
 
-ねんちゅうぎょうじ
-Annual events
-Nenchuu gyouji
-年中行事
-
-のしぶくろ
-Special decorated envelope for money gifts
-Noshibukuro
-熨斗袋
-
-のりもの
-vehicle, means of transportation
-Norimono
-乗り物
+ハいけんします
+see (humble equivalent of みます)
+Haikenshimasu
+拝見します
 
 はいしゃ
 dentist, dentist's
 haisha
 歯医者
 
-はが いたい
-have a toothache
-Ha ga itai
-歯が 痛い
-
-はかせ
-doctor
-Hakase
-博士
+はがき
+post card
+hagaki
+葉書
 
 はきけが します
 feel sick, nauseous
 Hakike ga shimasu
 吐き気が します
 
-はくさい
-Chinese cabbage
-hakusai
-白菜
-
 はくぶつかん
 museum
 Hakubutsukan
 博物館
 
-ばしょ
-place
-Basho
-場所
+はじめ
+the beginning
+hajime
+初め・始め
 
 ばっきん
 fine / penalty fee
@@ -31353,16 +31115,6 @@ Hayai
 early, quickly, fast
 hayaku
 早く・速く
-
-[ハを～] みがきます
-brush [one's teeth], polish
-[ha o~] Migakimasu
-[歯を～] 磨きます
-
-ばんぐみ
-program, broadcast program
-Bangumi
-番組
 
 ばんごはん
 supper, dinner
@@ -31389,11 +31141,6 @@ airplane
 hikouki
 飛行機
 
-びじゅつ
-fine arts
-bijutsu
-美術
-
 びじゅつかん
 art museum, art gallery
 bijutsukan
@@ -31414,55 +31161,55 @@ Emergency medicine / Emergency supplies
 Hijou youhin
 非常用品
 
-ひつよう[な]
-necessary, essential
-Hitsuyou[na]
-必要[な]
+ひだりじんごろう
+famous Japanese sculptor of the Edo Period (1594-1651)
+Hidari Jingorou
+左甚五郎
 
-ひめじ
-Himeji
-Himeji
-姫路
+ひっこしします
+to move (to another place to live), relocate
+hikkoshi shimasu
+引っ越しします
 
-ひめじじょう
-Himeji Castle
-Himejijou
-姫路城
+ひとびと
+people
+Hitobito
+人々
 
 びよういん
 Beauty parlor
 Biyouin
 美容院
 
-びょうき
-illness, disease
-byouki
-病気
-
 ひょうごけん
 Hyogo Prefecture
 hyougoken
 兵庫県
-
-びようし
-beautician
-Biyoushi
-美容師
-
-びょうめい
-name of a disease / illness name
-Byoumei
-病名
 
 ひろしま
 Hiroshima
 Hiroshima
 広島
 
+ふうせん
+balloon
+Fuusen
+風船
+
 ふくいんちょう
 vice class leader
 Fukuinchou
 副委員長
+
+[ふくが～] よごれます
+[the clothes] get dirty
+[fuku ga~] Yogoremasu
+[服が～] 汚れます
+
+ふくしゅうします
+review one's lesson
+Fukushuushimasu
+復習します
 
 ふくせいとかいちょう
 vice student council president
@@ -31479,30 +31226,40 @@ ladies' wear
 fujinfuku
 婦人服
 
-ぶちょう
-club president
-Buchou
-部長
+ふたご
+twins
+Futago
+双子
 
-ぶちょう
-department head
-Buchou
-部長
+ぶたにく
+pork
+butaniku
+豚肉
+
+ふつう
+local (train)
+futsuu
+普通
 
 ふつうたい
 plain style of speech
 futsuutai
 普通体
 
+ふつうの
+ordinary, common, usual
+Futsuu no
+普通の
+
 ぶっか
 commodity prices, (consumer) prices
 bukka
 物価
 
-ぶつりがく
-physics
-Butsurigaku
-物理学
+ふなびん
+sea mail
+funabin
+船便
 
 ふみきり
 railway crossing
@@ -31513,6 +31270,16 @@ Fumikiri
 Plastics / Plastic products
 Purasuchikku seihin
 プラスチック 製品
+
+ふろば
+bathroom
+Furoba
+お風呂場
+
+ぶんかのひ
+Culture Day
+bunka no hi
+文化の日
 
 ぶんけい
 sentence pattern
@@ -31529,10 +31296,15 @@ stationery
 bunbougu
 文房具
 
-へや
-room
-heya
-部屋
+べつべつに
+separately, individually
+betsubetsu ni
+別々に
+
+べんぴを します
+be constipated
+Benpi wo shimasu
+便秘を します
 
 ほいくえん
 nursery school
@@ -31559,11 +31331,6 @@ announcement, broadcast
 Housou
 放送
 
-ぼうねんかい
-year-end party
-Bounenkai
-忘年会
-
 ほうほう
 method
 Houhou
@@ -31574,10 +31341,15 @@ law
 Houritsugaku
 法律学
 
-ほしうらない
-horoscope
-Hoshiuranai
-星占い
+ぼくじょう
+ranch, farm
+bokujou
+牧場
+
+ぼしゅう
+recruitment
+Boshuu
+募集
 
 ほしょうしょ
 guarantee
@@ -31589,15 +31361,15 @@ pedestrian bridge
 Hodoukyou
 歩道橋
 
-ホンコン
-Hong Kong
-honkon
-香港
-
 ほんだな
 bookshelf
 Hondana
 本棚
+
+ほんとう
+truth, fact
+Hontou
+本当
 
 まいばん
 every night
@@ -31609,20 +31381,40 @@ The second row from the front
 Mae kara niretsume
 前から 2列目
 
-まるがり
-close-cropped cut
-Marugari
-丸刈り
+まちがい
+mistake
+Machigai
+間違い
+
+まちがえます
+make a mistake
+Machigaemasu
+間違えます
+
+まっすぐ
+straight
+massugu
+真っ直ぐ
+
+まつりとめいしょ
+Festivals and places of note
+matsuri to meisho
+祭りと名所
+
+まんが
+manga, cartoon, comic strip, comic book
+Manga
+漫画
 
 まんざい・らくご
 manzai, rakugo
 Manzai, Rakugo
 漫才・落語
 
-[みちを～] とおります
-pass [along a street]
-[michi o~] Toorimasu
-[道を～] 通ります
+みずたま
+polka-dot
+Mizutama
+水玉
 
 みつあみ
 braids
@@ -31633,6 +31425,26 @@ Mitsuami
 folk
 Minyou
 民謡
+
+むしあつけ
+hot and humid
+Mushiatsui
+蒸し暑い
+
+むすこ
+(my) son
+Musuko
+息子
+
+むすこさん
+(someone else's) son
+Musukosan
+息子さん
+
+むらさきしきぶ
+Heian Period (9th century) female novelist who wrote "The Tale of Genji" (973?-1014?)
+Murasaki Shikibu
+紫式部
 
 むりょう
 free of charge
@@ -31659,11 +31471,6 @@ noun (predicate) sentence
 meishibun
 名詞文
 
-めいれいけい
-imperative
-Meireikei
-命令形
-
 めがさめます
 wake up
 Me ga samemasu
@@ -31684,35 +31491,25 @@ to wake up, to awaken, to come to one's senses
 Mezamemasu
 目覚めます
 
+めしあがります
+honorific expression for たべます and のみます
+Meshiagarimasu
+召し上がります
+
 めをさまします
 to wake up, to awaken, to open one's eyes
 Me wo samashimasu
 目を覚まします
 
-めんせき
-Area
-Menseki
-面積
+もういちど［おねがいします］
+Once more [please].
+mou ichido [onegaishimasu]
+もう一度［お願いします］。
 
-めんせつ
-interview
-Mensetsu
-面接
-
-もうしこみ
-Application
-Moushikomi
-申し込み
-
-もうしこみます
-apply for, enter for
-Moushikomimasu
-申し込みます
-
-もうしわけありません
-I'm sorry/Excuse me.
-Moushiwake arimasen
-申し訳ありません
+もくじ
+contents
+mokuji
+目次
 
 もくてきご
 object
@@ -31724,11 +31521,6 @@ emergency grab bag, disaster evacuation bag
 Mochidashibukuro
 持出袋
 
-もちろん
-of course
-mochiron
-勿論
-
 もとかの
 ex-girlfriend
 Motokano
@@ -31739,10 +31531,10 @@ ex-boyfriend
 Motokare
 元彼 / 元カレ
 
-もみじ
-maple, red leaves of autumn
-momiji
-紅葉
+もともと
+originally / from the start / naturally
+Motomoto
+元々 / 元元
 
 もよおしもの かいじょう
 event hall
@@ -31754,20 +31546,20 @@ grilled meat
 Yakiniku
 焼き肉
 
-やくがく
-pharmacology
-Yakugaku
-薬学
+やきゅう
+baseball
+yakyuu
+野球
+
+やきゅうをします
+play baseball
+yakyuu o shimasu
+野球をします
 
 やくしょくめい
 Positions in society, Job title, Position name
 yakushokumei
 役職名
-
-やくそく
-appointment, promise
-yakusoku
-約束
 
 やくにたちます
 be useful
@@ -31779,20 +31571,10 @@ put to use / make use of
 Yakunitatemasu
 役に立てます
 
-やさしい
-easy (problem); kind (person)
-Yasashii
-優しい / 易しい
-
-やじるし
-arrow (sign)
-Yajirushi
-矢印
-
-[やすみを～] とります
-take [a holiday]
-[yasumi o~] Torimasu
-[休みを～] 取ります
+やさいいため
+sautéed vegetables
+Yasai itame
+野菜炒め
 
 やまのぼり
 mountain climbing
@@ -31804,15 +31586,15 @@ amusement park
 Yuuenchi
 遊園地
 
+ゆうびんきょく
+post office
+yuubinkyoku
+郵便局
+
 ゆうびんきょくいん
 postman
 Yuubinkyokuin
 郵便局員
-
-ゆきまつり
-Snow Festival in Sapporo
-Yuki-matsuri
-雪祭り
 
 ゆしゅつします
 export
@@ -31824,50 +31606,20 @@ import
 Yunyuushimasu
 輸入します
 
-ようじ
-something to do, errand
-youji
-用事
-
 ようす
 situation, condition, appearance
 Yousu
 様子
 
-ようせき
-capacity / volume (holding capacity)
-Youseki
-容積
-
-ようふく
-Western clothes
-Youfuku
-洋服
+ようちえん
+kindergarten
+Youchien
+幼稚園
 
 よしゅうします
 prepare one's lesson
 Yoshuushimasu
 予習します
-
-よてい
-plan, schedule
-Yotei
-予定
-
-よていひょう
-schedule
-Yoteihyou
-予定表
-
-よやく
-reservation
-Yoyaku
-予約
-
-よやくします
-reserve, book
-yoyaku shimasu
-予約します
 
 よ予約せき
 Reserved seat
@@ -31894,6 +31646,11 @@ study abroad
 ryuugaku shimasu
 留学します
 
+りゅうがくせい
+foreign student
+ryuugakusei
+留学生
+
 りようし
 barber
 Riyoushi
@@ -31909,60 +31666,35 @@ parents (my)
 ryoushin
 両親
 
-りょかん
-Japanese-style hotel, inn
-Ryokan
-旅館
+りょけん
+passport
+Ryoken
+旅券
 
-りょこうがいしゃ
-travel agency
-Ryokougaisha
-旅行会社
-
-りょこう ようひん
-leisure goods / travel goods
-ryokou youhin
-旅行用品
-
-りょこうをします
-travel, make a trip
-ryokou o shimasu
-旅行をします
+りょひ
+travel expenses / travel allowance
+Ryohi
+旅費
 
 りんご
 apple
 ringo
 林檎
 
-るすばん
-looking after a house during the owner's absence
-Rusuban
-留守番
-
 れいがい
 exception
 reigai
 例外
-
-れいぞうこ
-refrigerator
-reizouko
-冷蔵庫
 
 れいぶん
 example sentence
 reibun
 例文
 
-れきし
-history
-Rekishi
-歴史
-
-れんきゅう
-consecutive holidays
-Renkyuu
-連休
+れんらくします
+contact
+Renrakushimasu
+連絡します
 
 ろうか
 corridor, hallway, hall
@@ -31979,45 +31711,25 @@ Rokuon-ji Temple (Kinkaku-ji Temple)
 Rokuonji (Kinkakuji)
 鹿苑寺（金閣寺）
 
-わかれます
-break up / separate / part ways
-Wakaremasu
-別れます / 分かれます
-
-わけます
-divide / separate / share
-Wakemasu
-別けます / 分けます
+わしつ
+Japanese-style room
+washitsu
+和室
 
 わしょく
 Japanese dish
 Washoku
 和食
 
-わすれもの
-things left behind, lost property
-Wasuremono
-忘れ物
-
 わたしたち
 we
 watashitachi
 私達
 
-わるぐちをいいます
-talk behind someone's back, speak ill of
-Waruguchi o iimasu
-悪口を言います
-
 われものちゅうい
 Fragile
 Waremono chuui
 割れ物注意
-
-閉店
-Closed
-Heiten
-閉店
 
 `;
 
@@ -32026,15 +31738,15 @@ const appUltimateSettings = {
     "ほうそう::announcement, broadcast": 1,
     "はなれた::remote": 1
   },
-  "currentLesson": "Lesson 50",
+  "currentLesson": "Questions",
   "isHard": false,
   "displayMode": "custom",
   "customDisplayConfig": {
     "lineCount": 4,
     "lines": [
+      "romaji",
       "english",
       "japanese",
-      "romaji",
       "kanji"
     ],
     "bigText": "kanji",
@@ -32042,7 +31754,7 @@ const appUltimateSettings = {
   },
   "readingGap": "2",
   "quizMode": "quiz1",
-  "quizOrder": "original",
+  "quizOrder": "random",
   "revealRomaji": false,
   "focusedWordIndex": -1,
   "selectedWordIndices": [],
@@ -32059,7 +31771,6 @@ const appUltimateSettings = {
     "All Masu Form Verbs",
     "Connectors",
     "Group I",
-    "Group II",
     "Group III",
     "Honorifics",
     "Grm Terms",
@@ -32094,7 +31805,12 @@ const appUltimateSettings = {
     "Raku",
     "Temp 3",
     "Setsu",
-    "Chuu"
+    "Chuu",
+    "All Forms n4 and n5",
+    "Polite and Humble and Honorific",
+    "Occupations",
+    "Temp 3 Hard",
+    "Numbers Random Quiz"
   ],
   "similarWordGroups": [
     {
@@ -32104,9 +31820,10 @@ const appUltimateSettings = {
   "hiddenCategories": [],
   "othersHiddenSourceGroups": [],
   "othersHiddenLevels": [],
-  "lastDestCategory": "All V",
-  "activeDbGroup": "Ultimate Dumps",
+  "lastDestCategory": "G2",
+  "activeDbGroup": "Ultimate Main",
   "showCategoryModeActive": true,
+  "showKanjiInfo": true,
   "ultimateCategoryPartitions": {
     "Honorifics": "Dumps",
     "All Masu Form Verbs": "Dumps",
@@ -32142,7 +31859,9 @@ const appUltimateSettings = {
     "Duolingo": "Dumps",
     "Easy 03": "Main",
     "Jidoushi Sentakuki": "Main",
-    "Learned Kanjis": "Main"
+    "Learned Kanjis": "Main",
+    "Polite and Humble and Honorific": "Main",
+    "Numbers Random Quiz": "Dumps"
   },
   "customCategoryOrders": {
     "Ultimate Main": [
@@ -32190,8 +31909,13 @@ const appUltimateSettings = {
       "Single Letter",
       "Temp",
       "Temp 3",
+      "Temp 3 Hard",
       "Temp2",
-      "Ue"
+      "Ue",
+      "Chuu",
+      "Occupations",
+      "Polite and Humble and Honorific",
+      "All Forms n4 and n5"
     ],
     "Ultimate Dumps": [
       "All Masu Form Verbs",
@@ -32245,13 +31969,11 @@ const appUltimateSettings = {
       "Genki 22",
       "Genki 23",
       "Group I",
-      "Group II",
       "Group III",
       "Half Words",
       "Honorifics",
       "InTransitive Verbs",
       "Ko So Aso",
-      "Lesson 28",
       "Lesson 29",
       "Lesson 30",
       "Lesson 31",
@@ -32286,19 +32008,31 @@ const appUltimateSettings = {
   "multiCategoryConfig": {
     "active": false,
     "categories": [
-      "Lesson 28",
-      "Lesson 29",
-      "Lesson 30",
-      "Lesson 31",
-      "Lesson 32",
-      "Lesson 33",
-      "Lesson 34",
-      "Lesson 35",
-      "Lesson 36",
-      "Lesson 37",
-      "Lesson 38",
-      "Lesson 39",
-      "Lesson 40"
+      "Extra 26",
+      "Extra 27",
+      "Extra 28",
+      "Extra 29",
+      "Extra 30",
+      "Extra 31",
+      "Extra 32",
+      "Extra 33",
+      "Extra 34",
+      "Extra 35",
+      "Extra 36",
+      "Extra 37",
+      "Extra 38",
+      "Extra 39",
+      "Extra 40",
+      "Extra 41",
+      "Extra 42",
+      "Extra 43",
+      "Extra 44",
+      "Extra 45",
+      "Extra 46",
+      "Extra 47",
+      "Extra 48",
+      "Extra 49",
+      "Extra 50"
     ],
     "mode": "both"
   },
@@ -32342,9 +32076,9 @@ const appUltimateSettings = {
     "N5 Genki": "Genki 09",
     "N4 Genki": "Genki 13",
     "Others": "Kou",
-    "Ultimate": "Lesson 49",
-    "Ultimate Main": "Romaji",
-    "Ultimate Dumps": "Lesson 50"
+    "Ultimate": "Learned Kanjis",
+    "Ultimate Main": "Questions",
+    "Ultimate Dumps": "Multi-Category View"
   },
   "clCategoryCount": 5
 };

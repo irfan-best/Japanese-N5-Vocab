@@ -302,6 +302,10 @@
         <span class="stat-label">Dumps Total:</span>
         <span id="stat-ultimate-dumps-words" class="stat-value">0</span>
       </div>
+      <div id="stat-ultimate-left-item" class="stat-item hidden" title="(Left Count) / (Main Total - Left Count)">
+        <span class="stat-label">Left/Rem:</span>
+        <span id="stat-ultimate-left-words" class="stat-value">0/0</span>
+      </div>
     </div>
 
     <!-- Quick Keyboard Selection Instructions (Visual cue only on desktop, hidden on mobile) -->
@@ -740,6 +744,10 @@
                 <td>Focus global search input.</td>
               </tr>
               <tr>
+                <td><kbd>F</kbd></td>
+                <td>Toggle fullscreen.</td>
+              </tr>
+              <tr>
                 <td><kbd>R</kbd></td>
                 <td>Reset storage cache.</td>
               </tr>
@@ -874,6 +882,7 @@ kenkyuusha</pre>
           <option value="N2">N2</option>
           <option value="N1">N1</option>
           <option value="Ultimate" id="opt-db-level-ultimate">Ultimate</option>
+          <option value="Only N4 and N5" id="opt-db-level-only-n4-n5">Only N4 and N5</option>
         </select>
       </div>
       <div class="quiz-option-group" style="margin-bottom: 1.5rem;">
@@ -889,9 +898,22 @@ kenkyuusha</pre>
           <option value="Genki" id="opt-db-group-genki">Genki</option>
           <option value="Kanji" id="opt-db-group-kanji">Kanji</option>
           <option value="Ultimate" id="opt-db-group-ultimate">Ultimate</option>
+          <option value="Only N4 and N5" id="opt-db-group-only-n4-n5">Only N4 and N5</option>
           <option value="Main" id="opt-db-group-main" class="hidden">Main</option>
           <option value="Dump" id="opt-db-group-dump" class="hidden">Dump</option>
         </select>
+      </div>
+      <div class="quiz-option-group" style="margin-bottom: 0.75rem;">
+        <label for="chk-show-kanji-info" class="settings-checkbox-label">
+          <input type="checkbox" id="chk-show-kanji-info">
+          <span>Show Kanji Info</span>
+        </label>
+      </div>
+      <div class="quiz-option-group" style="margin-bottom: 1.5rem;">
+        <label for="chk-special-mode" class="settings-checkbox-label">
+          <input type="checkbox" id="chk-special-mode">
+          <span>Special</span>
+        </label>
       </div>
       <div class="modal-actions" style="margin-top: 1.5rem;">
         <button onclick="closeActiveModal()" class="btn btn-primary btn-large" style="width: 100%;">Close Settings</button>
@@ -980,7 +1002,7 @@ kenkyuusha</pre>
         <input type="text" id="edit-word-romaji" class="quiz-text-input">
       </div>
       <div class="quiz-option-group">
-        <label for="edit-word-kanji">Kanji</label>
+        <label for="edit-word-kanji" id="label-edit-word-kanji" class="clickable-kanji-label" title="Click to open WaniKani kanji links in new tabs">Kanji <svg class="open-kanji-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 4px; vertical-align: middle; opacity: 0.7;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></label>
         <input type="text" id="edit-word-kanji" class="quiz-text-input">
       </div>
       <div class="quiz-option-group">
@@ -1385,7 +1407,10 @@ kenkyuusha</pre>
   <!-- Scripts -->
   <script src="Points.js"></script>
   <script src="Ultimate.js"></script>
+  <script src="OnlyN4AndN5.js"></script>
   <script src="words.js"></script>
+  <script src="../WaniKani Custom Kanji Website/kanji_to_name_map.js"></script>
+  <script src="../WaniKani Custom Kanji Website/kanji to alternative map.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

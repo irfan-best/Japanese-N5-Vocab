@@ -21,6 +21,7 @@ const DEFAULT_SETTINGS = {
   isSelectionModeActive: false,
   activeTagFilter: "",
   customCategories: [],
+  groupCustomCategories: {},
   similarWordGroups: [],
   hiddenCategories: [],
   othersHiddenSourceGroups: [],
@@ -28,12 +29,15 @@ const DEFAULT_SETTINGS = {
   lastDestCategory: "",
   activeDbGroup: "N5 Lessons",
   showCategoryModeActive: true,
+  showKanjiInfo: false,
+  specialMode: false,
   ultimateCategoryPartitions: {},
   customCategoryOrders: {},
   multiCategoryConfig: null,
   lastGroupCategories: {
     "Ultimate Main": "Phrases",
     "Ultimate Dumps": "Lesson 01",
+    "Only N4 and N5": "Dummy Category",
     "N5 Lessons": "Lesson 01",
     "N5 Others": "Questions",
     "N5 Grammer": "Grm 01",
@@ -81,10 +85,15 @@ const DEFAULT_SETTINGS = {
 let currentSettings = { ...DEFAULT_SETTINGS };
 let currentWordsDb = {}; // Standard DB: Maps lesson key to array of parsed word objects
 let currentUltimateWordsDb = {}; // Ultimate DB: Maps category key to array of parsed word objects
+let currentOnlyN4AndN5WordsDb = {}; // Only N4 and N5 DB: Isolated single-group database
 
 function isUltimateMode() {
   return currentSettings.activeDbGroup === "Ultimate" ||
          (typeof currentSettings.activeDbGroup === 'string' && currentSettings.activeDbGroup.startsWith("Ultimate"));
+}
+
+function isOnlyN4AndN5Mode() {
+  return currentSettings.activeDbGroup === "Only N4 and N5";
 }
 
 function getUltimateCategoryPartition(categoryName) {
@@ -153,6 +162,7 @@ function setUltimateCategoryPartition(categoryName, partition) {
 }
 
 function getActiveDb() {
+  if (isOnlyN4AndN5Mode()) return currentOnlyN4AndN5WordsDb;
   return isUltimateMode() ? currentUltimateWordsDb : currentWordsDb;
 }
 
@@ -298,7 +308,7 @@ function showToast(message, type = 'info') {
   `;
   
   // Close toast on button click
-  toast.querySelector('.toast-close').addEventListener('click', () => {
+  toast.querySelector('.toast-close')?.addEventListener('click', () => {
     toast.remove();
   });
   
@@ -565,7 +575,9 @@ function saveSettings() {
       localStorage.setItem('ultimate_category_partitions', JSON.stringify(currentSettings.ultimateCategoryPartitions));
     } catch (e) {}
   }
-  if (isUltimateMode()) {
+  if (isOnlyN4AndN5Mode()) {
+    localStorage.setItem('only_n4_n5_app_settings', JSON.stringify(currentSettings));
+  } else if (isUltimateMode()) {
     localStorage.setItem('ultimate_app_settings', JSON.stringify(currentSettings));
   } else {
     localStorage.setItem('n5_app_settings', JSON.stringify(currentSettings));
@@ -575,7 +587,12 @@ function saveSettings() {
 }
 
 function saveWords() {
-  if (isUltimateMode()) {
+  if (isOnlyN4AndN5Mode()) {
+    const dbCopy = { ...currentOnlyN4AndN5WordsDb };
+    delete dbCopy["Search Results"];
+    delete dbCopy["Search Results - Hard"];
+    localStorage.setItem('only_n4_n5_words', JSON.stringify(dbCopy));
+  } else if (isUltimateMode()) {
     const dbCopy = { ...currentUltimateWordsDb };
     delete dbCopy["Search Results"];
     delete dbCopy["Search Results - Hard"];
@@ -594,7 +611,7 @@ function cleanCategoryNameForUI(cat) {
   const isHard = cat.endsWith(" - Hard");
   const base = isHard ? cat.replace(" - Hard", "") : cat;
   
-  if (isUltimateMode()) {
+  if (isUltimateMode() || isOnlyN4AndN5Mode()) {
     return isHard ? base + " (Hard)" : base;
   }
   
@@ -826,6 +843,7 @@ function loadState() {
   let settingsInitializedFromJs = false;
   let wordsInitializedFromJs = false;
   let ultimateWordsInitializedFromJs = false;
+  let onlyN4N5WordsInitializedFromJs = false;
 
   // Clear search query on load so it's not maintained/restored on refresh
   localStorage.removeItem('n5_search_term');
@@ -833,19 +851,22 @@ function loadState() {
   // URL Category data
   const urlCatData = getCategoryDataFromUrl();
   const isUrlUltimate = !!(urlCatData && (urlCatData.group === "Ultimate" || (typeof urlCatData.group === 'string' && urlCatData.group.startsWith("Ultimate"))));
+  const isUrlOnlyN4N5 = !!(urlCatData && urlCatData.group === "Only N4 and N5");
 
   // 1. Load Settings
-  const settingsKey = isUrlUltimate ? 'ultimate_app_settings' : 'n5_app_settings';
-  const savedSettings = localStorage.getItem(settingsKey) || (!isUrlUltimate ? localStorage.getItem('n5_app_settings') : null);
+  const settingsKey = isUrlUltimate ? 'ultimate_app_settings' : (isUrlOnlyN4N5 ? 'only_n4_n5_app_settings' : 'n5_app_settings');
+  const savedSettings = localStorage.getItem(settingsKey) || (!isUrlUltimate && !isUrlOnlyN4N5 ? localStorage.getItem('n5_app_settings') : null);
   if (savedSettings) {
     currentSettings = { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) };
     if (currentSettings.currentLesson === 'Search Results') {
-      currentSettings.currentLesson = (currentSettings.lastGroupCategories && currentSettings.lastGroupCategories[currentSettings.activeDbGroup]) || "Lesson 01";
+      currentSettings.currentLesson = (currentSettings.lastGroupCategories && currentSettings.lastGroupCategories[currentSettings.activeDbGroup]) || (isUrlOnlyN4N5 ? "Dummy Category" : "Lesson 01");
     }
   } else {
     if (isUrlUltimate && typeof appUltimateSettings !== 'undefined') {
       currentSettings = { ...DEFAULT_SETTINGS, ...appUltimateSettings };
-    } else if (typeof appSettings !== 'undefined') {
+    } else if (isUrlOnlyN4N5 && typeof appOnlyN4AndN5Settings !== 'undefined') {
+      currentSettings = { ...DEFAULT_SETTINGS, ...appOnlyN4AndN5Settings };
+    } else if (!isUrlOnlyN4N5 && typeof appSettings !== 'undefined') {
       currentSettings = { ...DEFAULT_SETTINGS, ...appSettings };
     } else {
       currentSettings = { ...DEFAULT_SETTINGS };
@@ -855,6 +876,9 @@ function loadState() {
 
   if (!currentSettings.customCategories) {
     currentSettings.customCategories = [];
+  }
+  if (!currentSettings.groupCustomCategories || typeof currentSettings.groupCustomCategories !== 'object') {
+    currentSettings.groupCustomCategories = {};
   }
   if (!currentSettings.similarWordGroups) {
     currentSettings.similarWordGroups = [];
@@ -877,6 +901,24 @@ function loadState() {
   if (currentSettings.showCategoryModeActive === undefined) {
     currentSettings.showCategoryModeActive = true;
   }
+  if (currentSettings.showKanjiInfo === undefined) {
+    currentSettings.showKanjiInfo = false;
+  }
+  try {
+    const savedShowKanjiInfo = localStorage.getItem('n5_show_kanji_info');
+    if (savedShowKanjiInfo !== null) {
+      currentSettings.showKanjiInfo = (savedShowKanjiInfo === 'true');
+    }
+  } catch (e) {}
+  if (currentSettings.specialMode === undefined) {
+    currentSettings.specialMode = false;
+  }
+  try {
+    const savedSpecialMode = localStorage.getItem('n5_special_mode');
+    if (savedSpecialMode !== null) {
+      currentSettings.specialMode = (savedSpecialMode === 'true');
+    }
+  } catch (e) {}
   if (!currentSettings.customDisplayConfig) {
     currentSettings.customDisplayConfig = { ...DEFAULT_SETTINGS.customDisplayConfig };
   } else {
@@ -1035,6 +1077,66 @@ function loadState() {
     }
   }
 
+  // 3b. Load Only N4 and N5 Words
+  const savedOnlyN4N5Words = localStorage.getItem('only_n4_n5_words');
+  if (savedOnlyN4N5Words) {
+    currentOnlyN4AndN5WordsDb = JSON.parse(savedOnlyN4N5Words);
+    for (const key in currentOnlyN4AndN5WordsDb) {
+      if (Array.isArray(currentOnlyN4AndN5WordsDb[key])) {
+        currentOnlyN4AndN5WordsDb[key].forEach(w => {
+          if (!w.tags) w.tags = [];
+        });
+      }
+    }
+    if (typeof allOnlyN4AndN5Words !== 'undefined' && !localStorage.getItem('only_n4_n5_seeded_all_n4_n5')) {
+      let didSeed = false;
+      ['All N5', 'All N5 - Hard', 'All N4', 'All N4 - Hard'].forEach(k => {
+        if (!(k in currentOnlyN4AndN5WordsDb) && allOnlyN4AndN5Words[k]) {
+          currentOnlyN4AndN5WordsDb[k] = parseWords(allOnlyN4AndN5Words[k]);
+          didSeed = true;
+        }
+      });
+      if (didSeed) {
+        localStorage.setItem('only_n4_n5_words', JSON.stringify(currentOnlyN4AndN5WordsDb));
+      }
+      localStorage.setItem('only_n4_n5_seeded_all_n4_n5', 'true');
+    }
+    if (typeof allOnlyN4AndN5Words !== 'undefined' && !localStorage.getItem('only_n4_n5_seeded_verbs_n4_n5')) {
+      let didSeedVerbs = false;
+      ['Verbs N5', 'Verbs N5 - Hard', 'Verbs N4', 'Verbs N4 - Hard'].forEach(k => {
+        if (!(k in currentOnlyN4AndN5WordsDb) && allOnlyN4AndN5Words[k]) {
+          currentOnlyN4AndN5WordsDb[k] = parseWords(allOnlyN4AndN5Words[k]);
+          didSeedVerbs = true;
+        }
+      });
+      if (didSeedVerbs) {
+        localStorage.setItem('only_n4_n5_words', JSON.stringify(currentOnlyN4AndN5WordsDb));
+      }
+      localStorage.setItem('only_n4_n5_seeded_verbs_n4_n5', 'true');
+    }
+  } else {
+    currentOnlyN4AndN5WordsDb = {};
+    if (typeof allOnlyN4AndN5Words !== 'undefined') {
+      for (const key in allOnlyN4AndN5Words) {
+        currentOnlyN4AndN5WordsDb[key] = parseWords(allOnlyN4AndN5Words[key]);
+      }
+    }
+    onlyN4N5WordsInitializedFromJs = true;
+  }
+
+  if (Object.keys(currentOnlyN4AndN5WordsDb).filter(k => !k.endsWith(" - Hard")).length === 0) {
+    currentOnlyN4AndN5WordsDb["Dummy Category"] = [];
+  }
+
+  for (const key in currentOnlyN4AndN5WordsDb) {
+    if (!key.endsWith(" - Hard")) {
+      const hKey = key + " - Hard";
+      if (!currentOnlyN4AndN5WordsDb[hKey]) {
+        currentOnlyN4AndN5WordsDb[hKey] = [];
+      }
+    }
+  }
+
   // Migrate suffixes G1->G5, E1->E5, G2->G4, E2->E4
   migrateCustomCategorySuffixes();
 
@@ -1098,12 +1200,13 @@ function loadState() {
     if (!currentWordsDb[hStr]) currentWordsDb[hStr] = [];
   }
 
-  // Ensure custom categories exist in active DB
-  currentSettings.customCategories.forEach(cat => {
-    const db = getActiveDb();
-    if (!db[cat]) db[cat] = [];
-    if (!db[cat + " - Hard"]) db[cat + " - Hard"] = [];
-  });
+  // Ensure custom categories exist in active DB (only for standard DB; standalone DBs track their own category keys)
+  if (!isUltimateMode() && !isOnlyN4AndN5Mode() && (!urlCatData || (!isUrlUltimate && !isUrlOnlyN4N5))) {
+    currentSettings.customCategories.forEach(cat => {
+      if (!currentWordsDb[cat]) currentWordsDb[cat] = [];
+      if (!currentWordsDb[cat + " - Hard"]) currentWordsDb[cat + " - Hard"] = [];
+    });
+  }
 
   // 4. Category Data from URL (Priority over local storage)
   if (urlCatData && urlCatData.category) {
@@ -1133,6 +1236,9 @@ function loadState() {
   }
   if (ultimateWordsInitializedFromJs) {
     localStorage.setItem('ultimate_words', JSON.stringify(currentUltimateWordsDb));
+  }
+  if (onlyN4N5WordsInitializedFromJs) {
+    localStorage.setItem('only_n4_n5_words', JSON.stringify(currentOnlyN4AndN5WordsDb));
   }
 }
 
@@ -1251,11 +1357,19 @@ function playNextCardInPlayAll() {
   saveSettings();
   renderCards();
 
-  // Scroll active card into view
-  const card = document.querySelector(`.vocab-card[data-index="${playAllIndex}"]`);
-  if (card) {
-    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    card.classList.add('speaking-active');
+  // Scroll active card(s) into view
+  const activeCards = document.querySelectorAll ? document.querySelectorAll(`.vocab-card[data-index="${playAllIndex}"]`) : [];
+  if (activeCards && activeCards.length > 0) {
+    if (typeof activeCards[0].scrollIntoView === 'function') {
+      activeCards[0].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    activeCards.forEach(c => c.classList.add('speaking-active'));
+  } else {
+    const card = document.querySelector(`.vocab-card[data-index="${playAllIndex}"]`);
+    if (card) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      card.classList.add('speaking-active');
+    }
   }
 
   const word = words[playAllIndex];
@@ -1333,6 +1447,19 @@ function getLessonsForActiveGroup() {
   const group = currentSettings.activeDbGroup || "N5 Lessons";
   const lessons = [];
   
+  if (isOnlyN4AndN5Mode()) {
+    const allKeys = Object.keys(currentOnlyN4AndN5WordsDb).filter(k =>
+      !k.endsWith(" - Hard") &&
+      k !== "Search Results" &&
+      k !== "Show All Words" &&
+      k !== "Same Meaning" &&
+      k !== "Same Romaji" &&
+      k !== "Similar Words" &&
+      k !== "Multi-Category View"
+    );
+    return allKeys;
+  }
+
   if (isUltimateMode()) {
     const activePartition = (group === "Ultimate Dumps" || group === "Ultimate Dump") ? "Dumps" : "Main";
     const allKeys = Object.keys(currentUltimateWordsDb).filter(k => 
@@ -1429,6 +1556,8 @@ function getLessonsForActiveGroup() {
 
   else if (group === "Others" || (group.endsWith("Others") && !group.includes("Grammer"))) {
     const isOtherCat = (k) => {
+      const assignedGrp = getAssignedCustomGroup(k);
+      if (assignedGrp && assignedGrp !== group) return false;
       return !k.endsWith(" - Hard") &&
              !k.endsWith(" G5") && !k.endsWith(" G4") && !k.endsWith(" G3") && !k.endsWith(" G2") && !k.endsWith(" G1") &&
              !k.endsWith(" E5") && !k.endsWith(" E4") && !k.endsWith(" E3") && !k.endsWith(" E2") && !k.endsWith(" E1") &&
@@ -1470,7 +1599,75 @@ function getLessonsForActiveGroup() {
     });
   }
 
+  getGroupCustomCategories(group).forEach(cat => {
+    if (!lessons.includes(cat)) {
+      lessons.push(cat);
+    }
+  });
+
   return lessons;
+}
+
+/** Return custom categories created specifically inside the given standard group. */
+function getGroupCustomCategories(group) {
+  if (!group || !currentSettings.groupCustomCategories || typeof currentSettings.groupCustomCategories !== 'object') {
+    return [];
+  }
+  const list = currentSettings.groupCustomCategories[group];
+  if (!Array.isArray(list)) return [];
+  return list.filter(cat => cat && !cat.endsWith(" - Hard"));
+}
+
+/** Return the standard group a custom category is explicitly assigned to, or null. */
+function getAssignedCustomGroup(catName) {
+  if (!catName || !currentSettings.groupCustomCategories || typeof currentSettings.groupCustomCategories !== 'object') {
+    return null;
+  }
+  const baseName = catName.endsWith(" - Hard") ? catName.replace(" - Hard", "") : catName;
+  for (const grp of Object.keys(currentSettings.groupCustomCategories)) {
+    const list = currentSettings.groupCustomCategories[grp];
+    if (Array.isArray(list) && list.includes(baseName)) {
+      return grp;
+    }
+  }
+  return null;
+}
+
+/** Assign a custom category cleanly to targetGroup, removing it from any prior group assignment. */
+function assignCustomCategoryToGroup(catName, targetGroup) {
+  if (!catName || !targetGroup) return;
+  if (!currentSettings.groupCustomCategories || typeof currentSettings.groupCustomCategories !== 'object') {
+    currentSettings.groupCustomCategories = {};
+  }
+  removeCustomCategoryFromGroups(catName);
+  if (!Array.isArray(currentSettings.groupCustomCategories[targetGroup])) {
+    currentSettings.groupCustomCategories[targetGroup] = [];
+  }
+  if (!currentSettings.groupCustomCategories[targetGroup].includes(catName)) {
+    currentSettings.groupCustomCategories[targetGroup].push(catName);
+  }
+}
+
+/** Rename a category across all groupCustomCategories entries. */
+function renameCustomCategoryInGroups(oldName, newName) {
+  if (!oldName || !newName || !currentSettings.groupCustomCategories || typeof currentSettings.groupCustomCategories !== 'object') return;
+  for (const grp of Object.keys(currentSettings.groupCustomCategories)) {
+    const list = currentSettings.groupCustomCategories[grp];
+    if (Array.isArray(list)) {
+      const idx = list.indexOf(oldName);
+      if (idx >= 0) list[idx] = newName;
+    }
+  }
+}
+
+/** Remove a category from all groupCustomCategories entries. */
+function removeCustomCategoryFromGroups(catName) {
+  if (!catName || !currentSettings.groupCustomCategories || typeof currentSettings.groupCustomCategories !== 'object') return;
+  for (const grp of Object.keys(currentSettings.groupCustomCategories)) {
+    if (Array.isArray(currentSettings.groupCustomCategories[grp])) {
+      currentSettings.groupCustomCategories[grp] = currentSettings.groupCustomCategories[grp].filter(c => c !== catName);
+    }
+  }
 }
 
 function getCategoryOrderGroupKey() {
@@ -1784,7 +1981,7 @@ function getShowAllWords() {
 function belongsToAnyCustomCategory(word) {
   if (!word) return false;
   const cats = getAllCategoriesForWord(word);
-  if (isUltimateMode()) {
+  if (isUltimateMode() || isOnlyN4AndN5Mode()) {
     const currentCat = currentSettings.currentLesson;
     return cats.some(c => c !== currentCat);
   }
@@ -1829,7 +2026,7 @@ function getAllCategoriesForWord(word) {
   if (!word || !word.japanese || !word.english) return [];
   const wordJp = word.japanese.trim();
   const wordEng = word.english.trim();
-  const dbGroup = isUltimateMode() ? "Ultimate" : (currentSettings.activeDbGroup || "standard");
+  const dbGroup = isOnlyN4AndN5Mode() ? "Only N4 and N5" : (isUltimateMode() ? "Ultimate" : (currentSettings.activeDbGroup || "standard"));
   const cacheKey = `${dbGroup}::${wordJp}::${wordEng}`;
 
   if (!wordCategoriesCache) {
@@ -2217,6 +2414,8 @@ function populateHiddenCategoriesUI() {
 
     // Add Others groups custom categories
     const isOtherCat = (k) => {
+      const assignedGrp = getAssignedCustomGroup(k);
+      if (assignedGrp && assignedGrp !== group) return false;
       return !k.endsWith(" - Hard") &&
              !k.endsWith(" G5") && !k.endsWith(" G4") && !k.endsWith(" G3") && !k.endsWith(" G2") && !k.endsWith(" G1") &&
              !k.endsWith(" E5") && !k.endsWith(" E4") && !k.endsWith(" E3") && !k.endsWith(" E2") && !k.endsWith(" E1") &&
@@ -2393,7 +2592,8 @@ function removeWordFromSpecificCategory(word, categoryName) {
       hardIndex: savedHardIndex,
       savedHardWord: savedHardWord,
       wordDisplay: word.japanese,
-      isUltimate: isUltimateMode()
+      isUltimate: isUltimateMode(),
+      isOnlyN4AndN5: isOnlyN4AndN5Mode()
     };
 
     saveWords();
@@ -2411,8 +2611,8 @@ function undoLastWordRemoval() {
     return;
   }
 
-  const { categoryName, normalIndex, savedNormalWord, hardIndex, savedHardWord, wordDisplay, isUltimate } = lastRemovedWordUndoAction;
-  const db = isUltimate ? currentUltimateWordsDb : currentWordsDb;
+  const { categoryName, normalIndex, savedNormalWord, hardIndex, savedHardWord, wordDisplay, isUltimate, isOnlyN4AndN5 } = lastRemovedWordUndoAction;
+  const db = isOnlyN4AndN5 ? currentOnlyN4AndN5WordsDb : (isUltimate ? currentUltimateWordsDb : currentWordsDb);
   let restored = false;
 
   // Restore into normal list at the exact previous position
@@ -2445,6 +2645,43 @@ function undoLastWordRemoval() {
   } else {
     showToast("Failed to restore word.", "danger");
   }
+}
+
+function formatSingleKanjiInfo(kanjiChar) {
+  if (!kanjiChar) return "";
+  const nameMap = (typeof kanji_to_name_map !== 'undefined' && kanji_to_name_map) ? kanji_to_name_map : {};
+  const altMap = (typeof kanji_to_alternative_map !== 'undefined' && kanji_to_alternative_map) ? kanji_to_alternative_map : {};
+  const mainMeaning = nameMap[kanjiChar] || "";
+  const alts = Array.isArray(altMap[kanjiChar])
+    ? altMap[kanjiChar].filter(a => a && String(a).trim().length > 0)
+    : [];
+  if (!mainMeaning && alts.length === 0) return "";
+  let info = mainMeaning;
+  if (alts.length > 0) {
+    info += (info ? " " : "") + `(${alts.join(", ")})`;
+  }
+  return `${kanjiChar} -> ${info}`;
+}
+
+function renderWordKanjiInfo(container, word) {
+  if (!currentSettings.showKanjiInfo) return;
+  const kanjis = getWordKanjis(word);
+  if (!kanjis || kanjis.length === 0) return;
+
+  const lines = kanjis.map(k => formatSingleKanjiInfo(k)).filter(Boolean);
+  if (lines.length === 0) return;
+
+  const infoDiv = document.createElement('div');
+  infoDiv.className = 'card-kanji-info-list';
+
+  lines.forEach(lineText => {
+    const row = document.createElement('div');
+    row.className = 'card-kanji-info-item';
+    row.textContent = lineText;
+    infoDiv.appendChild(row);
+  });
+
+  container.appendChild(infoDiv);
 }
 
 function renderWordCategoryTags(container, word) {
@@ -2740,7 +2977,7 @@ if (typeof window !== 'undefined') {
 function updateAppHeaderTitle() {
   const headerTitle = document.getElementById('app-header-title') || document.querySelector('.logo-area h1');
   if (headerTitle) {
-    headerTitle.textContent = isUltimateMode() ? "Ultimate" : "N5 Vocab";
+    headerTitle.textContent = isOnlyN4AndN5Mode() ? "Only N4 and N5" : (isUltimateMode() ? "Ultimate" : "N5 Vocab");
   }
 }
 
@@ -2839,6 +3076,29 @@ function renderCards() {
   if (statHard) statHard.textContent = hardCount;
   if (statSelected) statSelected.textContent = selectedCount;
 
+  // For "Ultimate" group: if there is at least one word in hard category, show Hard text in sky blue color (#38bdf8)
+  const labelHard = document.querySelector('label[for="mode-hard"]');
+  const statHardElem = document.getElementById('stat-hard-count');
+  const statHardItem = statHardElem ? (statHardElem.closest ? statHardElem.closest('.stat-item') : statHardElem.parentElement) : null;
+  const isUltimateAndHasHard = isUltimateMode() && (hardCount > 0);
+
+  if (labelHard) {
+    if (isUltimateAndHasHard) {
+      labelHard.classList.add('hard-has-words');
+      labelHard.style.color = '#38bdf8';
+    } else {
+      labelHard.classList.remove('hard-has-words');
+      labelHard.style.color = '';
+    }
+  }
+  if (statHardItem) {
+    if (isUltimateAndHasHard) {
+      statHardItem.classList.add('hard-has-words');
+    } else {
+      statHardItem.classList.remove('hard-has-words');
+    }
+  }
+
   if (statSelectedItem) {
     if (currentSettings.isSelectionModeActive) {
       statSelectedItem.classList.remove('hidden');
@@ -2852,13 +3112,16 @@ function renderCards() {
   const statMainWords = document.getElementById('stat-ultimate-main-words');
   const statDumpsItem = document.getElementById('stat-ultimate-dumps-item');
   const statDumpsWords = document.getElementById('stat-ultimate-dumps-words');
-  if (statMainItem || statDumpsItem) {
+  const statLeftItem = document.getElementById('stat-ultimate-left-item');
+  const statLeftWords = document.getElementById('stat-ultimate-left-words');
+
+  if (statMainItem || statDumpsItem || statLeftItem) {
     if (isUltimateMode()) {
       let ultMainCount = 0;
       let ultDumpsCount = 0;
       const uDb = currentUltimateWordsDb || {};
       for (const k in uDb) {
-        if (k === "Search Results" || k === "Search Results - Hard" || k === "Show All Words" || k === "Same Meaning" || k === "Same Romaji" || k === "Similar Words") continue;
+        if (k === "Search Results" || k === "Search Results - Hard" || k === "Show All Words" || k === "Same Meaning" || k === "Same Romaji" || k === "Similar Words" || k === "Multi-Category View") continue;
         const baseK = k.endsWith(" - Hard") ? k.replace(" - Hard", "") : k;
         const partition = getUltimateCategoryPartition(baseK);
         const count = (uDb[k] ? uDb[k].length : 0);
@@ -2872,9 +3135,40 @@ function renderCards() {
       if (statMainItem) statMainItem.classList.remove('hidden');
       if (statDumpsWords) statDumpsWords.textContent = ultDumpsCount;
       if (statDumpsItem) statDumpsItem.classList.remove('hidden');
+
+      // Left Count and Remaining Words: (left count)/(main Total - (left count))
+      const reservedViews = ["Search Results", "Search Results - Hard", "Show All Words", "Same Meaning", "Same Romaji", "Similar Words", "Multi-Category View"];
+      const curCat = currentSettings.currentLesson;
+      if (statLeftItem && statLeftWords && curCat && !reservedViews.includes(curCat) && !curCat.startsWith("Search Results")) {
+        const curPart = getUltimateCategoryPartition(curCat);
+        const totalPartitionWords = (curPart === 'Dumps') ? ultDumpsCount : ultMainCount;
+        const orderedCats = getOrderedCategoriesForUltimatePartition(curPart);
+        let curIdx = orderedCats.indexOf(curCat);
+        if (curIdx === -1) {
+          curIdx = orderedCats.findIndex(c => cleanCategoryNameForUI(c) === cleanCategoryNameForUI(curCat));
+        }
+
+        if (curIdx >= 0) {
+          let leftCount = 0;
+          for (let i = 0; i < curIdx; i++) {
+            const catName = orderedCats[i];
+            const normalWords = (uDb[catName] && Array.isArray(uDb[catName])) ? uDb[catName].length : 0;
+            const hardWords = (uDb[catName + " - Hard"] && Array.isArray(uDb[catName + " - Hard"])) ? uDb[catName + " - Hard"].length : 0;
+            leftCount += normalWords + hardWords;
+          }
+          const remCount = Math.max(0, totalPartitionWords - leftCount);
+          statLeftWords.textContent = leftCount + '/' + remCount;
+          statLeftItem.classList.remove('hidden');
+        } else {
+          statLeftItem.classList.add('hidden');
+        }
+      } else if (statLeftItem) {
+        statLeftItem.classList.add('hidden');
+      }
     } else {
       if (statMainItem) statMainItem.classList.add('hidden');
       if (statDumpsItem) statDumpsItem.classList.add('hidden');
+      if (statLeftItem) statLeftItem.classList.add('hidden');
     }
   }
 
@@ -2929,15 +3223,29 @@ function renderCards() {
   container.classList.remove('hidden');
   emptyState.classList.add('hidden');
 
-  words.forEach((word, idx) => {
+  const isSpecialMode = Boolean(currentSettings.specialMode);
+  if (isSpecialMode) {
+    container.className = "vocab-grid special-mode";
+  }
+
+  const createCardForWord = (word, idx, specialRole = null, isSpecialRowStart = false) => {
     const card = document.createElement('div');
-    card.className = `vocab-card mode-${currentSettings.displayMode}`;
-    if (currentSettings.displayMode === 'custom' && currentSettings.customDisplayConfig && currentSettings.customDisplayConfig.fontScale) {
-      card.style.setProperty('--custom-font-scale', currentSettings.customDisplayConfig.fontScale);
+    if (specialRole === 'romaji') {
+      card.className = 'vocab-card special-card special-romaji-card';
+    } else if (specialRole === 'english') {
+      card.className = 'vocab-card special-card special-english-card' + (isSpecialRowStart ? ' special-row-start' : '');
+    } else {
+      card.className = `vocab-card mode-${currentSettings.displayMode}`;
+      if (currentSettings.displayMode === 'custom' && currentSettings.customDisplayConfig && currentSettings.customDisplayConfig.fontScale) {
+        if (card.style && typeof card.style.setProperty === 'function') card.style.setProperty('--custom-font-scale', currentSettings.customDisplayConfig.fontScale);
+      }
     }
     card.setAttribute('role', 'option');
     card.setAttribute('tabindex', '0');
     card.setAttribute('data-index', idx);
+    if (specialRole) {
+      card.setAttribute('data-special-role', specialRole);
+    }
 
     if (lessonKey !== 'Show All Words' && lessonKey !== 'Similar Words' && lessonKey !== 'Same Meaning' && lessonKey !== 'Same Romaji' && lessonKey !== 'Multi-Category View') {
       card.setAttribute('draggable', 'true');
@@ -2976,11 +3284,18 @@ function renderCards() {
       });
     }
 
-    // Set categories tooltip on hover
+    // Calculate completed / remaining count in category for hover display
+    const completedCount = idx + 1;
+    const remainingCount = Math.max(0, words.length - completedCount);
+    const hoverProgressText = `(${completedCount}/${remainingCount})`;
+
+    // Set hover progress & categories tooltip on hover
     const copiedCats = getCopiedCategoriesList(word);
     if (copiedCats.length > 0) {
-      card.setAttribute('title', `Copied to:\n` + copiedCats.map(c => `• ${cleanCategoryNameForUI(c)}`).join('\n'));
+      card.setAttribute('title', `${hoverProgressText}\nCopied to:\n` + copiedCats.map(c => `• ${cleanCategoryNameForUI(c)}`).join('\n'));
       card.classList.add('atleast-one-category');
+    } else {
+      card.setAttribute('title', hoverProgressText);
     }
     
     // Focused State
@@ -3013,7 +3328,17 @@ function renderCards() {
     }
 
     // Card Content elements
-    if (currentSettings.displayMode === 'custom') {
+    if (specialRole === 'romaji') {
+      const romajiDiv = document.createElement('div');
+      romajiDiv.className = 'card-romaji';
+      romajiDiv.textContent = word.romaji || '';
+      card.appendChild(romajiDiv);
+    } else if (specialRole === 'english') {
+      const enDiv = document.createElement('div');
+      enDiv.className = 'card-english';
+      enDiv.textContent = word.english || '';
+      card.appendChild(enDiv);
+    } else if (currentSettings.displayMode === 'custom') {
       renderCustomWordLines(card, word, currentSettings.customDisplayConfig);
     } else {
       const jpDiv = document.createElement('div');
@@ -3038,36 +3363,40 @@ function renderCards() {
       card.appendChild(kanjiDiv);
     }
 
-    renderWordCategoryTags(card, word);
+    if (!specialRole) {
+      renderWordKanjiInfo(card, word);
 
-    if (isMultiCat && word._sourceCategory) {
-      const sourceTag = document.createElement('div');
-      sourceTag.className = 'card-multi-source-tag';
-      const sCat = document.createElement('span');
-      sCat.className = 'source-cat';
-      sCat.textContent = cleanCategoryNameForUI(word._sourceCategory);
-      const sMode = document.createElement('span');
-      sMode.className = `source-mode mode-${word._sourceMode || 'normal'}`;
-      sMode.textContent = (word._sourceMode === 'hard') ? 'Hard' : 'Normal';
-      sourceTag.appendChild(sCat);
-      sourceTag.appendChild(sMode);
-      card.insertBefore(sourceTag, card.firstChild);
-    }
+      renderWordCategoryTags(card, word);
 
-    // Render Tags if present
-    if (word.tags && Array.isArray(word.tags) && word.tags.length > 0) {
-      const tagsContainer = document.createElement('div');
-      tagsContainer.className = 'card-tags-container';
-      word.tags.forEach(tag => {
-        if (tag && tag.trim()) {
-          const tagPill = document.createElement('span');
-          tagPill.className = 'card-tag-pill';
-          tagPill.textContent = tag.trim();
-          tagsContainer.appendChild(tagPill);
+      if (isMultiCat && word._sourceCategory) {
+        const sourceTag = document.createElement('div');
+        sourceTag.className = 'card-multi-source-tag';
+        const sCat = document.createElement('span');
+        sCat.className = 'source-cat';
+        sCat.textContent = cleanCategoryNameForUI(word._sourceCategory);
+        const sMode = document.createElement('span');
+        sMode.className = `source-mode mode-${word._sourceMode || 'normal'}`;
+        sMode.textContent = (word._sourceMode === 'hard') ? 'Hard' : 'Normal';
+        sourceTag.appendChild(sCat);
+        sourceTag.appendChild(sMode);
+        card.insertBefore(sourceTag, card.firstChild);
+      }
+
+      // Render Tags if present
+      if (word.tags && Array.isArray(word.tags) && word.tags.length > 0) {
+        const tagsContainer = document.createElement('div');
+        tagsContainer.className = 'card-tags-container';
+        word.tags.forEach(tag => {
+          if (tag && tag.trim()) {
+            const tagPill = document.createElement('span');
+            tagPill.className = 'card-tag-pill';
+            tagPill.textContent = tag.trim();
+            tagsContainer.appendChild(tagPill);
+          }
+        });
+        if (tagsContainer.children.length > 0) {
+          card.appendChild(tagsContainer);
         }
-      });
-      if (tagsContainer.children.length > 0) {
-        card.appendChild(tagsContainer);
       }
     }
 
@@ -3088,7 +3417,7 @@ function renderCards() {
       card.appendChild(btnInfo);
     }
 
-    if (lessonKey === 'Search Results') {
+    if (!specialRole && lessonKey === 'Search Results') {
       const searchInput = document.getElementById('global-search-input');
       const sq = searchInput ? searchInput.value.trim() : '';
       if (isSingleKanjiSearch(sq)) {
@@ -3123,14 +3452,37 @@ function renderCards() {
     });
     card.appendChild(btnEdit);
 
+    // Hover Progress Pill Overlay (Completed / Left in Category)
+    const hoverProgressBadge = document.createElement('div');
+    hoverProgressBadge.className = 'card-hover-progress';
+    hoverProgressBadge.textContent = hoverProgressText;
+    card.appendChild(hoverProgressBadge);
+
     // Card Event Listeners
     card.addEventListener('click', (e) => {
       stopSpeech();
       handleCardClick(idx, e);
     });
 
-    container.appendChild(card);
-  });
+    return card;
+  };
+
+  if (isSpecialMode) {
+    const SPECIAL_ROW_SIZE = 5;
+    for (let start = 0; start < words.length; start += SPECIAL_ROW_SIZE) {
+      const chunk = words.slice(start, start + SPECIAL_ROW_SIZE);
+      chunk.forEach((word, offset) => {
+        container.appendChild(createCardForWord(word, start + offset, 'romaji', false));
+      });
+      chunk.forEach((word, offset) => {
+        container.appendChild(createCardForWord(word, start + offset, 'english', offset === 0));
+      });
+    }
+  } else {
+    words.forEach((word, idx) => {
+      container.appendChild(createCardForWord(word, idx, null, false));
+    });
+  }
 
   updateManagementButtons();
   updateQuickLgeButtons();
@@ -3334,8 +3686,21 @@ function navigateGridRow(direction) {
   let currentWordIdx = currentSettings.focusedWordIndex;
   let activeRowIdx = 0;
   let activeColIdx = 0;
-  
-  if (currentWordIdx >= 0) {
+  let matchedByActiveEl = false;
+
+  if (document.activeElement) {
+    for (let r = 0; r < rows.length; r++) {
+      const cIdx = rows[r].indexOf(document.activeElement);
+      if (cIdx >= 0) {
+        activeRowIdx = r;
+        activeColIdx = cIdx;
+        matchedByActiveEl = true;
+        break;
+      }
+    }
+  }
+
+  if (!matchedByActiveEl && currentWordIdx >= 0) {
     for (let r = 0; r < rows.length; r++) {
       const cIdx = rows[r].findIndex(c => parseInt(c.getAttribute('data-index'), 10) === currentWordIdx);
       if (cIdx >= 0) {
@@ -4369,6 +4734,14 @@ function incrementWordFlag(word) {
 
 // Reset storage cache and reload settings
 function resetCache() {
+  if (isOnlyN4AndN5Mode()) {
+    if (confirm("Warning: This will reset the Only N4 and N5 cache and restore its defaults. Reset Only N4 and N5 cache?")) {
+      localStorage.removeItem('only_n4_n5_words');
+      localStorage.removeItem('only_n4_n5_app_settings');
+      window.location.reload();
+    }
+    return;
+  }
   if (isUltimateMode()) {
     if (confirm("Warning: This will reset the Ultimate cache and restore its defaults. Reset Ultimate cache?")) {
       localStorage.removeItem('ultimate_words');
@@ -4385,12 +4758,19 @@ function resetCache() {
   }
 }
 
-// Export the complete data package for words.js / Ultimate.js clipboard replacement
+// Export the complete data package for words.js / Ultimate.js / OnlyN4AndN5.js clipboard replacement
 function copySettingsToClipboard() {
   stopSpeech();
   
   let clipContent = "";
-  if (isUltimateMode()) {
+  if (isOnlyN4AndN5Mode()) {
+    clipContent = "const allOnlyN4AndN5Words = {};\n\n";
+    for (const key in currentOnlyN4AndN5WordsDb) {
+      if (key === 'Search Results' || key === 'Search Results - Hard') continue;
+      clipContent += `allOnlyN4AndN5Words["${key}"] = \`${serializeWords(currentOnlyN4AndN5WordsDb[key])}\`;\n\n`;
+    }
+    clipContent += "const appOnlyN4AndN5Settings = " + JSON.stringify(currentSettings, null, 2) + ";\n";
+  } else if (isUltimateMode()) {
     clipContent = "const allUltimateWords = {};\n\n";
     for (const key in currentUltimateWordsDb) {
       if (key === 'Search Results' || key === 'Search Results - Hard') continue;
@@ -4513,16 +4893,32 @@ function updateGroupDropdownOptionsVisibility() {
 
   const level = selectLevel.value;
   const isUltLevel = (level === "Ultimate");
+  const isOnlyN4N5Level = (level === "Only N4 and N5");
 
   const optMain = document.getElementById('opt-db-group-main');
   const optDump = document.getElementById('opt-db-group-dump');
+  const optOnlyN4N5 = document.getElementById('opt-db-group-only-n4-n5');
   const standardOptIds = [
     'opt-db-group-lessons', 'opt-db-group-others', 'opt-db-group-grammer',
     'opt-db-group-grammer-others', 'opt-db-group-extra', 'opt-db-group-listening',
-    'opt-db-group-dumps', 'opt-db-group-genki', 'opt-db-group-kanji', 'opt-db-group-ultimate'
+    'opt-db-group-dumps', 'opt-db-group-genki', 'opt-db-group-kanji', 'opt-db-group-ultimate',
+    'opt-db-group-only-n4-n5'
   ];
 
-  if (isUltLevel) {
+  if (isOnlyN4N5Level) {
+    if (optMain) optMain.classList.add('hidden');
+    if (optDump) optDump.classList.add('hidden');
+    standardOptIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    });
+    if (optOnlyN4N5) {
+      optOnlyN4N5.classList.remove('hidden');
+      optOnlyN4N5.style.display = "";
+    }
+    selectGroup.value = "Only N4 and N5";
+  } else if (isUltLevel) {
+    if (optOnlyN4N5) optOnlyN4N5.style.display = "";
     if (optMain) optMain.classList.remove('hidden');
     if (optDump) optDump.classList.remove('hidden');
     standardOptIds.forEach(id => {
@@ -4533,13 +4929,14 @@ function updateGroupDropdownOptionsVisibility() {
       selectGroup.value = "Main";
     }
   } else {
+    if (optOnlyN4N5) optOnlyN4N5.style.display = "";
     if (optMain) optMain.classList.add('hidden');
     if (optDump) optDump.classList.add('hidden');
     standardOptIds.forEach(id => {
       const el = document.getElementById(id);
       if (el) el.classList.remove('hidden');
     });
-    if (selectGroup.value === "Main" || selectGroup.value === "Dump") {
+    if (selectGroup.value === "Main" || selectGroup.value === "Dump" || selectGroup.value === "Only N4 and N5") {
       selectGroup.value = "Lessons";
     }
 
@@ -4563,10 +4960,14 @@ function syncSettingsDropdownsFromActiveGroup() {
   if (!selectLevel || !selectGroup) return;
 
   const active = currentSettings.activeDbGroup || "N5 Lessons";
-  const levelGroup = selectLevel.closest('.quiz-option-group');
+  const levelGroup = selectLevel.closest ? selectLevel.closest('.quiz-option-group') : null;
   if (levelGroup) levelGroup.style.display = "block";
 
-  if (active.startsWith("Ultimate")) {
+  if (active === "Only N4 and N5") {
+    selectLevel.value = "Only N4 and N5";
+    updateGroupDropdownOptionsVisibility();
+    selectGroup.value = "Only N4 and N5";
+  } else if (active.startsWith("Ultimate")) {
     selectLevel.value = "Ultimate";
     updateGroupDropdownOptionsVisibility();
     if (active.includes("Dump")) {
@@ -4592,17 +4993,25 @@ function syncSettingsDropdownsFromActiveGroup() {
   }
 }
 
-function syncActiveGroupFromSettingsDropdowns() {
+function syncActiveGroupFromSettingsDropdowns(changedSource) {
   const selectLevel = document.getElementById('select-db-level');
   const selectGroup = document.getElementById('select-db-group');
   if (!selectLevel || !selectGroup) return;
+
+  if (changedSource === 'group' && selectGroup.value === "Only N4 and N5") {
+    selectLevel.value = "Only N4 and N5";
+  } else if (changedSource === 'group' && selectGroup.value === "Ultimate") {
+    selectLevel.value = "Ultimate";
+  }
 
   updateGroupDropdownOptionsVisibility();
 
   const level = selectLevel.value;
   const group = selectGroup.value;
 
-  if (level === "Ultimate") {
+  if (level === "Only N4 and N5" || group === "Only N4 and N5") {
+    currentSettings.activeDbGroup = "Only N4 and N5";
+  } else if (level === "Ultimate") {
     if (group === "Dump" || group === "Dumps") {
       currentSettings.activeDbGroup = "Ultimate Dumps";
     } else {
@@ -4627,11 +5036,20 @@ function openModal(modalId) {
   stopSpeech();
   document.getElementById('modal-backdrop').classList.remove('hidden');
   document.getElementById(modalId).classList.remove('hidden');
+  syncFullscreenKeyboardLock();
   
   if (modalId === 'modal-flagged') {
     renderFlaggedWordsList();
   } else if (modalId === 'modal-settings') {
     syncSettingsDropdownsFromActiveGroup();
+    const chkShowKanjiInfo = document.getElementById('chk-show-kanji-info');
+    if (chkShowKanjiInfo) {
+      chkShowKanjiInfo.checked = Boolean(currentSettings.showKanjiInfo);
+    }
+    const chkSpecialMode = document.getElementById('chk-special-mode');
+    if (chkSpecialMode) {
+      chkSpecialMode.checked = Boolean(currentSettings.specialMode);
+    }
     const selectGroup = document.getElementById('select-db-group');
     if (selectGroup) {
       setTimeout(() => {
@@ -4649,7 +5067,14 @@ function closeActiveModal() {
   if (pointsModal && !pointsModal.classList.contains('hidden') && quizModal && !quizModal.classList.contains('hidden')) {
     pointsModal.classList.add('hidden');
     stopSpeech();
+    syncFullscreenKeyboardLock();
     return;
+  }
+
+  if (document.activeElement && typeof document.activeElement.closest === 'function' && document.activeElement.closest('.modal')) {
+    if (typeof document.activeElement.blur === 'function') {
+      document.activeElement.blur();
+    }
   }
 
   document.getElementById('modal-backdrop').classList.add('hidden');
@@ -4659,6 +5084,7 @@ function closeActiveModal() {
   document.getElementById('quiz-setup-view').classList.remove('hidden');
   document.getElementById('quiz-active-view').classList.add('hidden');
   stopSpeech();
+  scheduleFullscreenKeyboardUnlock();
 }
 
 // Populate Flagged words modal interface
@@ -4811,7 +5237,7 @@ function updateQuickLgeButtons() {
 }
 
 function hasLessonForCategory(categoryName) {
-  if (isUltimateMode()) return false;
+  if (isUltimateMode() || isOnlyN4AndN5Mode()) return false;
   let cat = categoryName || currentSettings.currentLesson || "";
   if (cat.endsWith(" - Hard")) {
     cat = cat.replace(" - Hard", "");
@@ -4915,7 +5341,8 @@ function navigateActiveGroup(direction) {
     "N1 Dumps",
     "Kanji",
     "Others",
-    "Ultimate"
+    "Ultimate",
+    "Only N4 and N5"
   ];
   
   const currentGroup = currentSettings.activeDbGroup || "N5 Lessons";
@@ -5206,7 +5633,20 @@ function populateLessonsDropdown() {
     }
   };
 
-  if (isUltimateMode()) {
+  if (isOnlyN4AndN5Mode()) {
+    const allKeys = Object.keys(currentOnlyN4AndN5WordsDb).filter(k =>
+      !k.endsWith(" - Hard") &&
+      k !== "Search Results" &&
+      k !== "Show All Words" &&
+      k !== "Same Meaning" &&
+      k !== "Same Romaji" &&
+      k !== "Similar Words" &&
+      k !== "Multi-Category View"
+    );
+    allKeys.forEach(k => {
+      lessonsList.push(k);
+    });
+  } else if (isUltimateMode()) {
     const activePartition = (group === "Ultimate Dumps" || group === "Ultimate Dump") ? "Dumps" : "Main";
     const allKeys = Object.keys(currentUltimateWordsDb).filter(k => 
       !k.endsWith(" - Hard") && 
@@ -5287,6 +5727,8 @@ function populateLessonsDropdown() {
   else if (group === "N4 Genki") addStandard(lessonsList, "Genki", 13, 23);
   else if (group === "Others" || (group.endsWith("Others") && !group.includes("Grammer"))) {
     const isOtherCat = (k) => {
+      const assignedGrp = getAssignedCustomGroup(k);
+      if (assignedGrp && assignedGrp !== group) return false;
       return !k.endsWith(" - Hard") &&
              !k.endsWith(" G5") && !k.endsWith(" G4") && !k.endsWith(" G3") && !k.endsWith(" G2") && !k.endsWith(" G1") &&
              !k.endsWith(" E5") && !k.endsWith(" E4") && !k.endsWith(" E3") && !k.endsWith(" E2") && !k.endsWith(" E1") &&
@@ -5328,9 +5770,17 @@ function populateLessonsDropdown() {
     });
   }
 
+  if (!isOnlyN4AndN5Mode() && !isUltimateMode()) {
+    getGroupCustomCategories(group).forEach(cat => {
+      if (!lessonsList.includes(cat) && !kanjiList.includes(cat) && !grammerList.includes(cat) && !othersList.includes(cat)) {
+        othersList.push(cat);
+      }
+    });
+  }
+
   // Sort lists
   lessonsList.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
-  if (group !== "Kanji" && !isUltimateMode()) {
+  if (group !== "Kanji" && !isUltimateMode() && !isOnlyN4AndN5Mode()) {
     kanjiList.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
   }
   grammerList.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
@@ -5353,7 +5803,7 @@ function populateLessonsDropdown() {
   }
 
   const specialList = [];
-  if (group === "Others" || isUltimateMode() || (group.endsWith("Others") && !group.includes("Grammer"))) {
+  if (group === "Others" || isUltimateMode() || isOnlyN4AndN5Mode() || (group.endsWith("Others") && !group.includes("Grammer"))) {
     specialList.push("Show All Words", "Same Meaning", "Same Romaji");
   }
   const finalCategories = [...contentCategories, ...specialList];
@@ -5583,13 +6033,14 @@ function renameCurrentCategory() {
     }
   }
 
-  // 5. Update customCategories array in-place
+  // 5. Update customCategories and groupCustomCategories in-place
   if (currentSettings.customCategories) {
     const idx = currentSettings.customCategories.indexOf(currentCat);
     if (idx >= 0) {
       currentSettings.customCategories[idx] = trimmed;
     }
   }
+  renameCustomCategoryInGroups(currentCat, trimmed);
 
   // 6. Carry over Ultimate partition (Main / Dumps)
   if (isUltimateMode()) {
@@ -5680,6 +6131,7 @@ function deleteCurrentCategory() {
   if (currentSettings.customCategories) {
     currentSettings.customCategories = currentSettings.customCategories.filter(c => c !== currentCat);
   }
+  removeCustomCategoryFromGroups(currentCat);
 
   if (currentSettings.customCategoryOrders) {
     for (const grp in currentSettings.customCategoryOrders) {
@@ -6761,26 +7213,21 @@ function submitLearnedKanjiFilter() {
   // Persist learned kanjis input
   localStorage.setItem('n5_learned_kanjis', rawText);
 
-  // Manage custom categories list and partitions
-  if (isUltimateMode()) {
+  // Manage custom categories list and partitions — always keep within the SAME database & SAME group
+  if (isOnlyN4AndN5Mode()) {
+    // Only N4 and N5 has a single group and tracks categories directly on currentOnlyN4AndN5WordsDb
+  } else if (isUltimateMode()) {
     if (!currentSettings.ultimateCategoryPartitions) currentSettings.ultimateCategoryPartitions = {};
-    if (!currentSettings.ultimateCategoryPartitions[targetCat]) {
-      const activePart = (currentSettings.activeDbGroup === "Ultimate Dumps" || currentSettings.activeDbGroup === "Ultimate Dump") ? "Dumps" : "Main";
-      currentSettings.ultimateCategoryPartitions[targetCat] = activePart;
-    }
+    const activePart = (currentSettings.activeDbGroup === "Ultimate Dumps" || currentSettings.activeDbGroup === "Ultimate Dump") ? "Dumps" : "Main";
+    currentSettings.ultimateCategoryPartitions[targetCat] = activePart;
   } else {
     if (!currentSettings.customCategories) currentSettings.customCategories = [];
     if (!currentSettings.customCategories.includes(targetCat)) {
       currentSettings.customCategories.push(targetCat);
     }
 
-    // Switch activeDbGroup to Others if currently in standard Lessons or Sentences group so custom category is visible
-    let activeGroup = currentSettings.activeDbGroup || "N5 Lessons";
-    if (activeGroup.endsWith("Lessons") || activeGroup.endsWith("Sentences") || activeGroup === "Kanji") {
-      const level = activeGroup.split(" ")[0];
-      currentSettings.activeDbGroup = `${level} Others`;
-      syncSettingsDropdownsFromActiveGroup();
-    }
+    const activeGroup = currentSettings.activeDbGroup || "N5 Lessons";
+    assignCustomCategoryToGroup(targetCat, activeGroup);
   }
 
   // Deactivate Multi-Category view if active
@@ -7699,12 +8146,13 @@ function submitImportLessonICL() {
   let propagatedCount = 0;
   const affectedCategories = new Set();
 
-  if (isUltimateMode() && allChanges.length > 0) {
-    for (const catKey in currentUltimateWordsDb) {
+  if ((isUltimateMode() || isOnlyN4AndN5Mode()) && allChanges.length > 0) {
+    const targetSyncDb = isOnlyN4AndN5Mode() ? currentOnlyN4AndN5WordsDb : currentUltimateWordsDb;
+    for (const catKey in targetSyncDb) {
       if (updatedCategoryKeys.has(catKey)) continue;
       if (catKey === "Search Results" || catKey === "Search Results - Hard") continue;
 
-      const catWords = currentUltimateWordsDb[catKey];
+      const catWords = targetSyncDb[catKey];
       if (!Array.isArray(catWords)) continue;
 
       catWords.forEach(targetW => {
@@ -7777,7 +8225,8 @@ function submitImportLessonICL() {
   }
 
   if (propagatedCount > 0) {
-    feedback += ` Propagated ${propagatedCount} update${propagatedCount === 1 ? '' : 's'} across ${affectedCategories.size} other category/list${affectedCategories.size === 1 ? '' : 's'} in Ultimate.`;
+    const syncDbLabel = isOnlyN4AndN5Mode() ? 'Only N4 and N5' : 'Ultimate';
+    feedback += ` Propagated ${propagatedCount} update${propagatedCount === 1 ? '' : 's'} across ${affectedCategories.size} other category/list${affectedCategories.size === 1 ? '' : 's'} in ${syncDbLabel}.`;
   }
   showToast(feedback, "success");
   return true;
@@ -7944,6 +8393,42 @@ function saveCustomDisplaySettings() {
   renderCards();
   closeActiveModal();
   showToast("Custom Display Mode applied.", "success");
+}
+
+
+// Open WaniKani links in new tabs for all kanjis in the word currently being edited
+function openEditWordKanjiLinks() {
+  const kanjiInput = document.getElementById('edit-word-kanji');
+  const jpInput = document.getElementById('edit-word-japanese');
+  const kanjiVal = (kanjiInput ? kanjiInput.value.trim() : "");
+  const fallbackVal = (jpInput ? jpInput.value.trim() : "");
+  const textToScan = kanjiVal || fallbackVal;
+
+  if (!textToScan) {
+    if (typeof showToast === 'function') {
+      showToast("No kanji available to open.", "warning");
+    }
+    return;
+  }
+
+  // Extract kanjis in appearance order, excluding repetition mark 々
+  const matches = textToScan.match(/[一-鿿㐀-䶿豈-﫿]/g);
+  const uniqueKanjis = matches ? Array.from(new Set(matches)) : [];
+
+  if (uniqueKanjis.length === 0) {
+    if (typeof showToast === 'function') {
+      showToast("No kanji found in this word.", "info");
+    }
+    return;
+  }
+
+  uniqueKanjis.forEach(k => {
+    window.open(`https://www.wanikani.com/kanji/${k}`, '_blank');
+  });
+
+  if (typeof showToast === 'function') {
+    showToast(`Opened ${uniqueKanjis.length} WaniKani kanji link${uniqueKanjis.length > 1 ? 's' : ''}: ${uniqueKanjis.join(', ')}`, "success");
+  }
 }
 
 function openWordEditModal(lesson, index) {
@@ -8506,6 +8991,7 @@ function renderSimilarWordsGroups() {
         <div class="card-romaji">${w.romaji}</div>
         <div class="card-eng">${w.english}</div>
       `;
+      renderWordKanjiInfo(card, w);
       renderWordCategoryTags(card, w);
       g1CardsContainer.appendChild(card);
     });
@@ -8555,6 +9041,7 @@ function renderSimilarWordsGroups() {
         <div class="card-romaji">${w.romaji}</div>
         <div class="card-eng">${w.english}</div>
       `;
+      renderWordKanjiInfo(card, w);
       renderWordCategoryTags(card, w);
       g2CardsContainer.appendChild(card);
     });
@@ -8672,6 +9159,7 @@ function renderSimilarWordsGroups() {
         </button>
         <button class="btn-remove-from-group" title="Remove Word">&times;</button>
       `;
+      renderWordKanjiInfo(card, w);
       renderWordCategoryTags(card, w);
         
         card.querySelector('.btn-card-edit').addEventListener('click', (e) => {
@@ -8853,7 +9341,8 @@ function openCategorySelectorModal(customWordsList = null, mode = 'copy') {
   const targetCats = [];
 
   const isUlt = isUltimateMode() || (group === "Ultimate");
-  if (isUlt) {
+  const isOnlyN4N5 = isOnlyN4AndN5Mode() || (group === "Only N4 and N5");
+  if (isUlt || isOnlyN4N5) {
     const db = getActiveDb();
     const allKeys = Object.keys(db).filter(k => 
       !k.endsWith(" - Hard") && 
@@ -9241,6 +9730,22 @@ function getAllAppCategories() {
   const cats = [];
   const added = new Set();
   
+  if (isOnlyN4AndN5Mode()) {
+    for (const key in currentOnlyN4AndN5WordsDb) {
+      if (key === "Search Results" || key === "Search Results - Hard") continue;
+      const baseKey = key.endsWith(" - Hard") ? key.replace(" - Hard", "") : key;
+      if (!added.has(baseKey)) {
+        added.add(baseKey);
+        cats.push({
+          name: baseKey,
+          group: "Only N4 and N5"
+        });
+      }
+    }
+    cats.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+    return cats;
+  }
+
   if (isUltimateMode()) {
     for (const key in currentUltimateWordsDb) {
       if (key === "Search Results" || key === "Search Results - Hard") continue;
@@ -9491,6 +9996,26 @@ function openCategoryJumpModal() {
 
 function jumpToCategory(categoryName) {
   stopSpeech();
+
+  if (isOnlyN4AndN5Mode()) {
+    currentSettings.currentLesson = categoryName;
+    currentSettings.focusedWordIndex = -1;
+    currentSettings.selectedWordIndices = [];
+    if (!currentSettings.lastGroupCategories) {
+      currentSettings.lastGroupCategories = {};
+    }
+    currentSettings.lastGroupCategories["Only N4 and N5"] = categoryName;
+
+    const selectLesson = document.getElementById('select-lesson');
+    if (selectLesson) {
+      selectLesson.value = categoryName;
+    }
+
+    saveSettings();
+    renderCards();
+    showToast(`Jumped to: ${cleanCategoryNameForUI(categoryName)} (Only N4 and N5)`, 'info');
+    return;
+  }
   
   if (isUltimateMode()) {
     currentSettings.currentLesson = categoryName;
@@ -9548,6 +10073,9 @@ function jumpToCategory(categoryName) {
 function determineGroupForCategory(lessonKey) {
   const isHardWord = lessonKey.endsWith(" - Hard");
   const baseKey = isHardWord ? lessonKey.replace(" - Hard", "") : lessonKey;
+
+  const assignedGrp = getAssignedCustomGroup(baseKey);
+  if (assignedGrp) return assignedGrp;
   
   if (baseKey.match(/^Lesson\s+(\d+)/i)) {
     const num = parseInt(baseKey.match(/^Lesson\s+(\d+)/i)[1], 10);
@@ -9640,8 +10168,7 @@ function initGlobalSearch() {
       const currentL = currentSettings.currentLesson;
       const currentLHard = currentL + " - Hard";
 
-      const isUlt = isUltimateMode();
-      const targetDb = isUlt ? currentUltimateWordsDb : currentWordsDb;
+      const targetDb = getActiveDb();
 
       const isSingleKanji = isSingleKanjiSearch(trimmedVal);
       const targetKanji = trimmedVal;
@@ -9772,14 +10299,14 @@ function initGlobalSearch() {
             // Click handler
             stopSpeech();
 
-            if (isUltimateMode()) {
+            if (isUltimateMode() || isOnlyN4AndN5Mode()) {
               currentSettings.currentLesson = lessonBase;
               currentSettings.isHard = isHardWord;
               
               if (!currentSettings.lastGroupCategories) {
                 currentSettings.lastGroupCategories = {};
               }
-              currentSettings.lastGroupCategories["Ultimate"] = lessonBase;
+              currentSettings.lastGroupCategories[isOnlyN4AndN5Mode() ? "Only N4 and N5" : "Ultimate"] = lessonBase;
 
               const selectLesson = document.getElementById('select-lesson');
               if (selectLesson) selectLesson.value = lessonBase;
@@ -10402,6 +10929,17 @@ document.addEventListener('DOMContentLoaded', () => {
     btnSaveWord.addEventListener('click', saveWordEditChanges);
   }
 
+  // Open WaniKani links when clicking on Kanji label in Edit Word Modal
+  const labelEditKanji = document.querySelector('label[for="edit-word-kanji"]');
+  if (labelEditKanji) {
+    labelEditKanji.addEventListener('click', (e) => {
+      e.preventDefault();
+      openEditWordKanjiLinks();
+      const kanjiInput = document.getElementById('edit-word-kanji');
+      if (kanjiInput) kanjiInput.focus();
+    });
+  }
+
   // Custom Display Mode listeners
   const btnSaveCustomDisp = document.getElementById('btn-save-custom-display');
   if (btnSaveCustomDisp) {
@@ -10613,6 +11151,36 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btn-clipboard').addEventListener('click', copySettingsToClipboard);
   document.getElementById('btn-reset-cache').addEventListener('click', resetCache);
 
+  // Show Kanji Info Checkbox in Settings
+  const chkShowKanjiInfo = document.getElementById('chk-show-kanji-info');
+  if (chkShowKanjiInfo) {
+    chkShowKanjiInfo.checked = Boolean(currentSettings.showKanjiInfo);
+    chkShowKanjiInfo.addEventListener('change', (e) => {
+      currentSettings.showKanjiInfo = Boolean(e.target.checked);
+      try {
+        localStorage.setItem('n5_show_kanji_info', currentSettings.showKanjiInfo ? 'true' : 'false');
+      } catch (err) {}
+      saveSettings();
+      renderCards();
+      showToast(currentSettings.showKanjiInfo ? "Show Kanji Info: ON" : "Show Kanji Info: OFF", "info");
+    });
+  }
+
+  // Special Mode Checkbox in Settings
+  const chkSpecialMode = document.getElementById('chk-special-mode');
+  if (chkSpecialMode) {
+    chkSpecialMode.checked = Boolean(currentSettings.specialMode);
+    chkSpecialMode.addEventListener('change', (e) => {
+      currentSettings.specialMode = Boolean(e.target.checked);
+      try {
+        localStorage.setItem('n5_special_mode', currentSettings.specialMode ? 'true' : 'false');
+      } catch (err) {}
+      saveSettings();
+      renderCards();
+      showToast(currentSettings.specialMode ? "Special Mode: ON" : "Special Mode: OFF", "info");
+    });
+  }
+
   // Settings Toggle
   const settingsToggle = document.getElementById('settings-toggle');
   if (settingsToggle) {
@@ -10630,8 +11198,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const selectDbLevel = document.getElementById('select-db-level');
   const selectDbGroup = document.getElementById('select-db-group');
 
-  const handleDbSelectionChange = () => {
-    syncActiveGroupFromSettingsDropdowns();
+  const handleDbSelectionChange = (changedSource) => {
+    syncActiveGroupFromSettingsDropdowns(changedSource);
     const targetGroup = currentSettings.activeDbGroup || "N5 Lessons";
     if (isUltimateMode()) {
       try {
@@ -10662,7 +11230,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   if (selectDbLevel) {
-    selectDbLevel.addEventListener('change', handleDbSelectionChange);
+    selectDbLevel.addEventListener('change', () => handleDbSelectionChange('level'));
   }
   if (selectDbGroup) {
     selectDbGroup.addEventListener('change', (e) => {
@@ -10677,7 +11245,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (lg) lg.style.display = "block";
         }
       }
-      handleDbSelectionChange();
+      handleDbSelectionChange('group');
       closeActiveModal();
     });
   }
@@ -10782,11 +11350,11 @@ document.addEventListener('DOMContentLoaded', () => {
     editModal.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
-        e.stopPropagation();
+        if (typeof e.stopPropagation === 'function') e.stopPropagation();
         saveWordEditChanges();
-      } else if (e.key === 'Escape') {
+      } else if (e.key === 'Escape' || e.key === 'Esc') {
         e.preventDefault();
-        e.stopPropagation();
+        if (typeof e.stopPropagation === 'function') e.stopPropagation();
         closeActiveModal();
       }
     });
@@ -10946,7 +11514,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ESC to close popovers/modals/deselect (handled before standard inputs bypass so it works when inputs are focused)
-    if (e.key === 'Escape') {
+    if (e.key === 'Escape' || e.key === 'Esc') {
       const pop = document.getElementById('category-hover-context-popover');
       if (pop) {
         e.preventDefault();
@@ -10956,6 +11524,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const activeModalVisible = !document.getElementById('modal-backdrop').classList.contains('hidden');
       if (activeModalVisible) {
         e.preventDefault();
+        if (typeof e.stopPropagation === 'function') e.stopPropagation();
         closeActiveModal();
       } else {
         currentSettings.selectedWordIndices = [];
@@ -10974,6 +11543,13 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         return;
       }
+    }
+
+    // F key press to toggle fullscreen (works in main view and non-input modals/quiz)
+    if (!e.ctrlKey && !e.altKey && !e.metaKey && !e.shiftKey && (e.key === 'f' || e.key === 'F')) {
+      e.preventDefault();
+      toggleFullscreen();
+      return;
     }
 
     // Ctrl + Z to Undo last single word removal from category
@@ -11496,13 +12072,6 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         resetCache();
         break;
-      case 'f':
-      case 'F':
-        if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
-        e.preventDefault();
-        const btnFlagged = document.getElementById('btn-flagged');
-        if (btnFlagged) btnFlagged.click();
-        break;
       case 'k':
       case 'K':
         if (e.ctrlKey || e.altKey || e.metaKey) return;
@@ -11517,6 +12086,129 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+
+let fullscreenKeyboardUnlockTimer = null;
+let isEscapeKeyboardLocked = false;
+
+function isFullscreenActive() {
+  return Boolean(
+    document.fullscreenElement ||
+    document.webkitFullscreenElement ||
+    document.mozFullScreenElement ||
+    document.msFullscreenElement
+  );
+}
+
+function hasVisibleModalOpen() {
+  const backdrop = document.getElementById('modal-backdrop');
+  if (backdrop && !backdrop.classList.contains('hidden')) return true;
+  if (typeof document.querySelectorAll === 'function') {
+    const modals = document.querySelectorAll('.modal');
+    if (modals && typeof modals.length === 'number') {
+      for (let i = 0; i < modals.length; i++) {
+        const m = modals[i];
+        if (m && m.classList && !m.classList.contains('hidden')) {
+          return true;
+        }
+      }
+    }
+  }
+  return false;
+}
+
+function syncFullscreenKeyboardLock() {
+  if (fullscreenKeyboardUnlockTimer) {
+    clearTimeout(fullscreenKeyboardUnlockTimer);
+    fullscreenKeyboardUnlockTimer = null;
+  }
+
+  const keyboard = typeof navigator !== 'undefined' ? navigator.keyboard : null;
+  if (!keyboard) {
+    isEscapeKeyboardLocked = false;
+    return;
+  }
+
+  if (isFullscreenActive() && hasVisibleModalOpen()) {
+    if (!isEscapeKeyboardLocked && typeof keyboard.lock === 'function') {
+      try {
+        isEscapeKeyboardLocked = true;
+        const res = keyboard.lock(['Escape']);
+        if (res && typeof res.catch === 'function') {
+          res.catch(() => {
+            isEscapeKeyboardLocked = false;
+          });
+        }
+      } catch (err) {
+        isEscapeKeyboardLocked = false;
+      }
+    }
+  } else {
+    if (isEscapeKeyboardLocked && typeof keyboard.unlock === 'function') {
+      try {
+        keyboard.unlock();
+      } catch (err) {}
+    }
+    isEscapeKeyboardLocked = false;
+  }
+}
+
+function scheduleFullscreenKeyboardUnlock() {
+  if (fullscreenKeyboardUnlockTimer) {
+    clearTimeout(fullscreenKeyboardUnlockTimer);
+    fullscreenKeyboardUnlockTimer = null;
+  }
+  if (hasVisibleModalOpen()) {
+    syncFullscreenKeyboardLock();
+    return;
+  }
+  fullscreenKeyboardUnlockTimer = setTimeout(() => {
+    fullscreenKeyboardUnlockTimer = null;
+    syncFullscreenKeyboardLock();
+  }, 120);
+}
+
+if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+  ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach(evtName => {
+    document.addEventListener(evtName, syncFullscreenKeyboardLock);
+  });
+}
+
+function toggleFullscreen() {
+  const docEl = document.documentElement;
+  const isFull = isFullscreenActive();
+
+  if (!isFull) {
+    const req = docEl.requestFullscreen ||
+      docEl.webkitRequestFullscreen ||
+      docEl.mozRequestFullScreen ||
+      docEl.msRequestFullscreen;
+    if (typeof req === 'function') {
+      try {
+        const res = req.call(docEl);
+        if (res && typeof res.then === 'function') {
+          res.then(() => syncFullscreenKeyboardLock()).catch(err => console.warn('Fullscreen request failed:', err));
+        }
+      } catch (err) {
+        console.warn('Fullscreen request failed:', err);
+      }
+    }
+  } else {
+    const exit = document.exitFullscreen ||
+      document.webkitExitFullscreen ||
+      document.mozCancelFullScreen ||
+      document.msExitFullscreen;
+    if (typeof exit === 'function') {
+      try {
+        const res = exit.call(document);
+        if (res && typeof res.then === 'function') {
+          res.then(() => syncFullscreenKeyboardLock()).catch(err => console.warn('Exit fullscreen failed:', err));
+        }
+      } catch (err) {
+        console.warn('Exit fullscreen failed:', err);
+      }
+    }
+  }
+}
 
 let shiftDigitBuffer = "";
 let shiftDigitTimeout = null;
