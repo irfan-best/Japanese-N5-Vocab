@@ -1,0 +1,473 @@
+違います
+No, it isn't./You are wrong.
+
+起きます
+get up, wake up
+
+寝ます
+sleep, go to bed
+
+働きます
+work
+
+休みます
+take a rest, take a holiday
+
+勉強します
+study
+
+終わります
+finish
+
+行きます
+go
+
+来ます
+come
+
+帰ります
+go home, return
+
+食べます
+eat
+
+飲みます
+drink
+
+吸います［たばこを～］
+smoke [a cigarette]
+
+見ます
+see, look at, watch
+
+聞きます
+hear, listen
+
+読みます
+read
+
+書きます
+write
+
+買います
+buy
+
+撮ります［しゃしんを～］
+take [a photograph]
+
+します
+do, play
+
+会います［ともだちに～］
+meet [a friend]
+
+切ります
+cut, slice
+
+送ります
+send
+
+あげます
+give
+
+もらいます
+receive
+
+貸します
+lend
+
+借ります
+borrow
+
+教えます
+teach
+
+習います
+learn
+
+かけます［でんわを～］
+make [a telephone call]
+
+わかります
+understand
+
+あります
+have
+
+あります
+exist, be（referring to inanimate things）
+
+います
+exist, be（referring to animate things）
+
+います［こどもが～］
+have [a child]
+
+います［にほんに～］
+stay, be [in Japan]
+
+かかります
+take, cost（referring to time or money）
+
+休みます［かいしゃを～］
+take a day off [work]
+
+遊びます
+enjoy oneself, play
+
+泳ぎます
+swim
+
+迎えます
+go to meet, welcome
+
+疲れます
+get tired
+
+結婚します
+marry, get married
+
+買い物します
+do shopping
+
+食事します
+have a meal, dine
+
+散歩します［こうえんを～］
+take a walk [in a park]
+
+つけますⅡ
+turn on
+
+消しますⅠ
+turn off
+
+開けますⅡ
+open
+
+閉めますⅡ
+close, shut
+
+急ぎますⅠ
+hurry
+
+待ちますⅠ
+wait
+
+持ちますⅠ
+hold
+
+取りますⅠ
+take, pass
+
+手伝いますⅠ
+help（with a task）
+
+呼びますⅠ
+call
+
+話しますⅠ
+speak, talk
+
+使いますⅠ
+use
+
+止めますⅡ
+stop, park
+
+見せますⅡ
+show
+
+教えますⅡ［じゅうしょを～］
+tell [an address]
+
+座りますⅠ
+sit down
+
+立ちますⅠ＊
+stand up
+
+入りますⅠ［きっさてんに～］
+enter [a café]
+
+出ますⅡ＊［きっさてんを～］
+go out [of a café]
+
+降りますⅠ［あめが～］
+rain
+
+コピーしますⅢ
+copy
+
+置きますⅠ
+put
+
+作りますⅠ、造ります
+make, produce
+
+売りますⅠ
+sell
+
+知りますⅠ
+get to know
+
+住みますⅠ
+be going to live
+
+研究しますⅢ
+do research
+
+思い出しますⅠ
+remember, recollect
+
+いらっしゃいますⅠ
+be（honorific equivalent of います）
+
+乗りますⅠ［でんしゃに～］
+ride, get on [a train]
+
+降りますⅡ［でんしゃを～］
+get off [a train]
+
+乗り換えますⅡ
+change（train, etc.）
+
+浴びますⅡ［シャワーを～］
+take [a shower]
+
+入れますⅡ
+put in, insert
+
+出しますⅠ
+take out, hand in, send
+
+下ろしますⅠ［おかねを～］
+withdraw
+
+入りますⅠ［だいがくに～］
+enter [university]
+
+出ますⅡ［だいがくを～］
+graduate from [university]
+
+押しますⅠ
+push, press
+
+飲みますⅠ
+drink alcohol
+
+始めますⅡ
+start, begin
+
+見学しますⅢ
+tour, visit a place to study it
+
+電話しますⅢ
+phone
+
+覚えますⅡ
+memorise
+
+忘れますⅡ
+forget
+
+なくしますⅠ
+lose
+
+払いますⅠ
+pay
+
+返しますⅠ
+give back, return
+
+出かけますⅡ
+go out
+
+脱ぎますⅠ
+take off（clothes, shoes, etc.）
+
+持って 行きますⅠ
+take（something）
+
+持って 来ますⅢ
+bring（something）
+
+心配しますⅢ
+worry
+
+残業しますⅢ
+work overtime
+
+出張しますⅢ
+go on a business trip
+
+飲みますⅠ［くすりを～］
+take [medicine]
+
+入りますⅠ［おふろに～］
+take [a bath]
+
+できますⅡ
+be able to, can
+
+洗いますⅠ
+wash
+
+弾きますⅠ
+play（stringed instrument, piano, etc.）
+
+歌いますⅠ
+sing
+
+集めますⅡ
+collect, gather
+
+捨てますⅡ
+throw away
+
+換えますⅡ
+exchange, change
+
+運転しますⅢ
+drive
+
+予約しますⅢ
+reserve, book
+
+登りますⅠ、上ります
+climb, go up
+
+泊まりますⅠ［ホテルに～］
+stay [at a hotel]
+
+掃除しますⅢ
+clean（a room）
+
+洗濯しますⅢ
+wash（clothes）
+
+なりますⅠ
+become
+
+要りますⅠ［ビザが～］
+need, require [a visa]
+
+調べますⅡ
+check, investigate
+
+修理しますⅢ
+repair
+
+思いますⅠ
+think
+
+言いますⅠ
+say
+
+勝ちますⅠ
+win
+
+負けますⅡ＊
+lose, be beaten
+
+ありますⅠ［おまつりが～］
+[a festival] be held, take place
+
+役に 立ちますⅠ
+be useful
+
+動きますⅠ
+move, work
+
+やめますⅡ［かいしゃを～］
+quit or retire from [a company], stop, give up
+
+気を つけますⅡ
+pay attention, take care
+
+留学しますⅢ
+study abroad
+
+着ますⅡ
+put on（a shirt, etc.）
+
+はきますⅠ
+put on（shoes, trousers, etc.）
+
+かぶりますⅠ
+put on（a hat, etc.）
+
+かけますⅡ［めがねを～］
+put on [glasses]
+
+しますⅢ［ネクタイを～］
+put on [tie]
+
+生まれますⅡ
+be born
+
+聞きますⅠ［せんせいに～］
+ask [the teacher]
+
+回しますⅠ
+turn
+
+引きますⅠ
+pull
+
+変えますⅡ
+change
+
+触りますⅠ［ドアに～］
+touch [a door]
+
+出ますⅡ［おつりが～］
+[change] come out
+
+歩きますⅠ
+walk
+
+渡りますⅠ［はしを～］
+cross [a bridge]
+
+曲がりますⅠ［みぎへ～］
+turn [to the right]
+
+くれますⅡ
+give（me）
+
+直しますⅠ
+repair, correct
+
+連れて 行きますⅠ
+take（someone）
+
+連れて 来ますⅢ＊
+bring（someone）
+
+送りますⅠ［ひとを～］
+escort [someone], go with
+
+紹介しますⅢ
+introduce
+
+案内しますⅢ
+show around, show the way
+
+説明しますⅢ
+explain
+
+考えますⅡ
+think, consider
+
+着きますⅠ
+arrive
+
+取りますⅠ［としを～］
+grow old
+
+足りますⅡ
+be enough, be sufficient
+
+頑張りますⅠ
+do one's best
