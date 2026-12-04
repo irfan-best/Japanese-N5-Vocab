@@ -31,6 +31,7 @@ const DEFAULT_SETTINGS = {
   showCategoryModeActive: true,
   showKanjiInfo: false,
   specialMode: false,
+  specialVerbsN4Enabled: false,
   ultimateCategoryPartitions: {},
   customCategoryOrders: {},
   multiCategoryConfig: null,
@@ -926,6 +927,15 @@ function loadState() {
       currentSettings.specialMode = (savedSpecialMode === 'true');
     }
   } catch (e) {}
+  if (currentSettings.specialVerbsN4Enabled === undefined) {
+    currentSettings.specialVerbsN4Enabled = false;
+  }
+  try {
+    const savedSpecialN4 = localStorage.getItem('n5_special_verbs_n4');
+    if (savedSpecialN4 !== null) {
+      currentSettings.specialVerbsN4Enabled = (savedSpecialN4 === 'true');
+    }
+  } catch (e) {}
   if (!currentSettings.customDisplayConfig) {
     currentSettings.customDisplayConfig = { ...DEFAULT_SETTINGS.customDisplayConfig };
   } else {
@@ -1463,11 +1473,29 @@ const SPECIAL_VERB_CATEGORIES = [
 ];
 const SPECIAL_VERB_CATEGORY_NAMES = SPECIAL_VERB_CATEGORIES.map(c => c.name);
 const SPECIAL_VERB_CATEGORY_SET = new Set(SPECIAL_VERB_CATEGORY_NAMES);
+const SPECIAL_VERB_BASE_FORMS = ["masu", "dict", "te", "nai"];
+const SPECIAL_VERB_ALL_FORMS = [
+  "masu", "dict", "te", "nai",
+  "potential", "volitional", "imperative", "conditional", "passive", "causative"
+];
 
 function isSpecialVerbCategory(catName) {
   if (!catName) return false;
   const base = catName.endsWith(" - Hard") ? catName.replace(/ - Hard$/, "") : catName;
   return SPECIAL_VERB_CATEGORY_SET.has(base);
+}
+
+function getActiveSpecialVerbCategoryNames() {
+  const n4On = Boolean(currentSettings && currentSettings.specialVerbsN4Enabled);
+  return SPECIAL_VERB_CATEGORIES
+    .filter(cfg => cfg.level === "N5" || n4On)
+    .map(cfg => cfg.name);
+}
+
+function isVisibleSpecialVerbCategory(catName) {
+  if (!catName) return false;
+  const base = catName.endsWith(" - Hard") ? catName.replace(/ - Hard$/, "") : catName;
+  return getActiveSpecialVerbCategoryNames().includes(base);
 }
 
 function buildSpecialVerbCategoryWords(level, groupKey) {
@@ -1477,25 +1505,29 @@ function buildSpecialVerbCategoryWords(level, groupKey) {
   const groupData = specialVerbsRawData[level][groupKey];
   if (!groupData) return [];
 
-  const masuList = groupData.masu ? parseWords(groupData.masu) : [];
-  const dictList = groupData.dict ? parseWords(groupData.dict) : [];
-  const teList = groupData.te ? parseWords(groupData.te) : [];
-  const naiList = groupData.nai ? parseWords(groupData.nai) : [];
-
-  const maxLen = Math.max(masuList.length, dictList.length, teList.length, naiList.length);
+  const n4On = Boolean(currentSettings && currentSettings.specialVerbsN4Enabled);
+  const formKeys = n4On ? SPECIAL_VERB_ALL_FORMS : SPECIAL_VERB_BASE_FORMS;
+  const parsedLists = formKeys.map(fk => (groupData[fk] ? parseWords(groupData[fk]) : []));
+  const maxLen = parsedLists.reduce((max, arr) => Math.max(max, arr.length), 0);
   const interleaved = [];
   for (let i = 0; i < maxLen; i++) {
-    if (masuList[i]) interleaved.push(masuList[i]);
-    if (dictList[i]) interleaved.push(dictList[i]);
-    if (teList[i]) interleaved.push(teList[i]);
-    if (naiList[i]) interleaved.push(naiList[i]);
+    for (let fIdx = 0; fIdx < parsedLists.length; fIdx++) {
+      if (parsedLists[fIdx][i]) {
+        interleaved.push(parsedLists[fIdx][i]);
+      }
+    }
   }
   return interleaved;
 }
 
 function seedSpecialVerbCategoriesIntoDb() {
   if (typeof specialVerbsRawData === 'undefined' || !specialVerbsRawData) return;
+  const n4On = Boolean(currentSettings && currentSettings.specialVerbsN4Enabled);
   SPECIAL_VERB_CATEGORIES.forEach(cfg => {
+    if (cfg.level === "N4" && !n4On) {
+      delete currentWordsDb[cfg.name];
+      return;
+    }
     const wordsList = buildSpecialVerbCategoryWords(cfg.level, cfg.groupKey);
     if (wordsList.length > 0) {
       if (!Array.isArray(currentWordsDb[cfg.name + " - Hard"])) {
@@ -1675,7 +1707,7 @@ function getLessonsForActiveGroup() {
   });
 
   if (group === "Others" || (group.endsWith("Others") && !group.includes("Grammer"))) {
-    SPECIAL_VERB_CATEGORY_NAMES.forEach(cat => {
+    getActiveSpecialVerbCategoryNames().forEach(cat => {
       if (currentWordsDb[cat] && !lessons.includes(cat)) {
         lessons.push(cat);
       }
@@ -5131,6 +5163,10 @@ function openModal(modalId) {
     if (chkSpecialMode) {
       chkSpecialMode.checked = Boolean(currentSettings.specialMode);
     }
+    const chkSpecialVerbsN4 = document.getElementById('chk-special-verbs-n4');
+    if (chkSpecialVerbsN4) {
+      chkSpecialVerbsN4.checked = Boolean(currentSettings.specialVerbsN4Enabled);
+    }
     const selectGroup = document.getElementById('select-db-group');
     if (selectGroup) {
       setTimeout(() => {
@@ -5871,9 +5907,10 @@ function populateLessonsDropdown() {
   let contentCategories = [...lessonsList, ...kanjiList, ...grammerList, ...othersList];
 
   // Append Special Verbs categories at the end of the "Others" group
+  const activeSpCats = getActiveSpecialVerbCategoryNames();
   const spVerbsList = [];
   if (!isOnlyN4AndN5Mode() && !isUltimateMode() && (group === "Others" || (group.endsWith("Others") && !group.includes("Grammer")))) {
-    SPECIAL_VERB_CATEGORY_NAMES.forEach(cat => {
+    activeSpCats.forEach(cat => {
       if (currentWordsDb[cat] && !contentCategories.includes(cat)) {
         spVerbsList.push(cat);
       }
@@ -5884,6 +5921,7 @@ function populateLessonsDropdown() {
   const groupOrderKey = getCategoryOrderGroupKey();
   const customOrder = currentSettings.customCategoryOrders && currentSettings.customCategoryOrders[groupOrderKey];
   if (customOrder && Array.isArray(customOrder) && customOrder.length > 0) {
+    contentCategories = contentCategories.filter(cat => !SPECIAL_VERB_CATEGORY_SET.has(cat) || activeSpCats.includes(cat));
     contentCategories = [...contentCategories, ...spVerbsList];
     const orderMap = new Map();
     customOrder.forEach((cat, idx) => orderMap.set(cat, idx));
@@ -5891,8 +5929,8 @@ function populateLessonsDropdown() {
       const idxA = orderMap.has(a) ? orderMap.get(a) : 999999;
       const idxB = orderMap.has(b) ? orderMap.get(b) : 999999;
       if (idxA !== idxB) return idxA - idxB;
-      const spIdxA = SPECIAL_VERB_CATEGORY_NAMES.indexOf(a);
-      const spIdxB = SPECIAL_VERB_CATEGORY_NAMES.indexOf(b);
+      const spIdxA = activeSpCats.indexOf(a);
+      const spIdxB = activeSpCats.indexOf(b);
       if (spIdxA !== -1 && spIdxB !== -1) return spIdxA - spIdxB;
       if (spIdxA !== -1) return 1;
       if (spIdxB !== -1) return -1;
@@ -9866,6 +9904,7 @@ function getAllAppCategories() {
   for (const key in currentWordsDb) {
     if (key === "Search Results" || key === "Search Results - Hard") continue;
     const baseKey = key.endsWith(" - Hard") ? key.replace(" - Hard", "") : key;
+    if (SPECIAL_VERB_CATEGORY_SET.has(baseKey) && !isVisibleSpecialVerbCategory(baseKey)) continue;
     if (!added.has(baseKey)) {
       added.add(baseKey);
       cats.push({
@@ -11281,6 +11320,26 @@ document.addEventListener('DOMContentLoaded', () => {
       saveSettings();
       renderCards();
       showToast(currentSettings.specialMode ? "Special Mode: ON" : "Special Mode: OFF", "info");
+    });
+  }
+
+  // N4 Special Verbs Checkbox in Settings
+  const chkSpecialVerbsN4 = document.getElementById('chk-special-verbs-n4');
+  if (chkSpecialVerbsN4) {
+    chkSpecialVerbsN4.checked = Boolean(currentSettings.specialVerbsN4Enabled);
+    chkSpecialVerbsN4.addEventListener('change', (e) => {
+      currentSettings.specialVerbsN4Enabled = Boolean(e.target.checked);
+      try {
+        localStorage.setItem('n5_special_verbs_n4', currentSettings.specialVerbsN4Enabled ? 'true' : 'false');
+      } catch (err) {}
+      seedSpecialVerbCategoriesIntoDb();
+      if (typeof invalidateSearchIndex === 'function') {
+        invalidateSearchIndex();
+      }
+      populateLessonsDropdown();
+      saveSettings();
+      renderCards();
+      showToast(currentSettings.specialVerbsN4Enabled ? "N4 Special Verbs: ON" : "N4 Special Verbs: OFF", "info");
     });
   }
 

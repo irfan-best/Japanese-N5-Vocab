@@ -142,6 +142,10 @@ kougyou vs sangyou:
         Broad Economic Industry / All Sectors of Production & Business
         An umbrella term covering all economic sectors and productive activities in a country or region, including primary (agriculture, fishing), secondary (manufacturing), and tertiary (services, IT, tourism) industries (e.g., IT industry, tourism industry, industrial revolution).
         
+Hikimasu:
+    means - to pull (or) to draw
+    jisho o hikimasu -> becomes to consult/use a dictionary.
+    
 Miitingu vs kaigi:
     Kaigi
         formal
