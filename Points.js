@@ -146,6 +146,9 @@ Hikimasu:
     means - to pull (or) to draw
     jisho o hikimasu -> becomes to consult/use a dictionary.
     
+yokattara:
+    yoi -> ta form + ra = yokattara
+    
 Miitingu vs kaigi:
     Kaigi
         formal

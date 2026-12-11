@@ -2,6 +2,21 @@
 // STATE MANAGEMENT & CONSTANTS
 // ==========================================================================
 
+const DEFAULT_PRIORITY_ORDER = [
+  "N5 Lessons",
+  "N4 Lessons",
+  "N5 Genki",
+  "N4 Genki",
+  "N5 Extra",
+  "N4 Extra",
+  "N3 Lessons",
+  "N3 Extra",
+  "N2 Lessons",
+  "N2 Extra",
+  "N1 Lessons",
+  "N1 Extra"
+];
+
 const DEFAULT_SETTINGS = {
   flagCounts: {}, // Format: "Japanese::English": count
   currentLesson: "Lesson 01",
@@ -26,145 +41,143 @@ const DEFAULT_SETTINGS = {
   hiddenCategories: [],
   othersHiddenSourceGroups: [],
   othersHiddenLevels: [],
+  othersHiddenGroups: [],
+  hiddenOthersCategories: [],
+  priorityOrder: [...DEFAULT_PRIORITY_ORDER],
+  activeOrderMode: "custom",
   lastDestCategory: "",
   activeDbGroup: "N5 Lessons",
   showCategoryModeActive: true,
   showKanjiInfo: false,
   specialMode: false,
-  specialVerbsN4Enabled: false,
-  ultimateCategoryPartitions: {},
   customCategoryOrders: {},
   multiCategoryConfig: null,
   lastGroupCategories: {
-    "Ultimate Main": "Phrases",
-    "Ultimate Dumps": "Lesson 01",
-    "Only N4 and N5": "Dummy Category",
     "N5 Lessons": "Lesson 01",
-    "N5 Others": "Questions",
-    "N5 Grammer": "Grm 01",
-    "N5 Grammer Others": "Show All Words",
     "N5 Extra": "Extra 01",
-    "N5 Listening": "Listening 01",
-    "N5 Dumps": "Show All Words",
     "N5 Genki": "Genki 01",
     "N4 Lessons": "Lesson 26",
-    "N4 Others": "Questions",
-    "N4 Grammer": "Grm 26",
-    "N4 Grammer Others": "Show All Words",
     "N4 Extra": "Extra 26",
-    "N4 Listening": "Listening 26",
-    "N4 Dumps": "Show All Words",
     "N4 Genki": "Genki 13",
     "N3 Lessons": "Lesson 51",
-    "N3 Others": "Questions",
-    "N3 Grammer": "Grm 51",
-    "N3 Grammer Others": "Show All Words",
     "N3 Extra": "Extra 51",
-    "N3 Listening": "Listening 51",
-    "N3 Dumps": "Show All Words",
     "N2 Lessons": "Lesson 76",
-    "N2 Others": "Questions",
-    "N2 Grammer": "Grm 76",
-    "N2 Grammer Others": "Show All Words",
     "N2 Extra": "Extra 76",
-    "N2 Listening": "Listening 76",
-    "N2 Dumps": "Show All Words",
     "N1 Lessons": "Lesson 101",
-    "N1 Others": "Questions",
-    "N1 Grammer": "Grm 101",
-    "N1 Grammer Others": "Show All Words",
     "N1 Extra": "Extra 101",
-    "N1 Listening": "Listening 101",
-    "N1 Dumps": "Show All Words",
-    "Kanji": "N5 Kanji",
-    "Others": "Questions",
-    "Ultimate": "Lesson 01"
+    "Others": "Dummy Category"
   }
 };
 
 // Main Runtime State Variables
 let currentSettings = { ...DEFAULT_SETTINGS };
-let currentWordsDb = {}; // Standard DB: Maps lesson key to array of parsed word objects
-let currentUltimateWordsDb = {}; // Ultimate DB: Maps category key to array of parsed word objects
-let currentOnlyN4AndN5WordsDb = {}; // Only N4 and N5 DB: Isolated single-group database
+let currentWordsDb = {}; // Combined Custom Order runtime vocab DB merged from N5..N1 & Others
+let currentOriginalWordsDb = {}; // Combined Original Order vocab DB merged from N5..N1
+
+const DB_CONFIGS = [
+  { id: 'N5', varName: 'allN5Words', storageKey: 'n5_db_words', origVarName: 'allN5OriginalWords', origStorageKey: 'n5_db_original_words', fileName: 'N5.js', getDefaultObj: () => (typeof allN5Words !== 'undefined' ? allN5Words : null), getOrigDefaultObj: () => (typeof allN5OriginalWords !== 'undefined' ? allN5OriginalWords : null) },
+  { id: 'N4', varName: 'allN4Words', storageKey: 'n4_db_words', origVarName: 'allN4OriginalWords', origStorageKey: 'n4_db_original_words', fileName: 'N4.js', getDefaultObj: () => (typeof allN4Words !== 'undefined' ? allN4Words : null), getOrigDefaultObj: () => (typeof allN4OriginalWords !== 'undefined' ? allN4OriginalWords : null) },
+  { id: 'N3', varName: 'allN3Words', storageKey: 'n3_db_words', origVarName: 'allN3OriginalWords', origStorageKey: 'n3_db_original_words', fileName: 'N3.js', getDefaultObj: () => (typeof allN3Words !== 'undefined' ? allN3Words : null), getOrigDefaultObj: () => (typeof allN3OriginalWords !== 'undefined' ? allN3OriginalWords : null) },
+  { id: 'N2', varName: 'allN2Words', storageKey: 'n2_db_words', origVarName: 'allN2OriginalWords', origStorageKey: 'n2_db_original_words', fileName: 'N2.js', getDefaultObj: () => (typeof allN2Words !== 'undefined' ? allN2Words : null), getOrigDefaultObj: () => (typeof allN2OriginalWords !== 'undefined' ? allN2OriginalWords : null) },
+  { id: 'N1', varName: 'allN1Words', storageKey: 'n1_db_words', origVarName: 'allN1OriginalWords', origStorageKey: 'n1_db_original_words', fileName: 'N1.js', getDefaultObj: () => (typeof allN1Words !== 'undefined' ? allN1Words : null), getOrigDefaultObj: () => (typeof allN1OriginalWords !== 'undefined' ? allN1OriginalWords : null) },
+  { id: 'Others', varName: 'allOthersWords', storageKey: 'others_db_words', origVarName: null, origStorageKey: null, fileName: 'Others.js', getDefaultObj: () => (typeof allOthersWords !== 'undefined' ? allOthersWords : null), getOrigDefaultObj: () => null }
+];
+
+function getPriorityOrder() {
+  const saved = Array.isArray(currentSettings.priorityOrder) ? currentSettings.priorityOrder : [];
+  const validSet = new Set(DEFAULT_PRIORITY_ORDER);
+  const result = [];
+  saved.forEach(g => {
+    if (validSet.has(g) && !result.includes(g)) result.push(g);
+  });
+  DEFAULT_PRIORITY_ORDER.forEach(g => {
+    if (!result.includes(g)) result.push(g);
+  });
+  return result;
+}
+
+function isOriginalOrderSupported(groupOverride = null, catOverride = null) {
+  const grp = groupOverride || currentSettings.activeDbGroup || "N5 Lessons";
+  if (grp === "Others" || grp.endsWith("Others")) return false;
+  if (catOverride) {
+    const reserved = ["Show All Words", "Similar Words", "Same Meaning", "Same Romaji", "Search Results", "Multi-Category View"];
+    if (reserved.includes(catOverride) || catOverride.startsWith("Search Results")) return false;
+    const catGrp = determineGroupForCategory(catOverride);
+    if (catGrp === "Others" || catGrp.endsWith("Others")) return false;
+  }
+  return true;
+}
+
+function isInOriginalOrder() {
+  const cur = currentSettings.currentLesson || "";
+  const reserved = ["Show All Words", "Similar Words", "Same Meaning", "Same Romaji", "Search Results", "Multi-Category View"];
+  if (!cur || reserved.includes(cur) || cur.startsWith("Search Results")) return false;
+  if (!isOriginalOrderSupported(currentSettings.activeDbGroup, cur)) return false;
+  if (currentSettings.activeOrderMode !== 'original') return false;
+  // If Custom Order was populated dynamically (without explicit manual Original toggle) while Original Order is still blank, auto-resolve to Custom Order
+  if (currentSettings.manualOrderMode !== 'original') {
+    const origLen = Array.isArray(currentOriginalWordsDb[cur]) ? currentOriginalWordsDb[cur].length : 0;
+    if (origLen === 0 && !isCategoryCustomOrderEmpty(cur)) {
+      currentSettings.activeOrderMode = 'custom';
+      return false;
+    }
+  }
+  return true;
+}
+
+function isCategoryCustomOrderEmpty(catName) {
+  if (!catName) return true;
+  const normLen = Array.isArray(currentWordsDb[catName]) ? currentWordsDb[catName].length : 0;
+  const hardLen = Array.isArray(currentWordsDb[catName + " - Hard"]) ? currentWordsDb[catName + " - Hard"].length : 0;
+  return (normLen + hardLen) === 0;
+}
+
+function syncOrderModeForCategoryNavigation(catName, explicitOrder = null) {
+  if (!isOriginalOrderSupported(currentSettings.activeDbGroup, catName)) {
+    currentSettings.activeOrderMode = 'custom';
+    return;
+  }
+  if (explicitOrder === 'original' || explicitOrder === 'custom') {
+    currentSettings.activeOrderMode = explicitOrder;
+    return;
+  }
+  if (isCategoryCustomOrderEmpty(catName)) {
+    currentSettings.activeOrderMode = 'original';
+  } else {
+    currentSettings.activeOrderMode = (currentSettings.manualOrderMode === 'original') ? 'original' : 'custom';
+  }
+}
+
+function truncateCategoryName(name) {
+  return String(name || "").trim().slice(0, 50);
+}
+
+function getActiveDatabaseId() {
+  const group = currentSettings.activeDbGroup || "N5 Lessons";
+  if (group === "Others" || group.endsWith("Others")) return "Others";
+  const prefix = group.split(" ")[0];
+  if (DB_CONFIGS.some(cfg => cfg.id === prefix)) return prefix;
+  return "N5";
+}
+
+function getDatabaseForCategory(catName) {
+  const group = determineGroupForCategory(catName || "");
+  if (group === "Others" || group.endsWith("Others")) return "Others";
+  const prefix = group.split(" ")[0];
+  if (DB_CONFIGS.some(cfg => cfg.id === prefix)) return prefix;
+  return "Others";
+}
 
 function isUltimateMode() {
-  return currentSettings.activeDbGroup === "Ultimate" ||
-         (typeof currentSettings.activeDbGroup === 'string' && currentSettings.activeDbGroup.startsWith("Ultimate"));
+  return false;
 }
 
 function isOnlyN4AndN5Mode() {
-  return currentSettings.activeDbGroup === "Only N4 and N5";
-}
-
-function getUltimateCategoryPartition(categoryName) {
-  if (!categoryName) return 'Main';
-  const clean = cleanCategoryNameForUI(categoryName);
-  const base = categoryName.endsWith(" - Hard") ? categoryName.replace(" - Hard", "") : categoryName;
-
-  // 1. Check currentSettings.ultimateCategoryPartitions
-  if (currentSettings.ultimateCategoryPartitions && typeof currentSettings.ultimateCategoryPartitions === 'object') {
-    if (currentSettings.ultimateCategoryPartitions[clean]) return currentSettings.ultimateCategoryPartitions[clean];
-    if (currentSettings.ultimateCategoryPartitions[base]) return currentSettings.ultimateCategoryPartitions[base];
-    if (currentSettings.ultimateCategoryPartitions[categoryName]) return currentSettings.ultimateCategoryPartitions[categoryName];
-  }
-
-  // 2. Check dedicated localStorage
-  try {
-    const raw = localStorage.getItem('ultimate_category_partitions');
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed[clean]) return parsed[clean];
-      if (parsed[base]) return parsed[base];
-      if (parsed[categoryName]) return parsed[categoryName];
-    }
-  } catch (e) {}
-
-  // 3. Check appUltimateSettings from Ultimate.js
-  if (typeof appUltimateSettings !== 'undefined' && appUltimateSettings && appUltimateSettings.ultimateCategoryPartitions) {
-    if (appUltimateSettings.ultimateCategoryPartitions[clean]) return appUltimateSettings.ultimateCategoryPartitions[clean];
-    if (appUltimateSettings.ultimateCategoryPartitions[base]) return appUltimateSettings.ultimateCategoryPartitions[base];
-    if (appUltimateSettings.ultimateCategoryPartitions[categoryName]) return appUltimateSettings.ultimateCategoryPartitions[categoryName];
-  }
-
-  // 4. Default: Lesson, Genki, Extra -> Dumps, all others -> Main
-  if (/^(lesson|genki|extra)/i.test(categoryName.trim()) || /^(lesson|genki|extra)/i.test(clean.trim())) {
-    return 'Dumps';
-  }
-  return 'Main';
-}
-
-function setUltimateCategoryPartition(categoryName, partition) {
-  if (!currentSettings.ultimateCategoryPartitions) {
-    currentSettings.ultimateCategoryPartitions = {};
-  }
-  const clean = cleanCategoryNameForUI(categoryName);
-  const base = categoryName.endsWith(" - Hard") ? categoryName.replace(" - Hard", "") : categoryName;
-  currentSettings.ultimateCategoryPartitions[clean] = partition;
-  currentSettings.ultimateCategoryPartitions[base] = partition;
-  currentSettings.ultimateCategoryPartitions[categoryName] = partition;
-
-  // Persist directly to dedicated localStorage key
-  try {
-    localStorage.setItem('ultimate_category_partitions', JSON.stringify(currentSettings.ultimateCategoryPartitions));
-  } catch (e) {}
-
-  // Also sync to ultimate_app_settings in localStorage
-  try {
-    let ultSettings = {};
-    const rawUlt = localStorage.getItem('ultimate_app_settings');
-    if (rawUlt) ultSettings = JSON.parse(rawUlt);
-    ultSettings.ultimateCategoryPartitions = { ...(ultSettings.ultimateCategoryPartitions || {}), ...currentSettings.ultimateCategoryPartitions };
-    localStorage.setItem('ultimate_app_settings', JSON.stringify(ultSettings));
-  } catch (e) {}
-
-  saveSettings();
-  clearAllStateCaches();
+  return false;
 }
 
 function getActiveDb() {
-  if (isOnlyN4AndN5Mode()) return currentOnlyN4AndN5WordsDb;
-  return isUltimateMode() ? currentUltimateWordsDb : currentWordsDb;
+  return currentWordsDb;
 }
 
 // Category Navigation History (Chrome-style Alt+Left / Alt+Right / Alt+J)
@@ -214,6 +227,7 @@ function navigateCategoryHistory(direction) {
       currentSettings.multiCategoryConfig.active = false;
     }
     currentSettings.currentLesson = target.lesson;
+    syncOrderModeForCategoryNavigation(target.lesson, null);
     const selectLesson = document.getElementById('select-lesson');
     if (selectLesson) selectLesson.value = target.lesson;
 
@@ -432,6 +446,7 @@ function getCategoryDataFromUrl() {
   let cat = null;
   let group = null;
   let isHard = false;
+  let order = null;
 
   try {
     // 1. Try URL Search Params
@@ -442,6 +457,10 @@ function getCategoryDataFromUrl() {
       const typeParam = params.get('type') || params.get('mode') || params.get('hard');
       if (typeParam && (typeParam.toLowerCase() === 'hard' || typeParam === '1' || typeParam.toLowerCase() === 'true')) {
         isHard = true;
+      }
+      const orderParam = params.get('order');
+      if (orderParam && (orderParam.toLowerCase() === 'original' || orderParam.toLowerCase() === 'custom')) {
+        order = orderParam.toLowerCase();
       }
     }
 
@@ -456,6 +475,10 @@ function getCategoryDataFromUrl() {
           const typeParam = hashParams.get('type') || hashParams.get('mode') || hashParams.get('hard');
           if (typeParam && (typeParam.toLowerCase() === 'hard' || typeParam === '1' || typeParam.toLowerCase() === 'true')) {
             isHard = true;
+          }
+          const orderParam = hashParams.get('order');
+          if (!order && orderParam && (orderParam.toLowerCase() === 'original' || orderParam.toLowerCase() === 'custom')) {
+            order = orderParam.toLowerCase();
           }
         } else {
           try {
@@ -485,7 +508,7 @@ function getCategoryDataFromUrl() {
     group = determineGroupForCategory(cat);
   }
 
-  return { category: cat, group: group, isHard: isHard };
+  return { category: cat, group: group, isHard: isHard, order: order };
 }
 
 function updateUrlWithCategoryData() {
@@ -496,13 +519,16 @@ function updateUrlWithCategoryData() {
     return;
   }
 
+  const orderVal = isInOriginalOrder() ? 'original' : 'custom';
+
   try {
     const url = new URL(window.location.href);
     url.searchParams.set('cat', cat);
     if (currentSettings.activeDbGroup) {
       url.searchParams.set('group', currentSettings.activeDbGroup);
     }
-    if (currentSettings.isHard) {
+    url.searchParams.set('order', orderVal);
+    if (currentSettings.isHard && orderVal !== 'original') {
       url.searchParams.set('type', 'hard');
     } else {
       url.searchParams.delete('type');
@@ -520,8 +546,8 @@ function updateUrlWithCategoryData() {
     try {
       const catEnc = encodeURIComponent(cat);
       const grpEnc = encodeURIComponent(currentSettings.activeDbGroup || '');
-      const hardStr = currentSettings.isHard ? '&type=hard' : '';
-      window.location.hash = `cat=${catEnc}&group=${grpEnc}${hardStr}`;
+      const hardStr = (currentSettings.isHard && orderVal !== 'original') ? '&type=hard' : '';
+      window.location.hash = `cat=${catEnc}&group=${grpEnc}&order=${orderVal}${hardStr}`;
     } catch (err) {
       console.warn("Could not update URL with category data:", err);
     }
@@ -531,8 +557,10 @@ function updateUrlWithCategoryData() {
 function handleUrlCategoryChange() {
   const urlData = getCategoryDataFromUrl();
   if (urlData && urlData.category) {
+    const curOrder = isInOriginalOrder() ? 'original' : 'custom';
     if (urlData.category === currentSettings.currentLesson && 
         urlData.isHard === currentSettings.isHard && 
+        (!urlData.order || urlData.order === curOrder) &&
         (!urlData.group || urlData.group === currentSettings.activeDbGroup)) {
       return;
     }
@@ -543,6 +571,7 @@ function handleUrlCategoryChange() {
     }
     currentSettings.currentLesson = urlData.category;
     currentSettings.isHard = !!urlData.isHard;
+    syncOrderModeForCategoryNavigation(urlData.category, urlData.order || null);
     
     // Update radio buttons
     const modeNormal = document.getElementById('mode-normal');
@@ -571,39 +600,48 @@ function saveSettings() {
     }
     currentSettings.lastGroupCategories[currentSettings.activeDbGroup] = cat;
   }
-  if (currentSettings.ultimateCategoryPartitions) {
-    try {
-      localStorage.setItem('ultimate_category_partitions', JSON.stringify(currentSettings.ultimateCategoryPartitions));
-    } catch (e) {}
-  }
-  if (isOnlyN4AndN5Mode()) {
-    localStorage.setItem('only_n4_n5_app_settings', JSON.stringify(currentSettings));
-  } else if (isUltimateMode()) {
-    localStorage.setItem('ultimate_app_settings', JSON.stringify(currentSettings));
-  } else {
-    localStorage.setItem('n5_app_settings', JSON.stringify(currentSettings));
-  }
+  localStorage.setItem('n5_app_settings', JSON.stringify(currentSettings));
   clearAllStateCaches();
   updateUrlWithCategoryData();
 }
 
 function saveWords() {
-  if (isOnlyN4AndN5Mode()) {
-    const dbCopy = { ...currentOnlyN4AndN5WordsDb };
-    delete dbCopy["Search Results"];
-    delete dbCopy["Search Results - Hard"];
-    localStorage.setItem('only_n4_n5_words', JSON.stringify(dbCopy));
-  } else if (isUltimateMode()) {
-    const dbCopy = { ...currentUltimateWordsDb };
-    delete dbCopy["Search Results"];
-    delete dbCopy["Search Results - Hard"];
-    localStorage.setItem('ultimate_words', JSON.stringify(dbCopy));
-  } else {
-    const dbCopy = { ...currentWordsDb };
-    delete dbCopy["Search Results"];
-    delete dbCopy["Search Results - Hard"];
-    localStorage.setItem('n5_words', JSON.stringify(dbCopy));
+  const partitioned = {};
+  const partitionedOrig = {};
+  DB_CONFIGS.forEach(cfg => {
+    partitioned[cfg.id] = {};
+    if (cfg.origStorageKey) partitionedOrig[cfg.id] = {};
+  });
+
+  for (const key in currentWordsDb) {
+    if (key === "Search Results" || key === "Search Results - Hard" ||
+        key === "Show All Words" || key === "Same Meaning" ||
+        key === "Same Romaji" || key === "Similar Words") {
+      continue;
+    }
+    const dbId = getDatabaseForCategory(key);
+    if (!partitioned[dbId]) partitioned[dbId] = {};
+    partitioned[dbId][key] = currentWordsDb[key];
   }
+
+  for (const key in currentOriginalWordsDb) {
+    if (key === "Search Results" || key === "Search Results - Hard" ||
+        key === "Show All Words" || key === "Same Meaning" ||
+        key === "Same Romaji" || key === "Similar Words" || key.endsWith(" - Hard")) {
+      continue;
+    }
+    const dbId = getDatabaseForCategory(key);
+    if (dbId === "Others") continue;
+    if (!partitionedOrig[dbId]) partitionedOrig[dbId] = {};
+    partitionedOrig[dbId][key] = currentOriginalWordsDb[key];
+  }
+
+  DB_CONFIGS.forEach(cfg => {
+    localStorage.setItem(cfg.storageKey, JSON.stringify(partitioned[cfg.id] || {}));
+    if (cfg.origStorageKey) {
+      localStorage.setItem(cfg.origStorageKey, JSON.stringify(partitionedOrig[cfg.id] || {}));
+    }
+  });
   clearAllStateCaches();
 }
 
@@ -611,275 +649,75 @@ function cleanCategoryNameForUI(cat) {
   if (!cat) return "";
   const isHard = cat.endsWith(" - Hard");
   const base = isHard ? cat.replace(" - Hard", "") : cat;
-  
-  if (isUltimateMode() || isOnlyN4AndN5Mode()) {
-    return isHard ? base + " (Hard)" : base;
-  }
-  
-  if (isSpecialVerbCategory(base)) {
-    return isHard ? base + " (Hard)" : base;
+
+  if (base.startsWith("Lesson ") || base.startsWith("Extra ") || base.startsWith("Genki ")) {
+    return truncateCategoryName(isHard ? base + " (Hard)" : base);
   }
 
-  if (base.startsWith("Lesson ") || base.startsWith("Grm ") || base.startsWith("Grammer ") || base.startsWith("Extra ") || base.startsWith("Kanji ") || base.startsWith("Genki ")) {
-    return isHard ? base + " (Hard)" : base;
-  }
-
-  // Clean standard categories: Listening
-  let m = base.match(/^(Listening)\s+(\d+)/i);
-  if (m) {
-    const prefix = m[1];
-    const num = parseInt(m[2], 10);
-    let uiNum = num;
-    let step = 58;
-    
-    if (num <= step) uiNum = num;
-    else if (num <= step * 2) uiNum = num - step;
-    else if (num <= step * 3) uiNum = num - step * 2;
-    else if (num <= step * 4) uiNum = num - step * 3;
-    else uiNum = num - step * 4;
-    
-    const res = `${prefix} ${String(uiNum).padStart(2, '0')}`;
-    return isHard ? res + " (Hard)" : res;
-  }
-  
   let cleaned = base
-    .replace(/\s*G[1-5]$/, "")
     .replace(/\s*E[1-5]$/, "")
-    .replace(/\s*L[1-5]$/, "")
-    .replace(/\s*D[1-5]$/, "")
     .replace(/\s+[1-5]$/, "")
     .trim();
 
-  return isHard ? cleaned + " (Hard)" : cleaned;
-}
-
-function stripTrailingOne(name) {
-  if (!name) return name;
-  const isHard = name.endsWith(" - Hard");
-  const base = isHard ? name.replace(" - Hard", "") : name;
-
-  if (base.match(/^(Lesson|Grm|Grammer|Extra|Listening|Kanji|Genki)\s+\d+/i) ||
-      base.match(/^(N[1-5]\s+Kanji)/i) ||
-      base.endsWith(" G5") || base.endsWith(" G4") || base.endsWith(" G3") || base.endsWith(" G2") || base.endsWith(" G1") ||
-      base.endsWith(" E5") || base.endsWith(" E4") || base.endsWith(" E3") || base.endsWith(" E2") || base.endsWith(" E1") ||
-      base.endsWith(" L5") || base.endsWith(" L4") || base.endsWith(" L3") || base.endsWith(" L2") || base.endsWith(" L1") ||
-      base.endsWith(" D5") || base.endsWith(" D4") || base.endsWith(" D3") || base.endsWith(" D2") || base.endsWith(" D1") ||
-      base === "Show All Words" || base === "Same Meaning" || base === "Same Romaji" || base === "Similar Words") {
-    return name;
-  }
-
-  let cleanedBase = base;
-  if (cleanedBase.endsWith(" - 1")) {
-    cleanedBase = cleanedBase.replace(/ - 1$/, "");
-  } else if (cleanedBase.endsWith(" 1")) {
-    cleanedBase = cleanedBase.replace(/ 1$/, "");
-  } else if (cleanedBase.endsWith("1") && !cleanedBase.match(/\d{2}$/)) {
-    cleanedBase = cleanedBase.slice(0, -1);
-  }
-
-  return isHard ? cleanedBase + " - Hard" : cleanedBase;
-}
-
-function migrateCustomCategorySuffixes() {
-  let didModify = false;
-  
-  // 1. Migrate customCategories array
-  if (currentSettings.customCategories) {
-    const orig = JSON.stringify(currentSettings.customCategories);
-    currentSettings.customCategories = currentSettings.customCategories.map(cat => {
-      if (isSpecialVerbCategory(cat)) return cat;
-      let nextCat = cat;
-      if (nextCat.endsWith(" G1")) nextCat = nextCat.replace(/ G1$/, " G5");
-      if (nextCat.endsWith(" E1")) nextCat = nextCat.replace(/ E1$/, " E5");
-      if (nextCat.endsWith(" G2")) nextCat = nextCat.replace(/ G2$/, " G4");
-      if (nextCat.endsWith(" E2")) nextCat = nextCat.replace(/ E2$/, " E4");
-      nextCat = stripTrailingOne(nextCat);
-      return nextCat;
-    });
-    if (JSON.stringify(currentSettings.customCategories) !== orig) {
-      didModify = true;
-    }
-  }
-  
-  // 2. Migrate hiddenCategories array
-  if (currentSettings.hiddenCategories) {
-    const orig = JSON.stringify(currentSettings.hiddenCategories);
-    currentSettings.hiddenCategories = currentSettings.hiddenCategories.map(cat => {
-      if (isSpecialVerbCategory(cat)) return cat;
-      let nextCat = cat;
-      if (nextCat.endsWith(" G1")) nextCat = nextCat.replace(/ G1$/, " G5");
-      if (nextCat.endsWith(" E1")) nextCat = nextCat.replace(/ E1$/, " E5");
-      if (nextCat.endsWith(" G2")) nextCat = nextCat.replace(/ G2$/, " G4");
-      if (nextCat.endsWith(" E2")) nextCat = nextCat.replace(/ E2$/, " E4");
-      nextCat = stripTrailingOne(nextCat);
-      return nextCat;
-    });
-    if (JSON.stringify(currentSettings.hiddenCategories) !== orig) {
-      didModify = true;
-    }
-  }
-  
-  // 3. Migrate keys in currentWordsDb
-  let dbModified = false;
-  for (const key in currentWordsDb) {
-    if (isSpecialVerbCategory(key)) continue;
-    let newKey = key;
-    if (key.startsWith("Grammer ")) {
-      newKey = key.replace(/^Grammer /, "Grm ");
-    }
-    if (newKey.endsWith(" G1")) newKey = newKey.replace(/ G1$/, " G5");
-    else if (newKey.endsWith(" G1 - Hard")) newKey = newKey.replace(/ G1 - Hard$/, " G5 - Hard");
-    else if (newKey.endsWith(" E1")) newKey = newKey.replace(/ E1$/, " E5");
-    else if (newKey.endsWith(" E1 - Hard")) newKey = newKey.replace(/ E1 - Hard$/, " E5 - Hard");
-    else if (newKey.endsWith(" G2")) newKey = newKey.replace(/ G2$/, " G4");
-    else if (newKey.endsWith(" G2 - Hard")) newKey = newKey.replace(/ G2 - Hard$/, " G4 - Hard");
-    else if (newKey.endsWith(" E2")) newKey = newKey.replace(/ E2$/, " E4");
-    else if (newKey.endsWith(" E2 - Hard")) newKey = newKey.replace(/ E2 - Hard$/, " E4 - Hard");
-    
-    newKey = stripTrailingOne(newKey);
-
-    if (newKey !== key) {
-      currentWordsDb[newKey] = currentWordsDb[key];
-      delete currentWordsDb[key];
-      dbModified = true;
-    }
-  }
-  
-  // 4. Migrate currentLesson
-  if (currentSettings.currentLesson && !isSpecialVerbCategory(currentSettings.currentLesson)) {
-    let cat = currentSettings.currentLesson;
-    let nextCat = cat;
-    if (nextCat.startsWith("Grammer ")) nextCat = nextCat.replace(/^Grammer /, "Grm ");
-    if (nextCat.endsWith(" G1")) nextCat = nextCat.replace(/ G1$/, " G5");
-    if (nextCat.endsWith(" E1")) nextCat = nextCat.replace(/ E1$/, " E5");
-    if (nextCat.endsWith(" G2")) nextCat = nextCat.replace(/ G2$/, " G4");
-    if (nextCat.endsWith(" E2")) nextCat = nextCat.replace(/ E2$/, " E4");
-    nextCat = stripTrailingOne(nextCat);
-    if (nextCat !== cat) {
-      currentSettings.currentLesson = nextCat;
-      didModify = true;
-    }
-  }
-  
-  // 5. Migrate lastDestCategory
-  if (currentSettings.lastDestCategory && !isSpecialVerbCategory(currentSettings.lastDestCategory)) {
-    let cat = currentSettings.lastDestCategory;
-    let nextCat = cat;
-    if (nextCat.startsWith("Grammer ")) nextCat = nextCat.replace(/^Grammer /, "Grm ");
-    if (nextCat.endsWith(" G1")) nextCat = nextCat.replace(/ G1$/, " G5");
-    if (nextCat.endsWith(" E1")) nextCat = nextCat.replace(/ E1$/, " E5");
-    if (nextCat.endsWith(" G2")) nextCat = nextCat.replace(/ G2$/, " G4");
-    if (nextCat.endsWith(" E2")) nextCat = nextCat.replace(/ E2$/, " E4");
-    nextCat = stripTrailingOne(nextCat);
-    if (nextCat !== cat) {
-      currentSettings.lastDestCategory = nextCat;
-      didModify = true;
-    }
-  }
-  
-  // 6. Migrate lastGroupCategories values
-  if (currentSettings.lastGroupCategories) {
-    const orig = JSON.stringify(currentSettings.lastGroupCategories);
-    for (const g in currentSettings.lastGroupCategories) {
-      let cat = currentSettings.lastGroupCategories[g];
-      if (cat) {
-        if (cat.startsWith("Grammer ")) cat = cat.replace(/^Grammer /, "Grm ");
-        if (cat.endsWith(" G1")) cat = cat.replace(/ G1$/, " G5");
-        if (cat.endsWith(" E1")) cat = cat.replace(/ E1$/, " E5");
-        if (cat.endsWith(" G2")) cat = cat.replace(/ G2$/, " G4");
-        if (cat.endsWith(" E2")) cat = cat.replace(/ E2$/, " E4");
-        cat = stripTrailingOne(cat);
-        currentSettings.lastGroupCategories[g] = cat;
-      }
-    }
-    if (currentSettings.lastGroupCategories["N5 Grammer"] && currentSettings.lastGroupCategories["N5 Grammer"].startsWith("Grammer ")) {
-      currentSettings.lastGroupCategories["N5 Grammer"] = currentSettings.lastGroupCategories["N5 Grammer"].replace(/^Grammer /, "Grm ");
-    }
-    if (currentSettings.lastGroupCategories["N4 Grammer"] && currentSettings.lastGroupCategories["N4 Grammer"].startsWith("Grammer ")) {
-      currentSettings.lastGroupCategories["N4 Grammer"] = currentSettings.lastGroupCategories["N4 Grammer"].replace(/^Grammer /, "Grm ");
-    }
-    if (currentSettings.lastGroupCategories["N3 Grammer"] && currentSettings.lastGroupCategories["N3 Grammer"].startsWith("Grammer ")) {
-      currentSettings.lastGroupCategories["N3 Grammer"] = currentSettings.lastGroupCategories["N3 Grammer"].replace(/^Grammer /, "Grm ");
-    }
-    if (currentSettings.lastGroupCategories["N2 Grammer"] && currentSettings.lastGroupCategories["N2 Grammer"].startsWith("Grammer ")) {
-      currentSettings.lastGroupCategories["N2 Grammer"] = currentSettings.lastGroupCategories["N2 Grammer"].replace(/^Grammer /, "Grm ");
-    }
-    if (currentSettings.lastGroupCategories["N1 Grammer"] && currentSettings.lastGroupCategories["N1 Grammer"].startsWith("Grammer ")) {
-      currentSettings.lastGroupCategories["N1 Grammer"] = currentSettings.lastGroupCategories["N1 Grammer"].replace(/^Grammer /, "Grm ");
-    }
-    if (currentSettings.lastGroupCategories["N5 Extra"] === "Show All Words") {
-      currentSettings.lastGroupCategories["N5 Extra"] = "Extra 01";
-    }
-    if (currentSettings.lastGroupCategories["N4 Extra"] === "Show All Words") {
-      currentSettings.lastGroupCategories["N4 Extra"] = "Extra 26";
-    }
-    if (currentSettings.lastGroupCategories["N3 Extra"] === "Show All Words") {
-      currentSettings.lastGroupCategories["N3 Extra"] = "Extra 51";
-    }
-    if (currentSettings.lastGroupCategories["N2 Extra"] === "Show All Words") {
-      currentSettings.lastGroupCategories["N2 Extra"] = "Extra 76";
-    }
-    if (currentSettings.lastGroupCategories["N1 Extra"] === "Show All Words") {
-      currentSettings.lastGroupCategories["N1 Extra"] = "Extra 101";
-    }
-    if (currentSettings.lastGroupCategories["Others"]) {
-      currentSettings.lastGroupCategories["Others"] = stripTrailingOne(currentSettings.lastGroupCategories["Others"]);
-    }
-    
-    // Copy any missing default category mappings
-    for (const key in DEFAULT_SETTINGS.lastGroupCategories) {
-      if (!currentSettings.lastGroupCategories[key]) {
-        currentSettings.lastGroupCategories[key] = DEFAULT_SETTINGS.lastGroupCategories[key];
-      }
-    }
-    
-    if (JSON.stringify(currentSettings.lastGroupCategories) !== orig) {
-      didModify = true;
-    }
-  }
-  
-  if (didModify) {
-    saveSettings();
-  }
-  if (dbModified) {
-    saveWords();
-  }
+  return truncateCategoryName(isHard ? cleaned + " (Hard)" : cleaned);
 }
 
 // Load application state (restoring settings and parsed words)
 function loadState() {
   let settingsInitializedFromJs = false;
   let wordsInitializedFromJs = false;
-  let ultimateWordsInitializedFromJs = false;
-  let onlyN4N5WordsInitializedFromJs = false;
+
+  // Remove leftover storage from deleted databases/features
+  try {
+    [
+      'ultimate_words',
+      'ultimate_app_settings',
+      'ultimate_category_partitions',
+      'only_n4_n5_words',
+      'only_n4_n5_app_settings',
+      'only_n4_n5_seeded_all_n4_n5',
+      'only_n4_n5_seeded_verbs_n4_n5',
+      'n5_special_verbs_n4'
+    ].forEach(k => localStorage.removeItem(k));
+
+    if (!localStorage.getItem('n5_full_cleanup_v1')) {
+      localStorage.removeItem('n5_words');
+      localStorage.removeItem('n5_app_settings');
+      localStorage.removeItem('category_custom_orders');
+      localStorage.setItem('n5_full_cleanup_v1', 'true');
+    }
+  } catch (e) {}
 
   // Clear search query on load so it's not maintained/restored on refresh
   localStorage.removeItem('n5_search_term');
 
   // URL Category data
   const urlCatData = getCategoryDataFromUrl();
-  const isUrlUltimate = !!(urlCatData && (urlCatData.group === "Ultimate" || (typeof urlCatData.group === 'string' && urlCatData.group.startsWith("Ultimate"))));
-  const isUrlOnlyN4N5 = !!(urlCatData && urlCatData.group === "Only N4 and N5");
 
   // 1. Load Settings
-  const settingsKey = isUrlUltimate ? 'ultimate_app_settings' : (isUrlOnlyN4N5 ? 'only_n4_n5_app_settings' : 'n5_app_settings');
-  const savedSettings = localStorage.getItem(settingsKey) || (!isUrlUltimate && !isUrlOnlyN4N5 ? localStorage.getItem('n5_app_settings') : null);
+  const savedSettings = localStorage.getItem('n5_app_settings');
   if (savedSettings) {
     currentSettings = { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) };
     if (currentSettings.currentLesson === 'Search Results') {
-      currentSettings.currentLesson = (currentSettings.lastGroupCategories && currentSettings.lastGroupCategories[currentSettings.activeDbGroup]) || (isUrlOnlyN4N5 ? "Dummy Category" : "Lesson 01");
+      currentSettings.currentLesson = (currentSettings.lastGroupCategories && currentSettings.lastGroupCategories[currentSettings.activeDbGroup]) || "Lesson 01";
     }
-  } else {
-    if (isUrlUltimate && typeof appUltimateSettings !== 'undefined') {
-      currentSettings = { ...DEFAULT_SETTINGS, ...appUltimateSettings };
-    } else if (isUrlOnlyN4N5 && typeof appOnlyN4AndN5Settings !== 'undefined') {
-      currentSettings = { ...DEFAULT_SETTINGS, ...appOnlyN4AndN5Settings };
-    } else if (!isUrlOnlyN4N5 && typeof appSettings !== 'undefined') {
-      currentSettings = { ...DEFAULT_SETTINGS, ...appSettings };
-    } else {
-      currentSettings = { ...DEFAULT_SETTINGS };
-    }
+  } else if (typeof appSettings !== 'undefined') {
+    currentSettings = { ...DEFAULT_SETTINGS, ...appSettings };
     settingsInitializedFromJs = true;
+  } else {
+    currentSettings = { ...DEFAULT_SETTINGS };
+    settingsInitializedFromJs = true;
+  }
+
+  const validActiveGroups = new Set([
+    "N5 Lessons", "N4 Lessons", "N3 Lessons", "N2 Lessons", "N1 Lessons",
+    "N5 Extra", "N4 Extra", "N3 Extra", "N2 Extra", "N1 Extra",
+    "N5 Genki", "N4 Genki",
+    "Others"
+  ]);
+  if (!validActiveGroups.has(currentSettings.activeDbGroup)) {
+    currentSettings.activeDbGroup = "N5 Lessons";
+    currentSettings.currentLesson = "Lesson 01";
   }
 
   if (!currentSettings.customCategories) {
@@ -899,6 +737,16 @@ function loadState() {
   }
   if (!currentSettings.othersHiddenLevels) {
     currentSettings.othersHiddenLevels = [];
+  }
+  if (!currentSettings.othersHiddenGroups || !Array.isArray(currentSettings.othersHiddenGroups)) {
+    currentSettings.othersHiddenGroups = [];
+  }
+  if (!currentSettings.hiddenOthersCategories || !Array.isArray(currentSettings.hiddenOthersCategories)) {
+    currentSettings.hiddenOthersCategories = [];
+  }
+  currentSettings.priorityOrder = getPriorityOrder();
+  if (currentSettings.activeOrderMode !== 'original' && currentSettings.activeOrderMode !== 'custom') {
+    currentSettings.activeOrderMode = 'original';
   }
   if (currentSettings.lastDestCategory === undefined) {
     currentSettings.lastDestCategory = "";
@@ -927,15 +775,6 @@ function loadState() {
       currentSettings.specialMode = (savedSpecialMode === 'true');
     }
   } catch (e) {}
-  if (currentSettings.specialVerbsN4Enabled === undefined) {
-    currentSettings.specialVerbsN4Enabled = false;
-  }
-  try {
-    const savedSpecialN4 = localStorage.getItem('n5_special_verbs_n4');
-    if (savedSpecialN4 !== null) {
-      currentSettings.specialVerbsN4Enabled = (savedSpecialN4 === 'true');
-    }
-  } catch (e) {}
   if (!currentSettings.customDisplayConfig) {
     currentSettings.customDisplayConfig = { ...DEFAULT_SETTINGS.customDisplayConfig };
   } else {
@@ -949,46 +788,15 @@ function loadState() {
       currentSettings.customDisplayConfig.bigText = "line1";
     }
   }
-  if (!currentSettings.lastGroupCategories) {
+  if (!currentSettings.lastGroupCategories || typeof currentSettings.lastGroupCategories !== 'object') {
     currentSettings.lastGroupCategories = { ...DEFAULT_SETTINGS.lastGroupCategories };
   } else {
+    const cleanedLastCats = {};
     for (const key in DEFAULT_SETTINGS.lastGroupCategories) {
-      if (!currentSettings.lastGroupCategories[key]) {
-        currentSettings.lastGroupCategories[key] = DEFAULT_SETTINGS.lastGroupCategories[key];
-      }
+      cleanedLastCats[key] = currentSettings.lastGroupCategories[key] || DEFAULT_SETTINGS.lastGroupCategories[key];
     }
-    delete currentSettings.lastGroupCategories["N5 Kanji"];
-    delete currentSettings.lastGroupCategories["N4 Kanji"];
-    delete currentSettings.lastGroupCategories["N3 Kanji"];
+    currentSettings.lastGroupCategories = cleanedLastCats;
   }
-
-  // Ensure ultimateCategoryPartitions is fully initialized and merged from all available sources
-  let mergedPartitions = {};
-  if (typeof appUltimateSettings !== 'undefined' && appUltimateSettings && appUltimateSettings.ultimateCategoryPartitions) {
-    mergedPartitions = { ...appUltimateSettings.ultimateCategoryPartitions };
-  }
-  try {
-    const rawSavedUlt = localStorage.getItem('ultimate_app_settings');
-    if (rawSavedUlt) {
-      const parsedUlt = JSON.parse(rawSavedUlt);
-      if (parsedUlt && parsedUlt.ultimateCategoryPartitions) {
-        mergedPartitions = { ...mergedPartitions, ...parsedUlt.ultimateCategoryPartitions };
-      }
-    }
-  } catch (e) {}
-  try {
-    const rawPart = localStorage.getItem('ultimate_category_partitions');
-    if (rawPart) {
-      mergedPartitions = { ...mergedPartitions, ...JSON.parse(rawPart) };
-    }
-  } catch (e) {}
-  if (currentSettings.ultimateCategoryPartitions && typeof currentSettings.ultimateCategoryPartitions === 'object') {
-    mergedPartitions = { ...mergedPartitions, ...currentSettings.ultimateCategoryPartitions };
-  }
-  currentSettings.ultimateCategoryPartitions = mergedPartitions;
-  try {
-    localStorage.setItem('ultimate_category_partitions', JSON.stringify(mergedPartitions));
-  } catch (e) {}
 
   // Initialize and merge custom category orders
   if (!currentSettings.customCategoryOrders || typeof currentSettings.customCategoryOrders !== 'object') {
@@ -1008,235 +816,147 @@ function loadState() {
     currentSettings.multiCategoryConfig = { active: false, categories: [], mode: 'both' };
   }
 
-  // 2. Load Standard Words
-  const savedWords = localStorage.getItem('n5_words');
-  if (savedWords) {
-    currentWordsDb = JSON.parse(savedWords);
-    
-    // Parse default words from words.js to backfill missing kanji property
-    const defaultDb = {};
-    if (typeof allWords !== 'undefined') {
-      for (const key in allWords) {
-        defaultDb[key] = parseWords(allWords[key]);
+  // 2. Load Vocabulary per Database (N5, N4, N3, N2, N1, Others) — Custom + Original Order
+  currentWordsDb = {};
+  currentOriginalWordsDb = {};
+  let anyPerDbMissingInStorage = false;
+  let didModifyPerDbStorage = false;
+
+  const normalizeLoadedWordList = (list) => {
+    if (!Array.isArray(list)) return [];
+    list.forEach(w => {
+      if (!w.tags) w.tags = [];
+      if (w.kanji === undefined) w.kanji = "";
+    });
+    return list;
+  };
+
+  DB_CONFIGS.forEach(cfg => {
+    const rawSavedDb = localStorage.getItem(cfg.storageKey);
+    const defaultObj = cfg.getDefaultObj();
+    if (rawSavedDb) {
+      try {
+        const parsedDb = JSON.parse(rawSavedDb);
+        for (const key in parsedDb) {
+          currentWordsDb[key] = normalizeLoadedWordList(parsedDb[key]);
+        }
+        if (defaultObj) {
+          for (const key in defaultObj) {
+            if (!currentWordsDb[key]) {
+              currentWordsDb[key] = parseWords(defaultObj[key]);
+              didModifyPerDbStorage = true;
+            }
+          }
+        }
+      } catch (e) {
+        anyPerDbMissingInStorage = true;
+      }
+    } else {
+      anyPerDbMissingInStorage = true;
+      if (defaultObj) {
+        for (const key in defaultObj) {
+          currentWordsDb[key] = parseWords(defaultObj[key]);
+        }
+        wordsInitializedFromJs = true;
       }
     }
-    
-    // Backfill missing kanji property non-destructively
-    let didModify = false;
-    for (const key in currentWordsDb) {
-      if (Array.isArray(currentWordsDb[key])) {
-        currentWordsDb[key].forEach(w => {
-          if (!w.tags) w.tags = [];
-          if (w.kanji === undefined) {
-            let match = null;
-            if (defaultDb[key]) {
-              match = defaultDb[key].find(dw => dw.japanese === w.japanese && dw.english === w.english);
-            }
-            if (!match) {
-              for (const k in defaultDb) {
-                match = defaultDb[k].find(dw => dw.japanese === w.japanese && dw.english === w.english);
-                if (match) break;
+
+    if (cfg.origStorageKey) {
+      const rawOrigDb = localStorage.getItem(cfg.origStorageKey);
+      const origDefaultObj = cfg.getOrigDefaultObj ? cfg.getOrigDefaultObj() : null;
+      if (rawOrigDb) {
+        try {
+          const parsedOrig = JSON.parse(rawOrigDb);
+          for (const key in parsedOrig) {
+            currentOriginalWordsDb[key] = normalizeLoadedWordList(parsedOrig[key]);
+          }
+          if (origDefaultObj) {
+            for (const key in origDefaultObj) {
+              if (!currentOriginalWordsDb[key]) {
+                currentOriginalWordsDb[key] = parseWords(origDefaultObj[key]);
+                didModifyPerDbStorage = true;
               }
             }
-            w.kanji = match ? match.kanji : "";
-            didModify = true;
           }
-        });
+        } catch (e) {}
+      } else if (origDefaultObj) {
+        for (const key in origDefaultObj) {
+          currentOriginalWordsDb[key] = parseWords(origDefaultObj[key]);
+        }
+        wordsInitializedFromJs = true;
       }
     }
-    for (const key in defaultDb) {
-      if (!currentWordsDb[key]) {
-        currentWordsDb[key] = defaultDb[key];
-        didModify = true;
+  });
+
+  // Fallback support for legacy combined n5_words / allWords (if present)
+  const legacySavedWords = localStorage.getItem('n5_words');
+  if (legacySavedWords && anyPerDbMissingInStorage) {
+    try {
+      const legacyParsed = JSON.parse(legacySavedWords);
+      for (const key in legacyParsed) {
+        if (!currentWordsDb[key] || currentWordsDb[key].length === 0) {
+          currentWordsDb[key] = normalizeLoadedWordList(legacyParsed[key]);
+        }
       }
-    }
-    if (didModify) {
-      localStorage.setItem('n5_words', JSON.stringify(currentWordsDb));
-    }
-  } else {
-    currentWordsDb = {};
-    if (typeof allWords !== 'undefined') {
-      for (const key in allWords) {
+      didModifyPerDbStorage = true;
+    } catch (e) {}
+  }
+
+  if (typeof allWords !== 'undefined' && allWords) {
+    for (const key in allWords) {
+      if (!currentWordsDb[key] || currentWordsDb[key].length === 0) {
         currentWordsDb[key] = parseWords(allWords[key]);
       }
     }
+  }
+
+  if (didModifyPerDbStorage) {
     wordsInitializedFromJs = true;
   }
 
-  // Seed / refresh Special Verbs categories ("SP N4 G1" .. "SP N5 G3") from 0 Verbs Data JS files
-  seedSpecialVerbCategoriesIntoDb();
-
-  // 3. Load Ultimate Words
-  const savedUltimateWords = localStorage.getItem('ultimate_words');
-  if (savedUltimateWords) {
-    currentUltimateWordsDb = JSON.parse(savedUltimateWords);
-    for (const key in currentUltimateWordsDb) {
-      if (Array.isArray(currentUltimateWordsDb[key])) {
-        currentUltimateWordsDb[key].forEach(w => {
-          if (!w.tags) w.tags = [];
-        });
-      }
-    }
-  } else {
-    currentUltimateWordsDb = {};
-    if (typeof allUltimateWords !== 'undefined') {
-      for (const key in allUltimateWords) {
-        currentUltimateWordsDb[key] = parseWords(allUltimateWords[key]);
-      }
-    }
-    ultimateWordsInitializedFromJs = true;
-  }
-
-  // Ensure all Ultimate categories have corresponding - Hard categories
-  for (const key in currentUltimateWordsDb) {
-    if (!key.endsWith(" - Hard")) {
-      const hKey = key + " - Hard";
-      if (!currentUltimateWordsDb[hKey]) {
-        currentUltimateWordsDb[hKey] = [];
-      }
-    }
-  }
-
-  // 3b. Load Only N4 and N5 Words
-  const savedOnlyN4N5Words = localStorage.getItem('only_n4_n5_words');
-  if (savedOnlyN4N5Words) {
-    currentOnlyN4AndN5WordsDb = JSON.parse(savedOnlyN4N5Words);
-    for (const key in currentOnlyN4AndN5WordsDb) {
-      if (Array.isArray(currentOnlyN4AndN5WordsDb[key])) {
-        currentOnlyN4AndN5WordsDb[key].forEach(w => {
-          if (!w.tags) w.tags = [];
-        });
-      }
-    }
-    if (typeof allOnlyN4AndN5Words !== 'undefined' && !localStorage.getItem('only_n4_n5_seeded_all_n4_n5')) {
-      let didSeed = false;
-      ['All N5', 'All N5 - Hard', 'All N4', 'All N4 - Hard'].forEach(k => {
-        if (!(k in currentOnlyN4AndN5WordsDb) && allOnlyN4AndN5Words[k]) {
-          currentOnlyN4AndN5WordsDb[k] = parseWords(allOnlyN4AndN5Words[k]);
-          didSeed = true;
-        }
-      });
-      if (didSeed) {
-        localStorage.setItem('only_n4_n5_words', JSON.stringify(currentOnlyN4AndN5WordsDb));
-      }
-      localStorage.setItem('only_n4_n5_seeded_all_n4_n5', 'true');
-    }
-    if (typeof allOnlyN4AndN5Words !== 'undefined' && !localStorage.getItem('only_n4_n5_seeded_verbs_n4_n5')) {
-      let didSeedVerbs = false;
-      ['Verbs N5', 'Verbs N5 - Hard', 'Verbs N4', 'Verbs N4 - Hard'].forEach(k => {
-        if (!(k in currentOnlyN4AndN5WordsDb) && allOnlyN4AndN5Words[k]) {
-          currentOnlyN4AndN5WordsDb[k] = parseWords(allOnlyN4AndN5Words[k]);
-          didSeedVerbs = true;
-        }
-      });
-      if (didSeedVerbs) {
-        localStorage.setItem('only_n4_n5_words', JSON.stringify(currentOnlyN4AndN5WordsDb));
-      }
-      localStorage.setItem('only_n4_n5_seeded_verbs_n4_n5', 'true');
-    }
-  } else {
-    currentOnlyN4AndN5WordsDb = {};
-    if (typeof allOnlyN4AndN5Words !== 'undefined') {
-      for (const key in allOnlyN4AndN5Words) {
-        currentOnlyN4AndN5WordsDb[key] = parseWords(allOnlyN4AndN5Words[key]);
-      }
-    }
-    onlyN4N5WordsInitializedFromJs = true;
-  }
-
-  if (Object.keys(currentOnlyN4AndN5WordsDb).filter(k => !k.endsWith(" - Hard")).length === 0) {
-    currentOnlyN4AndN5WordsDb["Dummy Category"] = [];
-  }
-
-  for (const key in currentOnlyN4AndN5WordsDb) {
-    if (!key.endsWith(" - Hard")) {
-      const hKey = key + " - Hard";
-      if (!currentOnlyN4AndN5WordsDb[hKey]) {
-        currentOnlyN4AndN5WordsDb[hKey] = [];
-      }
-    }
-  }
-
-  // Migrate suffixes G1->G5, E1->E5, G2->G4, E2->E4
-  migrateCustomCategorySuffixes();
-
-  // Ensure standard categories exist for currentWordsDb
+  // Ensure kept categories exist for currentWordsDb & currentOriginalWordsDb
   for (let i = 1; i <= 125; i++) {
     const lStr = `Lesson ${String(i).padStart(2, '0')}`;
-    const hStr = `${lStr} - Hard`;
     if (!currentWordsDb[lStr]) currentWordsDb[lStr] = [];
-    if (!currentWordsDb[hStr]) currentWordsDb[hStr] = [];
-  }
-
-  for (let i = 1; i <= 60; i++) {
-    const kStr = `Kanji ${String(i).padStart(2, '0')}`;
-    const hStr = `${kStr} - Hard`;
-    if (!currentWordsDb[kStr]) currentWordsDb[kStr] = [];
-    if (!currentWordsDb[hStr]) currentWordsDb[hStr] = [];
-  }
-
-  const levels = ["N5", "N4", "N3", "N2", "N1"];
-  levels.forEach(lv => {
-    const cats = [`${lv} Kanji`, `${lv} Kanji New Vocab`, `${lv} Kanji Hard`];
-    cats.forEach(cStr => {
-      const hStr = `${cStr} - Hard`;
-      if (!currentWordsDb[cStr]) currentWordsDb[cStr] = [];
-      if (!currentWordsDb[hStr]) currentWordsDb[hStr] = [];
-    });
-  });
-
-  for (let i = 1; i <= 125; i++) {
-    const gStr = `Grm ${String(i).padStart(2, '0')}`;
-    const hStr = `${gStr} - Hard`;
-    if (!currentWordsDb[gStr]) currentWordsDb[gStr] = [];
-    if (!currentWordsDb[hStr]) currentWordsDb[hStr] = [];
+    if (!currentWordsDb[`${lStr} - Hard`]) currentWordsDb[`${lStr} - Hard`] = [];
+    if (!currentOriginalWordsDb[lStr]) currentOriginalWordsDb[lStr] = [];
   }
 
   for (let i = 1; i <= 125; i++) {
     const eStr = `Extra ${String(i).padStart(2, '0')}`;
-    const hStr = `${eStr} - Hard`;
     if (!currentWordsDb[eStr]) currentWordsDb[eStr] = [];
-    if (!currentWordsDb[hStr]) currentWordsDb[hStr] = [];
-  }
-
-  for (let i = 1; i <= 50; i++) {
-    const sStr = `Sentence ${String(i).padStart(2, '0')}`;
-    const hStr = `${sStr} - Hard`;
-    if (!currentWordsDb[sStr]) currentWordsDb[sStr] = [];
-    if (!currentWordsDb[hStr]) currentWordsDb[hStr] = [];
-  }
-
-  for (let i = 1; i <= 290; i++) {
-    const liStr = `Listening ${String(i).padStart(2, '0')}`;
-    const hStr = `${liStr} - Hard`;
-    if (!currentWordsDb[liStr]) currentWordsDb[liStr] = [];
-    if (!currentWordsDb[hStr]) currentWordsDb[hStr] = [];
+    if (!currentWordsDb[`${eStr} - Hard`]) currentWordsDb[`${eStr} - Hard`] = [];
+    if (!currentOriginalWordsDb[eStr]) currentOriginalWordsDb[eStr] = [];
   }
 
   for (let i = 1; i <= 23; i++) {
     const gStr = `Genki ${String(i).padStart(2, '0')}`;
-    const hStr = `${gStr} - Hard`;
     if (!currentWordsDb[gStr]) currentWordsDb[gStr] = [];
-    if (!currentWordsDb[hStr]) currentWordsDb[hStr] = [];
+    if (!currentWordsDb[`${gStr} - Hard`]) currentWordsDb[`${gStr} - Hard`] = [];
+    if (!currentOriginalWordsDb[gStr]) currentOriginalWordsDb[gStr] = [];
   }
 
-  // Ensure custom categories exist in active DB (only for standard DB; standalone DBs track their own category keys)
-  if (!isUltimateMode() && !isOnlyN4AndN5Mode() && (!urlCatData || (!isUrlUltimate && !isUrlOnlyN4N5))) {
-    currentSettings.customCategories.forEach(cat => {
-      if (!currentWordsDb[cat]) currentWordsDb[cat] = [];
-      if (!currentWordsDb[cat + " - Hard"]) currentWordsDb[cat + " - Hard"] = [];
-    });
-  }
+  if (!currentWordsDb["Dummy Category"]) currentWordsDb["Dummy Category"] = [];
+  if (!currentWordsDb["Dummy Category - Hard"]) currentWordsDb["Dummy Category - Hard"] = [];
 
-  // 4. Category Data from URL (Priority over local storage)
+  currentSettings.customCategories.forEach(cat => {
+    if (!currentWordsDb[cat]) currentWordsDb[cat] = [];
+    if (!currentWordsDb[cat + " - Hard"]) currentWordsDb[cat + " - Hard"] = [];
+    if (getDatabaseForCategory(cat) !== "Others" && !currentOriginalWordsDb[cat]) {
+      currentOriginalWordsDb[cat] = [];
+    }
+  });
+
+  // 3. Category Data from URL (Priority over local storage)
   if (urlCatData && urlCatData.category) {
     currentSettings.currentLesson = urlCatData.category;
-    if (urlCatData.group) {
+    if (urlCatData.group && validActiveGroups.has(urlCatData.group)) {
       currentSettings.activeDbGroup = urlCatData.group;
     } else {
       currentSettings.activeDbGroup = determineGroupForCategory(urlCatData.category);
     }
     currentSettings.isHard = !!urlCatData.isHard;
+    syncOrderModeForCategoryNavigation(currentSettings.currentLesson, urlCatData.order || null);
   } else {
     if (!currentSettings.currentLesson || currentSettings.currentLesson === 'Search Results') {
       currentSettings.currentLesson = (currentSettings.lastGroupCategories && currentSettings.lastGroupCategories[currentSettings.activeDbGroup]) || DEFAULT_SETTINGS.currentLesson;
@@ -1244,6 +964,7 @@ function loadState() {
     if (!currentSettings.activeDbGroup) {
       currentSettings.activeDbGroup = DEFAULT_SETTINGS.activeDbGroup;
     }
+    syncOrderModeForCategoryNavigation(currentSettings.currentLesson, null);
   }
 
   updateUrlWithCategoryData();
@@ -1253,12 +974,6 @@ function loadState() {
   }
   if (wordsInitializedFromJs) {
     saveWords();
-  }
-  if (ultimateWordsInitializedFromJs) {
-    localStorage.setItem('ultimate_words', JSON.stringify(currentUltimateWordsDb));
-  }
-  if (onlyN4N5WordsInitializedFromJs) {
-    localStorage.setItem('only_n4_n5_words', JSON.stringify(currentOnlyN4AndN5WordsDb));
   }
 }
 
@@ -1463,116 +1178,9 @@ function togglePlayAll() {
 // CORE LAYOUT RENDERING & CARD LOGIC
 // ==========================================================================
 
-const SPECIAL_VERB_CATEGORIES = [
-  { name: "SP N4 G1", level: "N4", groupKey: "G1" },
-  { name: "SP N4 G2", level: "N4", groupKey: "G2" },
-  { name: "SP N4 G3", level: "N4", groupKey: "G3" },
-  { name: "SP N5 G1", level: "N5", groupKey: "G1" },
-  { name: "SP N5 G2", level: "N5", groupKey: "G2" },
-  { name: "SP N5 G3", level: "N5", groupKey: "G3" }
-];
-const SPECIAL_VERB_CATEGORY_NAMES = SPECIAL_VERB_CATEGORIES.map(c => c.name);
-const SPECIAL_VERB_CATEGORY_SET = new Set(SPECIAL_VERB_CATEGORY_NAMES);
-const SPECIAL_VERB_BASE_FORMS = ["masu", "dict", "te", "nai"];
-const SPECIAL_VERB_ALL_FORMS = [
-  "masu", "dict", "te", "nai",
-  "potential", "volitional", "imperative", "conditional", "passive", "causative"
-];
-
-function isSpecialVerbCategory(catName) {
-  if (!catName) return false;
-  const base = catName.endsWith(" - Hard") ? catName.replace(/ - Hard$/, "") : catName;
-  return SPECIAL_VERB_CATEGORY_SET.has(base);
-}
-
-function getActiveSpecialVerbCategoryNames() {
-  const n4On = Boolean(currentSettings && currentSettings.specialVerbsN4Enabled);
-  return SPECIAL_VERB_CATEGORIES
-    .filter(cfg => cfg.level === "N5" || n4On)
-    .map(cfg => cfg.name);
-}
-
-function isVisibleSpecialVerbCategory(catName) {
-  if (!catName) return false;
-  const base = catName.endsWith(" - Hard") ? catName.replace(/ - Hard$/, "") : catName;
-  return getActiveSpecialVerbCategoryNames().includes(base);
-}
-
-function buildSpecialVerbCategoryWords(level, groupKey) {
-  if (typeof specialVerbsRawData === 'undefined' || !specialVerbsRawData || !specialVerbsRawData[level]) {
-    return [];
-  }
-  const groupData = specialVerbsRawData[level][groupKey];
-  if (!groupData) return [];
-
-  const n4On = Boolean(currentSettings && currentSettings.specialVerbsN4Enabled);
-  const formKeys = n4On ? SPECIAL_VERB_ALL_FORMS : SPECIAL_VERB_BASE_FORMS;
-  const parsedLists = formKeys.map(fk => (groupData[fk] ? parseWords(groupData[fk]) : []));
-  const maxLen = parsedLists.reduce((max, arr) => Math.max(max, arr.length), 0);
-  const interleaved = [];
-  for (let i = 0; i < maxLen; i++) {
-    for (let fIdx = 0; fIdx < parsedLists.length; fIdx++) {
-      if (parsedLists[fIdx][i]) {
-        interleaved.push(parsedLists[fIdx][i]);
-      }
-    }
-  }
-  return interleaved;
-}
-
-function seedSpecialVerbCategoriesIntoDb() {
-  if (typeof specialVerbsRawData === 'undefined' || !specialVerbsRawData) return;
-  const n4On = Boolean(currentSettings && currentSettings.specialVerbsN4Enabled);
-  SPECIAL_VERB_CATEGORIES.forEach(cfg => {
-    if (cfg.level === "N4" && !n4On) {
-      delete currentWordsDb[cfg.name];
-      return;
-    }
-    const wordsList = buildSpecialVerbCategoryWords(cfg.level, cfg.groupKey);
-    if (wordsList.length > 0) {
-      if (!Array.isArray(currentWordsDb[cfg.name + " - Hard"])) {
-        currentWordsDb[cfg.name + " - Hard"] = [];
-      }
-      const hardSet = new Set(
-        currentWordsDb[cfg.name + " - Hard"].map(w => `${(w.japanese || '').trim()}|${(w.english || '').trim()}`)
-      );
-      currentWordsDb[cfg.name] = wordsList.filter(
-        w => !hardSet.has(`${(w.japanese || '').trim()}|${(w.english || '').trim()}`)
-      );
-    }
-  });
-}
-
 function getLessonsForActiveGroup() {
   const group = currentSettings.activeDbGroup || "N5 Lessons";
   const lessons = [];
-  
-  if (isOnlyN4AndN5Mode()) {
-    const allKeys = Object.keys(currentOnlyN4AndN5WordsDb).filter(k =>
-      !k.endsWith(" - Hard") &&
-      k !== "Search Results" &&
-      k !== "Show All Words" &&
-      k !== "Same Meaning" &&
-      k !== "Same Romaji" &&
-      k !== "Similar Words" &&
-      k !== "Multi-Category View"
-    );
-    return allKeys;
-  }
-
-  if (isUltimateMode()) {
-    const activePartition = (group === "Ultimate Dumps" || group === "Ultimate Dump") ? "Dumps" : "Main";
-    const allKeys = Object.keys(currentUltimateWordsDb).filter(k => 
-      !k.endsWith(" - Hard") && 
-      k !== "Search Results" && 
-      k !== "Show All Words" && 
-      k !== "Same Meaning" && 
-      k !== "Same Romaji" && 
-      k !== "Similar Words" &&
-      getUltimateCategoryPartition(k) === activePartition
-    );
-    return allKeys;
-  }
 
   const addStandard = (prefix, start, end) => {
     for (let i = start; i <= end; i++) {
@@ -1594,29 +1202,13 @@ function getLessonsForActiveGroup() {
   else if (group === "N3 Lessons") addStandard("Lesson", 51, 75);
   else if (group === "N2 Lessons") addStandard("Lesson", 76, 100);
   else if (group === "N1 Lessons") addStandard("Lesson", 101, 125);
-  
-  else if (group === "N5 Grammer") addStandard("Grm", 1, 25);
-  else if (group === "N4 Grammer") addStandard("Grm", 26, 50);
-  else if (group === "N3 Grammer") addStandard("Grm", 51, 75);
-  else if (group === "N2 Grammer") addStandard("Grm", 76, 100);
-  else if (group === "N1 Grammer") addStandard("Grm", 101, 125);
-  
-  else if (group === "N5 Grammer Others") addCustom(" G5");
-  else if (group === "N4 Grammer Others") addCustom(" G4");
-  else if (group === "N3 Grammer Others") addCustom(" G3");
-  else if (group === "N2 Grammer Others") addCustom(" G2");
-  else if (group === "N1 Grammer Others") addCustom(" G1");
 
   else if (group === "N5 Extra") {
     addStandard("Extra", 1, 25);
     addCustom(" E5");
-  } else if (group === "N5 Sentences") {
-    addStandard("Sentence", 1, 25);
   } else if (group === "N4 Extra") {
     addStandard("Extra", 26, 50);
     addCustom(" E4");
-  } else if (group === "N4 Sentences") {
-    addStandard("Sentence", 26, 50);
   } else if (group === "N3 Extra") {
     addStandard("Extra", 51, 75);
     addCustom(" E3");
@@ -1628,51 +1220,18 @@ function getLessonsForActiveGroup() {
     addCustom(" E1");
   }
 
-  else if (group === "N5 Listening") {
-    addStandard("Listening", 1, 58);
-    addCustom(" L5");
-  } else if (group === "N4 Listening") {
-    addStandard("Listening", 59, 116);
-    addCustom(" L4");
-  } else if (group === "N3 Listening") {
-    addStandard("Listening", 117, 174);
-    addCustom(" L3");
-  } else if (group === "N2 Listening") {
-    addStandard("Listening", 175, 232);
-    addCustom(" L2");
-  } else if (group === "N1 Listening") {
-    addStandard("Listening", 233, 290);
-    addCustom(" L1");
-  }
-
-  else if (group === "N5 Dumps") addCustom(" D5");
-  else if (group === "N4 Dumps") addCustom(" D4");
-  else if (group === "N3 Dumps") addCustom(" D3");
-  else if (group === "N2 Dumps") addCustom(" D2");
-  else if (group === "N1 Dumps") addCustom(" D1");
-
   else if (group === "N5 Genki") addStandard("Genki", 1, 12);
   else if (group === "N4 Genki") addStandard("Genki", 13, 23);
 
-  else if (group === "Others" || (group.endsWith("Others") && !group.includes("Grammer"))) {
+  else if (group === "Others") {
     const isOtherCat = (k) => {
       const assignedGrp = getAssignedCustomGroup(k);
       if (assignedGrp && assignedGrp !== group) return false;
       return !k.endsWith(" - Hard") &&
-             !k.endsWith(" G5") && !k.endsWith(" G4") && !k.endsWith(" G3") && !k.endsWith(" G2") && !k.endsWith(" G1") &&
              !k.endsWith(" E5") && !k.endsWith(" E4") && !k.endsWith(" E3") && !k.endsWith(" E2") && !k.endsWith(" E1") &&
-             !k.endsWith(" L5") && !k.endsWith(" L4") && !k.endsWith(" L3") && !k.endsWith(" L2") && !k.endsWith(" L1") &&
-             !k.endsWith(" D5") && !k.endsWith(" D4") && !k.endsWith(" D3") && !k.endsWith(" D2") && !k.endsWith(" D1") &&
-             !k.match(/^Lesson\s+\d+/i) && 
-             !k.match(/^Kanji\s+\d+/i) && 
-             !k.match(/^Grm\s+\d+/i) && 
-             !k.match(/^Grammer\s+\d+/i) && 
-             !k.match(/^Extra\s+\d+/i) && 
-             !k.match(/^Sentence\s+\d+/i) && 
-             !k.match(/^Listening\s+\d+/i) && 
-             !k.match(/^Genki\s+\d+/i) && 
-             !k.match(/^N[1-5]\s+Kanji/i) &&
-             !SPECIAL_VERB_CATEGORY_SET.has(k) &&
+             !k.match(/^Lesson\s+\d+/i) &&
+             !k.match(/^Extra\s+\d+/i) &&
+             !k.match(/^Genki\s+\d+/i) &&
              k !== "Show All Words" && k !== "Same Meaning" && k !== "Same Romaji" && k !== "Similar Words";
     };
 
@@ -1691,27 +1250,14 @@ function getLessonsForActiveGroup() {
     }
   }
 
-  else if (group === "Kanji") {
-    const levels = ["N5", "N4", "N3", "N2", "N1"];
-    levels.forEach(lv => {
-      lessons.push(`${lv} Kanji`);
-      lessons.push(`${lv} Kanji New Vocab`);
-      lessons.push(`${lv} Kanji Hard`);
-    });
-  }
-
   getGroupCustomCategories(group).forEach(cat => {
-    if (!SPECIAL_VERB_CATEGORY_SET.has(cat) && !lessons.includes(cat)) {
+    if (!lessons.includes(cat)) {
       lessons.push(cat);
     }
   });
 
-  if (group === "Others" || (group.endsWith("Others") && !group.includes("Grammer"))) {
-    getActiveSpecialVerbCategoryNames().forEach(cat => {
-      if (currentWordsDb[cat] && !lessons.includes(cat)) {
-        lessons.push(cat);
-      }
-    });
+  if (group === "Others" && lessons.length === 0) {
+    lessons.push("Dummy Category");
   }
 
   return lessons;
@@ -1780,11 +1326,7 @@ function removeCustomCategoryFromGroups(catName) {
 }
 
 function getCategoryOrderGroupKey() {
-  const group = currentSettings.activeDbGroup || "N5 Lessons";
-  if (isUltimateMode()) {
-    return (group === "Ultimate Dumps" || group === "Ultimate Dump") ? "Ultimate Dumps" : "Ultimate Main";
-  }
-  return group;
+  return currentSettings.activeDbGroup || "N5 Lessons";
 }
 
 function getCategoriesForActiveGroup() {
@@ -1826,122 +1368,11 @@ function getOrderedCategoriesForActiveGroup() {
   return categories;
 }
 
-function getOrderedCategoriesForUltimatePartition(partition) {
-  const normPart = (partition === 'Dumps' || partition === 'Ultimate Dumps' || partition === 'Ultimate Dump') ? 'Dumps' : 'Main';
-  const groupKey = normPart === 'Dumps' ? 'Ultimate Dumps' : 'Ultimate Main';
-  const curGroup = currentSettings.activeDbGroup || "Ultimate Main";
-  const curPartition = (curGroup === "Ultimate Dumps" || curGroup === "Ultimate Dump") ? "Dumps" : "Main";
-
-  const selectLesson = document.getElementById('select-lesson');
-  const reserved = ["Show All Words", "Similar Words", "Same Meaning", "Same Romaji", "Search Results", "Multi-Category View"];
-
-  if (isUltimateMode() && curPartition === normPart && selectLesson && selectLesson.options && selectLesson.options.length > 0) {
-    const listFromDom = [];
-    for (let i = 0; i < selectLesson.options.length; i++) {
-      const val = selectLesson.options[i].value;
-      if (val && !reserved.includes(val) && !val.startsWith("Search Results")) {
-        listFromDom.push(val);
-      }
-    }
-    if (listFromDom.length > 0) {
-      return listFromDom;
-    }
-  }
-
-  const db = (typeof currentUltimateWordsDb !== 'undefined' && currentUltimateWordsDb) ? currentUltimateWordsDb : getActiveDb();
-  const allCats = [];
-  if (db) {
-    Object.keys(db).forEach(k => {
-      if (k.endsWith(" - Hard")) return;
-      if (reserved.includes(k) || k.startsWith("Search Results")) return;
-      if (getUltimateCategoryPartition(k) === normPart) {
-        if (!allCats.includes(k)) allCats.push(k);
-      }
-    });
-  }
-
-  if (currentSettings.customCategories && Array.isArray(currentSettings.customCategories)) {
-    currentSettings.customCategories.forEach(cat => {
-      if (getUltimateCategoryPartition(cat) === normPart && !allCats.includes(cat)) {
-        allCats.push(cat);
-      }
-    });
-  }
-
-  // Base alphabetical sort
-  allCats.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
-
-  // Apply customCategoryOrders if configured for this partition
-  const customOrder = currentSettings.customCategoryOrders && currentSettings.customCategoryOrders[groupKey];
-  if (customOrder && Array.isArray(customOrder) && customOrder.length > 0) {
-    const orderMap = new Map();
-    customOrder.forEach((cat, idx) => orderMap.set(cat, idx));
-    allCats.sort((a, b) => {
-      const idxA = orderMap.has(a) ? orderMap.get(a) : 999999;
-      const idxB = orderMap.has(b) ? orderMap.get(b) : 999999;
-      if (idxA !== idxB) return idxA - idxB;
-      return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
-    });
-  }
-
-  return allCats;
-}
-
 function sortCategoriesInDisplayOrder(categories) {
   if (!categories || !Array.isArray(categories) || categories.length <= 1) {
     return categories || [];
   }
 
-  if (isUltimateMode()) {
-    const mainCats = [];
-    const dumpCats = [];
-
-    categories.forEach(cat => {
-      const part = getUltimateCategoryPartition(cat);
-      if (part === 'Main') {
-        mainCats.push(cat);
-      } else {
-        dumpCats.push(cat);
-      }
-    });
-
-    const sortPartitionCats = (catsList, partitionName) => {
-      if (catsList.length <= 1) return catsList;
-      const ordered = getOrderedCategoriesForUltimatePartition(partitionName);
-      const orderMap = new Map();
-      ordered.forEach((c, idx) => {
-        orderMap.set(c, idx);
-        orderMap.set(cleanCategoryNameForUI(c), idx);
-      });
-      const groupKey = (partitionName === 'Dumps') ? 'Ultimate Dumps' : 'Ultimate Main';
-      const customOrder = currentSettings.customCategoryOrders && currentSettings.customCategoryOrders[groupKey];
-      if (customOrder && Array.isArray(customOrder)) {
-        customOrder.forEach((c, idx) => {
-          if (!orderMap.has(c)) {
-            orderMap.set(c, idx);
-            orderMap.set(cleanCategoryNameForUI(c), idx);
-          }
-        });
-      }
-
-      catsList.sort((a, b) => {
-        const cleanA = cleanCategoryNameForUI(a);
-        const cleanB = cleanCategoryNameForUI(b);
-        const idxA = orderMap.has(a) ? orderMap.get(a) : (orderMap.has(cleanA) ? orderMap.get(cleanA) : 999999);
-        const idxB = orderMap.has(b) ? orderMap.get(b) : (orderMap.has(cleanB) ? orderMap.get(cleanB) : 999999);
-        if (idxA !== idxB) return idxA - idxB;
-        return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
-      });
-      return catsList;
-    };
-
-    sortPartitionCats(mainCats, 'Main');
-    sortPartitionCats(dumpCats, 'Dumps');
-
-    return [...mainCats, ...dumpCats];
-  }
-
-  // Non-Ultimate mode: follow active group order
   const orderedGroup = getOrderedCategoriesForActiveGroup();
   const orderMap = new Map();
   if (orderedGroup && Array.isArray(orderedGroup)) {
@@ -2015,6 +1446,9 @@ function getActiveWords() {
     list = getSameMeaningWords().filter(isWordVisible);
   } else if (currentSettings.currentLesson === 'Same Romaji') {
     list = getSameRomajiWords().filter(isWordVisible);
+  } else if (isInOriginalOrder()) {
+    const baseKey = currentSettings.currentLesson;
+    list = (currentOriginalWordsDb[baseKey] || []).filter(isWordVisible);
   } else {
     const key = getActiveLessonKey();
     const db = getActiveDb();
@@ -2030,6 +1464,17 @@ function getActiveWords() {
 }
 
 function reorderWords(fromIdx, toIdx) {
+  if (isInOriginalOrder()) {
+    const baseKey = currentSettings.currentLesson;
+    const list = currentOriginalWordsDb[baseKey];
+    if (!list || fromIdx < 0 || fromIdx >= list.length || toIdx < 0 || toIdx >= list.length) return;
+    const [movedWord] = list.splice(fromIdx, 1);
+    list.splice(toIdx, 0, movedWord);
+    saveWords();
+    renderCards();
+    return;
+  }
+
   const key = getActiveLessonKey();
   if (key === 'Show All Words' || key === 'Similar Words' || key === 'Same Meaning' || key === 'Same Romaji') return;
 
@@ -2054,7 +1499,6 @@ function getShowAllWords() {
   const db = getActiveDb();
   
   lessons.forEach(lKey => {
-    if (isSpecialVerbCategory(lKey)) return;
     // Normal list
     const listN = db[lKey] || [];
     listN.forEach(w => {
@@ -2091,10 +1535,6 @@ function getShowAllWords() {
 function belongsToAnyCustomCategory(word) {
   if (!word) return false;
   const cats = getAllCategoriesForWord(word);
-  if (isUltimateMode() || isOnlyN4AndN5Mode()) {
-    const currentCat = currentSettings.currentLesson;
-    return cats.some(c => c !== currentCat);
-  }
   const customCats = currentSettings.customCategories || [];
   return cats.some(c => customCats.includes(c));
 }
@@ -2132,12 +1572,13 @@ function populateTagFilterDropdown() {
   });
 }
 
-function getAllCategoriesForWord(word) {
-  if (!word || !word.japanese || !word.english) return [];
+function getAllCategoriesForWord(word, options = {}) {
+  if (!word || !word.japanese) return [];
   const wordJp = word.japanese.trim();
-  const wordEng = word.english.trim();
-  const dbGroup = isOnlyN4AndN5Mode() ? "Only N4 and N5" : (isUltimateMode() ? "Ultimate" : (currentSettings.activeDbGroup || "standard"));
-  const cacheKey = `${dbGroup}::${wordJp}::${wordEng}`;
+  const wordEng = (word.english || "").trim();
+  const customOnly = Boolean(options && options.customOnly);
+  const dbGroup = currentSettings.activeDbGroup || "standard";
+  const cacheKey = `${customOnly ? 'custom' : 'all'}::${dbGroup}::${wordJp}::${wordEng}`;
 
   if (!wordCategoriesCache) {
     wordCategoriesCache = new Map();
@@ -2148,19 +1589,45 @@ function getAllCategoriesForWord(word) {
 
   const categories = [];
   const db = getActiveDb();
+  const isReservedKey = (key) => (
+    !key ||
+    key === "Search Results" ||
+    key === "Search Results - Hard" ||
+    key.startsWith("Search Results") ||
+    key === "Show All Words" ||
+    key === "Same Meaning" ||
+    key === "Same Romaji" ||
+    key === "Similar Words" ||
+    key === "Multi-Category View"
+  );
+  const wordMatches = (w) => (
+    w && w.japanese && w.japanese.trim() === wordJp && (w.english || "").trim() === wordEng
+  );
 
-  // Check all categories in active db (Ultimate or Standard)
+  // Check all categories in Custom Order (active db)
   for (const key in db) {
-    if (key === "Search Results" || key === "Search Results - Hard" || key === "Show All Words" || key === "Same Meaning" || key === "Same Romaji" || key === "Similar Words") continue;
+    if (isReservedKey(key)) continue;
     const isHardKey = key.endsWith(" - Hard");
-    const baseKey = isHardKey ? key.replace(" - Hard", "") : key;
-    
+    const baseKey = isHardKey ? key.slice(0, -7) : key;
+
     if (categories.includes(baseKey)) continue;
 
     const list = db[key] || [];
-    const found = list.some(w => w && w.japanese && w.english && w.japanese.trim() === wordJp && w.english.trim() === wordEng);
-    if (found) {
+    if (Array.isArray(list) && list.some(wordMatches)) {
       categories.push(baseKey);
+    }
+  }
+
+  // Also check Original Order categories unless explicitly restricted to Custom Order
+  if (!customOnly && typeof currentOriginalWordsDb === 'object' && currentOriginalWordsDb) {
+    for (const key in currentOriginalWordsDb) {
+      if (isReservedKey(key) || key.endsWith(" - Hard")) continue;
+      if (categories.includes(key)) continue;
+
+      const list = currentOriginalWordsDb[key] || [];
+      if (Array.isArray(list) && list.some(wordMatches)) {
+        categories.push(key);
+      }
     }
   }
 
@@ -2170,465 +1637,572 @@ function getAllCategoriesForWord(word) {
   return sorted;
 }
 
-function isWordVisible(word) {
-  const group = currentSettings.activeDbGroup || "N5 Lessons";
-  const isOthersGroup = group === "Others" || (group.endsWith("Others") && !group.includes("Grammer"));
-  const isLessonsGroup = group.endsWith("Lessons");
-  const isExtraGroup = group.endsWith("Extra");
-  const isGenkiGroup = group.endsWith("Genki");
-  const isGrammerGroup = group.includes("Grammer");
-  
-  if (isOthersGroup) {
-    const cats = getAllCategoriesForWord(word);
-    if (cats.length === 0) return true;
+function getOthersDatabaseCategories() {
+  const result = [];
+  const isOther = (k) => k && !k.endsWith(" - Hard") && getDatabaseForCategory(k) === "Others" &&
+    k !== "Show All Words" && k !== "Same Meaning" && k !== "Same Romaji" && k !== "Similar Words" &&
+    k !== "Search Results" && k !== "Multi-Category View";
 
-    const associations = [];
-    cats.forEach(c => {
-      // Lesson
-      let m = c.match(/^Lesson\s+(\d+)/i);
-      if (m) {
-        const num = parseInt(m[1], 10);
-        if (num >= 1 && num <= 25) associations.push({ level: "N5", group: "Lesson" });
-        else if (num >= 26 && num <= 50) associations.push({ level: "N4", group: "Lesson" });
-        else if (num >= 51 && num <= 75) associations.push({ level: "N3", group: "Lesson" });
-        else if (num >= 76 && num <= 100) associations.push({ level: "N2", group: "Lesson" });
-        else if (num >= 101 && num <= 125) associations.push({ level: "N1", group: "Lesson" });
-        return;
-      }
-      // Extra
-      m = c.match(/^Extra\s+(\d+)/i);
-      if (m) {
-        const num = parseInt(m[1], 10);
-        if (num >= 1 && num <= 25) associations.push({ level: "N5", group: "Extra" });
-        else if (num >= 26 && num <= 50) associations.push({ level: "N4", group: "Extra" });
-        else if (num >= 51 && num <= 75) associations.push({ level: "N3", group: "Extra" });
-        else if (num >= 76 && num <= 100) associations.push({ level: "N2", group: "Extra" });
-        else if (num >= 101 && num <= 125) associations.push({ level: "N1", group: "Extra" });
-        return;
-      }
-      if (c.endsWith(" E5")) { associations.push({ level: "N5", group: "Extra" }); return; }
-      if (c.endsWith(" E4")) { associations.push({ level: "N4", group: "Extra" }); return; }
-      if (c.endsWith(" E3")) { associations.push({ level: "N3", group: "Extra" }); return; }
-      if (c.endsWith(" E2")) { associations.push({ level: "N2", group: "Extra" }); return; }
-      if (c.endsWith(" E1")) { associations.push({ level: "N1", group: "Extra" }); return; }
-
-      // Genki
-      m = c.match(/^Genki\s+(\d+)/i);
-      if (m) {
-        const num = parseInt(m[1], 10);
-        if (num >= 1 && num <= 12) associations.push({ level: "N5", group: "Genki" });
-        else if (num >= 13 && num <= 23) associations.push({ level: "N4", group: "Genki" });
-        return;
-      }
-
-      // Kanji
-      if (c.includes("N5 Kanji") || c.match(/^Kanji\s+(0?[1-9]|1[0-9]|20)$/i)) { associations.push({ level: "N5", group: "Kanji" }); return; }
-      if (c.includes("N4 Kanji") || c.match(/^Kanji\s+21$/i)) { associations.push({ level: "N4", group: "Kanji" }); return; }
-      if (c.includes("N3 Kanji") || c.match(/^Kanji\s+(4[1-9]|5[0-9]|60)$/i)) { associations.push({ level: "N3", group: "Kanji" }); return; }
-      if (c.includes("N2 Kanji")) { associations.push({ level: "N2", group: "Kanji" }); return; }
-      if (c.includes("N1 Kanji")) { associations.push({ level: "N1", group: "Kanji" }); return; }
-
-      // Grm / Grammer
-      m = c.match(/^(Grm|Grammer)\s+(\d+)/i);
-      if (m) {
-        const num = parseInt(m[2], 10);
-        if (num >= 1 && num <= 25) associations.push({ level: "N5", group: null });
-        else if (num >= 26 && num <= 50) associations.push({ level: "N4", group: null });
-        else if (num >= 51 && num <= 75) associations.push({ level: "N3", group: null });
-        else if (num >= 76 && num <= 100) associations.push({ level: "N2", group: null });
-        else if (num >= 101 && num <= 125) associations.push({ level: "N1", group: null });
-        return;
-      }
-      if (c.endsWith(" G5")) { associations.push({ level: "N5", group: null }); return; }
-      if (c.endsWith(" G4")) { associations.push({ level: "N4", group: null }); return; }
-      if (c.endsWith(" G3")) { associations.push({ level: "N3", group: null }); return; }
-      if (c.endsWith(" G2")) { associations.push({ level: "N2", group: null }); return; }
-      if (c.endsWith(" G1")) { associations.push({ level: "N1", group: null }); return; }
-
-      // Listening
-      m = c.match(/^Listening\s+(\d+)/i);
-      if (m) {
-        const num = parseInt(m[1], 10);
-        if (num >= 1 && num <= 58) associations.push({ level: "N5", group: null });
-        else if (num >= 59 && num <= 116) associations.push({ level: "N4", group: null });
-        else if (num >= 117 && num <= 174) associations.push({ level: "N3", group: null });
-        else if (num >= 175 && num <= 232) associations.push({ level: "N2", group: null });
-        else if (num >= 233 && num <= 290) associations.push({ level: "N1", group: null });
-        return;
-      }
-      if (c.endsWith(" L5")) { associations.push({ level: "N5", group: null }); return; }
-      if (c.endsWith(" L4")) { associations.push({ level: "N4", group: null }); return; }
-      if (c.endsWith(" L3")) { associations.push({ level: "N3", group: null }); return; }
-      if (c.endsWith(" L2")) { associations.push({ level: "N2", group: null }); return; }
-      if (c.endsWith(" L1")) { associations.push({ level: "N1", group: null }); return; }
-
-      // Dumps
-      if (c.endsWith(" D5")) { associations.push({ level: "N5", group: null }); return; }
-      if (c.endsWith(" D4")) { associations.push({ level: "N4", group: null }); return; }
-      if (c.endsWith(" D3")) { associations.push({ level: "N3", group: null }); return; }
-      if (c.endsWith(" D2")) { associations.push({ level: "N2", group: null }); return; }
-      if (c.endsWith(" D1")) { associations.push({ level: "N1", group: null }); return; }
-
-      // Suffixes 1 to 5
-      if (c.endsWith(" 1") || (c.endsWith("1") && !c.match(/\d{2}/))) { associations.push({ level: "N5", group: null }); return; }
-      if (c.endsWith(" 2") || (c.endsWith("2") && !c.match(/\d{2}/))) { associations.push({ level: "N4", group: null }); return; }
-      if (c.endsWith(" 3") || (c.endsWith("3") && !c.match(/\d{2}/))) { associations.push({ level: "N3", group: null }); return; }
-      if (c.endsWith(" 4") || (c.endsWith("4") && !c.match(/\d{2}/))) { associations.push({ level: "N2", group: null }); return; }
-      if (c.endsWith(" 5") || (c.endsWith("5") && !c.match(/\d{2}/))) { associations.push({ level: "N1", group: null }); return; }
-    });
-
-    if (associations.length === 0) return true;
-
-    const hiddenLevels = currentSettings.othersHiddenLevels || [];
-    const hiddenGroups = currentSettings.othersHiddenSourceGroups || [];
-
-    const hasVisibleAssociation = associations.some(a => 
-      !hiddenLevels.includes(a.level) && (!a.group || !hiddenGroups.includes(a.group))
-    );
-
-    return hasVisibleAssociation;
-  }
-
-  if (!isLessonsGroup && !isExtraGroup && !isGenkiGroup && !isGrammerGroup) return true;
-
-  const cats = getAllCategoriesForWord(word);
-  if (cats.length === 0) return true;
-
-  // Filter categories to only check custom categories, Similar Words, and explicitly hidden standard lessons/grammars/extras/genkis
-  const filteredCats = cats.filter(c => {
-    if (c === currentSettings.currentLesson) {
-      return false;
-    }
-    const isStandardLesson = c.match(/^Lesson\s+\d+/i);
-    const isStandardGrammer = c.match(/^(Grm|Grammer)\s+\d+/i);
-    const isStandardExtra = c.match(/^Extra\s+\d+/i);
-    const isStandardGenki = c.match(/^Genki\s+\d+/i);
-    if (isStandardLesson || isStandardGrammer || isStandardExtra || isStandardGenki) {
-      return (currentSettings.hiddenCategories || []).includes(c);
-    }
-    return true;
+  Object.keys(currentWordsDb).forEach(k => {
+    if (isOther(k) && !result.includes(k)) result.push(k);
   });
-
-  if (filteredCats.length === 0) return true;
-
-  const allHidden = filteredCats.every(c => (currentSettings.hiddenCategories || []).includes(c));
-  return !allHidden;
+  (currentSettings.customCategories || []).forEach(k => {
+    if (isOther(k) && !result.includes(k)) result.push(k);
+  });
+  if (!result.includes("Dummy Category")) result.unshift("Dummy Category");
+  return sortCategoriesInDisplayOrder(result);
 }
 
-function populateHiddenCategoriesUI() {
-  const container = document.getElementById('hidden-categories-container');
-  const actions = document.getElementById('hidden-categories-actions');
-  if (!container) return;
-  container.innerHTML = "";
-
+function isWordVisible(word) {
   const group = currentSettings.activeDbGroup || "N5 Lessons";
-  const isOthersGroup = group === "Others" || (group.endsWith("Others") && !group.includes("Grammer"));
-  const isLessonsGroup = group.endsWith("Lessons");
-  const isExtraGroup = group.endsWith("Extra");
-  const isGenkiGroup = group.endsWith("Genki");
-  const isGrammerOthersGroup = group.endsWith("Grammer Others");
-  
-  const isCustomHiddenAllowed = isLessonsGroup || isExtraGroup || isGenkiGroup || isGrammerOthersGroup || isOthersGroup;
-
-  const controlsEl = document.querySelector('.hidden-categories-controls');
-  if (controlsEl) {
-    if (!isCustomHiddenAllowed) {
-      controlsEl.style.display = "none";
-    } else {
-      controlsEl.style.display = "flex";
-    }
-  }
-
-  if (!isCustomHiddenAllowed) {
-    if (actions) actions.style.display = "none";
-    return;
-  }
-  if (actions) actions.style.display = "flex";
-
-  if (!currentSettings.hiddenCategories) {
-    currentSettings.hiddenCategories = [];
-  }
-  if (!currentSettings.othersHiddenSourceGroups) {
-    currentSettings.othersHiddenSourceGroups = [];
-  }
-  if (!currentSettings.othersHiddenLevels) {
-    currentSettings.othersHiddenLevels = [];
-  }
-
-  const btnSelectAll = document.getElementById('btn-hide-select-all');
-  const btnSelectNone = document.getElementById('btn-hide-select-none');
+  const isOthersGroup = group === "Others" || group.endsWith("Others");
 
   if (isOthersGroup) {
-    const levelOptions = ["N5", "N4", "N3", "N2", "N1"];
-    const groupOptions = ["Extra", "Lesson", "Genki", "Kanji"];
+    const hiddenGroups = currentSettings.othersHiddenGroups || [];
+    if (hiddenGroups.length === 0) return true;
 
-    if (btnSelectAll) {
-      btnSelectAll.onclick = (e) => {
-        e.preventDefault();
-        currentSettings.othersHiddenLevels = [];
-        currentSettings.othersHiddenSourceGroups = [];
-        saveSettings();
-        renderCards();
-        populateHiddenCategoriesUI();
-      };
-    }
-
-    if (btnSelectNone) {
-      btnSelectNone.onclick = (e) => {
-        e.preventDefault();
-        currentSettings.othersHiddenLevels = [...levelOptions];
-        currentSettings.othersHiddenSourceGroups = [...groupOptions];
-        saveSettings();
-        renderCards();
-        populateHiddenCategoriesUI();
-      };
-    }
-
-    const row = document.createElement('div');
-    row.style.display = "flex";
-    row.style.gap = "0.75rem";
-    row.style.width = "100%";
-
-    // Left column: Levels
-    const colLevels = document.createElement('div');
-    colLevels.style.display = "flex";
-    colLevels.style.flexDirection = "column";
-    colLevels.style.gap = "0.35rem";
-    colLevels.style.flex = "1";
-    colLevels.style.borderRight = "1px solid var(--border-color)";
-    colLevels.style.paddingRight = "0.5rem";
-
-    levelOptions.forEach(lv => {
-      const div = document.createElement('div');
-      div.style.display = "flex";
-      div.style.alignItems = "center";
-      div.style.gap = "0.4rem";
-
-      const cb = document.createElement('input');
-      cb.type = "checkbox";
-      cb.value = lv;
-      cb.id = `hide-level-${lv}`;
-      cb.checked = !currentSettings.othersHiddenLevels.includes(lv);
-
-      cb.addEventListener('change', () => {
-        if (cb.checked) {
-          currentSettings.othersHiddenLevels = currentSettings.othersHiddenLevels.filter(l => l !== lv);
-        } else {
-          if (!currentSettings.othersHiddenLevels.includes(lv)) {
-            currentSettings.othersHiddenLevels.push(lv);
-          }
-        }
-        saveSettings();
-        renderCards();
-      });
-
-      const lbl = document.createElement('label');
-      lbl.htmlFor = cb.id;
-      lbl.textContent = lv;
-      lbl.style.fontSize = "0.85rem";
-      lbl.style.cursor = "pointer";
-
-      div.appendChild(cb);
-      div.appendChild(lbl);
-      colLevels.appendChild(div);
+    // Check against Custom Order categories only (currentWordsDb)
+    const cats = getAllCategoriesForWord(word, { customOnly: true });
+    const matchedGroups = new Set();
+    cats.forEach(c => {
+      const grp = determineGroupForCategory(c);
+      if (grp && grp !== "Others" && !grp.endsWith("Others")) {
+        matchedGroups.add(grp);
+      }
     });
 
-    // Right column: Source Groups
-    const colGroups = document.createElement('div');
-    colGroups.style.display = "flex";
-    colGroups.style.flexDirection = "column";
-    colGroups.style.gap = "0.35rem";
-    colGroups.style.flex = "1";
+    if (matchedGroups.size === 0) return true;
+    return Array.from(matchedGroups).some(grp => !hiddenGroups.includes(grp));
+  }
 
-    groupOptions.forEach(opt => {
-      const div = document.createElement('div');
-      div.style.display = "flex";
-      div.style.alignItems = "center";
-      div.style.gap = "0.4rem";
+  // Hide Category Words applies ONLY in Custom Order
+  if (isInOriginalOrder()) {
+    return true;
+  }
 
-      const cb = document.createElement('input');
-      cb.type = "checkbox";
-      cb.value = opt;
-      cb.id = `hide-source-${opt}`;
-      cb.checked = !currentSettings.othersHiddenSourceGroups.includes(opt);
+  const hiddenOthers = currentSettings.hiddenOthersCategories || [];
+  if (hiddenOthers.length > 0) {
+    const cats = getAllCategoriesForWord(word, { customOnly: true });
+    if (cats.some(c => c !== currentSettings.currentLesson && hiddenOthers.includes(c))) {
+      return false;
+    }
+  }
 
-      cb.addEventListener('change', () => {
-        if (cb.checked) {
-          currentSettings.othersHiddenSourceGroups = currentSettings.othersHiddenSourceGroups.filter(g => g !== opt);
-        } else {
-          if (!currentSettings.othersHiddenSourceGroups.includes(opt)) {
-            currentSettings.othersHiddenSourceGroups.push(opt);
-          }
-        }
-        saveSettings();
-        renderCards();
-      });
+  // Legacy hiddenCategories support
+  const legacyHidden = currentSettings.hiddenCategories || [];
+  if (legacyHidden.length > 0) {
+    const cats = getAllCategoriesForWord(word);
+    if (cats.some(c => c !== currentSettings.currentLesson && legacyHidden.includes(c))) {
+      return false;
+    }
+  }
 
-      const lbl = document.createElement('label');
-      lbl.htmlFor = cb.id;
-      lbl.textContent = opt;
-      lbl.style.fontSize = "0.85rem";
-      lbl.style.cursor = "pointer";
+  return true;
+}
 
-      div.appendChild(cb);
-      div.appendChild(lbl);
-      colGroups.appendChild(div);
-    });
+function updateOrderModeButtonsUI() {
+  const isOthersDb = (currentSettings.activeDbGroup === "Others" || (currentSettings.activeDbGroup || "").endsWith("Others"));
+  const cur = currentSettings.currentLesson || "";
+  const reserved = ["Show All Words", "Similar Words", "Same Meaning", "Same Romaji", "Search Results", "Multi-Category View"];
+  const isVirtual = !cur || reserved.includes(cur) || cur.startsWith("Search Results");
+  const inOrig = isInOriginalOrder();
 
-    row.appendChild(colLevels);
-    row.appendChild(colGroups);
-    container.appendChild(row);
+  const btnToggleOrder = document.getElementById('btn-toggle-order');
+  const btnMakeOriginal = document.getElementById('btn-make-original');
+  const btnCreateCustom = document.getElementById('btn-create-custom-order');
+  const btnEditShowOnly = document.getElementById('btn-edit-show-only');
+  const btnHideCatWords = document.getElementById('btn-hide-category-words');
+  const toggleGroupNH = document.getElementById('toggle-group-normal-hard');
 
+  if (toggleGroupNH) {
+    if (inOrig) {
+      toggleGroupNH.classList.add('hidden');
+      toggleGroupNH.style.display = 'none';
+    } else {
+      toggleGroupNH.classList.remove('hidden');
+      toggleGroupNH.style.display = '';
+    }
+  }
+
+  if (btnToggleOrder) {
+    if (isOthersDb || isVirtual) {
+      btnToggleOrder.classList.add('hidden');
+      btnToggleOrder.style.display = 'none';
+    } else {
+      btnToggleOrder.classList.remove('hidden');
+      btnToggleOrder.style.display = 'inline-flex';
+      btnToggleOrder.textContent = inOrig ? 'Switch to Custom Order' : 'Original';
+      btnToggleOrder.title = inOrig ? 'Switch back to Custom Order' : 'View Original Order';
+    }
+  }
+
+  if (btnMakeOriginal) {
+    if (isOthersDb || isVirtual) {
+      btnMakeOriginal.classList.add('hidden');
+      btnMakeOriginal.style.display = 'none';
+    } else {
+      btnMakeOriginal.classList.remove('hidden');
+      btnMakeOriginal.style.display = 'inline-flex';
+    }
+  }
+
+  if (btnCreateCustom) {
+    if (isOthersDb || isVirtual) {
+      btnCreateCustom.classList.add('hidden');
+      btnCreateCustom.style.display = 'none';
+    } else {
+      btnCreateCustom.classList.remove('hidden');
+      btnCreateCustom.style.display = 'inline-flex';
+    }
+  }
+
+  if (btnEditShowOnly) {
+    if (isOthersDb) {
+      btnEditShowOnly.classList.remove('hidden');
+      btnEditShowOnly.style.display = 'inline-flex';
+    } else {
+      btnEditShowOnly.classList.add('hidden');
+      btnEditShowOnly.style.display = 'none';
+    }
+  }
+
+  if (btnHideCatWords) {
+    if (!isOthersDb && !inOrig && !isVirtual) {
+      btnHideCatWords.classList.remove('hidden');
+      btnHideCatWords.style.display = 'inline-flex';
+    } else {
+      btnHideCatWords.classList.add('hidden');
+      btnHideCatWords.style.display = 'none';
+    }
+  }
+}
+
+function toggleOrderMode() {
+  if (!isOriginalOrderSupported(currentSettings.activeDbGroup, currentSettings.currentLesson)) {
+    showToast('"Others" database only supports Custom Order.', 'info');
+    return;
+  }
+  const nextMode = isInOriginalOrder() ? 'custom' : 'original';
+  currentSettings.activeOrderMode = nextMode;
+  currentSettings.manualOrderMode = nextMode;
+  currentSettings.focusedWordIndex = -1;
+  currentSettings.selectedWordIndices = [];
+  saveSettings();
+  renderCards();
+  showToast(`Switched to ${nextMode === 'original' ? 'Original Order' : 'Custom Order'}.`, 'info');
+}
+
+function openMakeOriginalModal() {
+  const cur = currentSettings.currentLesson;
+  if (!isOriginalOrderSupported(currentSettings.activeDbGroup, cur)) {
+    showToast("Cannot make Original Order for this category.", "warning");
+    return;
+  }
+  const startEl = document.getElementById('make-orig-start-cat');
+  if (startEl) startEl.textContent = cleanCategoryNameForUI(cur);
+  const countInput = document.getElementById('input-make-original-count');
+  if (countInput) {
+    if (!countInput.value || parseInt(countInput.value, 10) < 1) countInput.value = '5';
+    updateMakeOriginalPreview();
+  }
+  openModal('modal-make-original');
+  if (countInput) {
+    setTimeout(() => { countInput.focus(); countInput.select(); }, 80);
+  }
+}
+
+function updateMakeOriginalPreview() {
+  const countInput = document.getElementById('input-make-original-count');
+  const previewEl = document.getElementById('make-orig-preview');
+  if (!countInput || !previewEl) return;
+  const n = Math.max(1, parseInt(countInput.value, 10) || 1);
+  const cats = getTargetCategoriesForCL(n).filter(c => getDatabaseForCategory(c) !== 'Others');
+  previewEl.textContent = `Will mark ${cats.length} categor${cats.length === 1 ? 'y' : 'ies'} as Original Order: ${cats.map(cleanCategoryNameForUI).join(', ')}`;
+}
+
+function confirmMakeOriginalOrder() {
+  const countInput = document.getElementById('input-make-original-count');
+  const n = Math.max(1, parseInt(countInput ? countInput.value : '1', 10) || 1);
+  const targetCats = getTargetCategoriesForCL(n).filter(c => getDatabaseForCategory(c) !== 'Others');
+  if (targetCats.length === 0) {
+    showToast("No valid categories selected to mark as Original Order.", "warning");
     return;
   }
 
-  const allCats = [];
+  targetCats.forEach(cat => {
+    const norm = Array.isArray(currentWordsDb[cat]) ? currentWordsDb[cat] : [];
+    const hard = Array.isArray(currentWordsDb[cat + " - Hard"]) ? currentWordsDb[cat + " - Hard"] : [];
+    currentOriginalWordsDb[cat] = [...norm, ...hard].map(w => ({
+      japanese: w.japanese || "",
+      english: w.english || "",
+      romaji: w.romaji || "",
+      kanji: w.kanji || "",
+      tags: Array.isArray(w.tags) ? [...w.tags] : []
+    }));
+  });
 
-  if (isLessonsGroup || isExtraGroup || isGenkiGroup) {
-    const isShowAll = (currentSettings.currentLesson === 'Show All Words');
+  saveWords();
+  saveSettings();
+  closeActiveModal();
+  renderCards();
+  showToast(`Saved Original Order for ${targetCats.length} categor${targetCats.length === 1 ? 'y' : 'ies'}.`, 'success');
+}
 
-    let startLesson = 1, endLesson = 25;
-    let startExtra = 1, endExtra = 25;
-    let startGenki = 1, endGenki = 12;
+function getOrderedCategoriesForSpecificGroup(group) {
+  const savedActive = currentSettings.activeDbGroup;
+  let categories = [];
+  const addRange = (prefix, s, e) => {
+    for (let i = s; i <= e; i++) categories.push(`${prefix} ${String(i).padStart(2, '0')}`);
+  };
+  const addSuffix = (suffix) => {
+    Object.keys(currentWordsDb).filter(k => !k.endsWith(" - Hard")).forEach(k => {
+      if (k.endsWith(suffix) && !categories.includes(k)) categories.push(k);
+    });
+    (currentSettings.customCategories || []).forEach(c => {
+      if (c.endsWith(suffix) && !categories.includes(c)) categories.push(c);
+    });
+  };
 
-    if (group.startsWith("N4")) {
-      startLesson = 26; endLesson = 50;
-      startExtra = 26; endExtra = 50;
-      startGenki = 13; endGenki = 23;
-    } else if (group.startsWith("N3")) {
-      startLesson = 51; endLesson = 75;
-      startExtra = 51; endExtra = 75;
-    } else if (group.startsWith("N2")) {
-      startLesson = 76; endLesson = 100;
-      startExtra = 76; endExtra = 100;
-    } else if (group.startsWith("N1")) {
-      startLesson = 101; endLesson = 125;
-      startExtra = 101; endExtra = 125;
+  if (group === "N5 Lessons") addRange("Lesson", 1, 25);
+  else if (group === "N4 Lessons") addRange("Lesson", 26, 50);
+  else if (group === "N3 Lessons") addRange("Lesson", 51, 75);
+  else if (group === "N2 Lessons") addRange("Lesson", 76, 100);
+  else if (group === "N1 Lessons") addRange("Lesson", 101, 125);
+  else if (group === "N5 Extra") { addRange("Extra", 1, 25); addSuffix(" E5"); }
+  else if (group === "N4 Extra") { addRange("Extra", 26, 50); addSuffix(" E4"); }
+  else if (group === "N3 Extra") { addRange("Extra", 51, 75); addSuffix(" E3"); }
+  else if (group === "N2 Extra") { addRange("Extra", 76, 100); addSuffix(" E2"); }
+  else if (group === "N1 Extra") { addRange("Extra", 101, 125); addSuffix(" E1"); }
+  else if (group === "N5 Genki") addRange("Genki", 1, 12);
+  else if (group === "N4 Genki") addRange("Genki", 13, 23);
+  else if (group === "Others") return getOthersDatabaseCategories();
+
+  getGroupCustomCategories(group).forEach(c => {
+    if (!categories.includes(c)) categories.push(c);
+  });
+
+  const customOrder = currentSettings.customCategoryOrders && currentSettings.customCategoryOrders[group];
+  if (Array.isArray(customOrder) && customOrder.length > 0) {
+    const orderMap = new Map();
+    customOrder.forEach((cat, idx) => orderMap.set(cat, idx));
+    categories.sort((a, b) => {
+      const idxA = orderMap.has(a) ? orderMap.get(a) : 999999;
+      const idxB = orderMap.has(b) ? orderMap.get(b) : 999999;
+      if (idxA !== idxB) return idxA - idxB;
+      return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
+    });
+  } else {
+    categories.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+  }
+  return categories;
+}
+
+function getAllPriorityCategoriesInSequence() {
+  const seq = [];
+  const pOrder = getPriorityOrder();
+  pOrder.forEach(grp => {
+    const cats = getOrderedCategoriesForSpecificGroup(grp);
+    cats.forEach(c => seq.push({ group: grp, category: c }));
+  });
+  return seq;
+}
+
+function createCustomOrderFromOriginal() {
+  const currentCat = currentSettings.currentLesson;
+  if (!isOriginalOrderSupported(currentSettings.activeDbGroup, currentCat)) {
+    showToast('"Others" database always uses Custom Order.', 'info');
+    return;
+  }
+
+  const origWords = Array.isArray(currentOriginalWordsDb[currentCat]) ? currentOriginalWordsDb[currentCat] : [];
+  if (origWords.length === 0) {
+    showToast(`Original Order is empty for ${cleanCategoryNameForUI(currentCat)}.`, 'warning');
+    return;
+  }
+
+  // Collect all words present in Custom Order (Normal + Hard) of categories BEFORE currentCat in Priority Order
+  const seq = getAllPriorityCategoriesInSequence();
+  const curIdx = seq.findIndex(item => item.category === currentCat);
+  const previousWordKeys = new Set();
+
+  if (curIdx > 0) {
+    for (let i = 0; i < curIdx; i++) {
+      const prevCat = seq[i].category;
+      const normList = currentWordsDb[prevCat] || [];
+      const hardList = currentWordsDb[prevCat + " - Hard"] || [];
+      [...normList, ...hardList].forEach(w => {
+        if (w && w.japanese && w.english) {
+          previousWordKeys.add(`${w.japanese.trim().toLowerCase()}:::${w.english.trim().toLowerCase()}`);
+        }
+      });
     }
+  }
 
-    if (isShowAll) {
-      if (isLessonsGroup) {
-        for (let i = startLesson; i <= endLesson; i++) {
-          allCats.push(`Lesson ${String(i).padStart(2, '0')}`);
-        }
-      } else if (isExtraGroup) {
-        for (let i = startExtra; i <= endExtra; i++) {
-          allCats.push(`Extra ${String(i).padStart(2, '0')}`);
-        }
-      } else if (isGenkiGroup) {
-        for (let i = startGenki; i <= endGenki; i++) {
-          allCats.push(`Genki ${String(i).padStart(2, '0')}`);
-        }
-      }
+  const createdList = [];
+  let skippedCount = 0;
+  origWords.forEach(w => {
+    if (!w) return;
+    const key = `${(w.japanese || "").trim().toLowerCase()}:::${(w.english || "").trim().toLowerCase()}`;
+    if (previousWordKeys.has(key)) {
+      skippedCount++;
+    } else {
+      createdList.push({
+        japanese: w.japanese || "",
+        english: w.english || "",
+        romaji: w.romaji || "",
+        kanji: w.kanji || "",
+        tags: Array.isArray(w.tags) ? [...w.tags] : []
+      });
     }
+  });
 
-    // Add Others groups custom categories
-    const isOtherCat = (k) => {
-      const assignedGrp = getAssignedCustomGroup(k);
-      if (assignedGrp && assignedGrp !== group) return false;
-      return !k.endsWith(" - Hard") &&
-             !k.endsWith(" G5") && !k.endsWith(" G4") && !k.endsWith(" G3") && !k.endsWith(" G2") && !k.endsWith(" G1") &&
-             !k.endsWith(" E5") && !k.endsWith(" E4") && !k.endsWith(" E3") && !k.endsWith(" E2") && !k.endsWith(" E1") &&
-             !k.endsWith(" L5") && !k.endsWith(" L4") && !k.endsWith(" L3") && !k.endsWith(" L2") && !k.endsWith(" L1") &&
-             !k.endsWith(" D5") && !k.endsWith(" D4") && !k.endsWith(" D3") && !k.endsWith(" D2") && !k.endsWith(" D1") &&
-             !k.match(/^Lesson\s+\d+/i) && 
-             !k.match(/^Kanji\s+\d+/i) && 
-             !k.match(/^Grm\s+\d+/i) && 
-             !k.match(/^Grammer\s+\d+/i) && 
-             !k.match(/^Extra\s+\d+/i) && 
-             !k.match(/^Sentence\s+\d+/i) && 
-             !k.match(/^Listening\s+\d+/i) && 
-             !k.match(/^Genki\s+\d+/i) && 
-             !k.match(/^N[1-5]\s+Kanji/i) &&
-             !SPECIAL_VERB_CATEGORY_SET.has(k) &&
-             k !== "Show All Words" && k !== "Same Meaning" && k !== "Same Romaji" && k !== "Similar Words";
-    };
+  currentWordsDb[currentCat] = createdList;
+  if (!Array.isArray(currentWordsDb[currentCat + " - Hard"])) {
+    currentWordsDb[currentCat + " - Hard"] = [];
+  }
+  currentSettings.activeOrderMode = 'custom';
+  currentSettings.manualOrderMode = 'custom';
+  currentSettings.isHard = false;
+  const normalRadio = document.getElementById('mode-normal');
+  if (normalRadio) normalRadio.checked = true;
+  currentSettings.focusedWordIndex = -1;
+  currentSettings.selectedWordIndices = [];
 
-    const allKeys = Object.keys(currentWordsDb);
-    allKeys.forEach(k => {
-      if (isOtherCat(k) && !allCats.includes(k)) {
-        allCats.push(k);
+  saveWords();
+  saveSettings();
+  renderCards();
+  showToast(
+    `Created Custom Order for ${cleanCategoryNameForUI(currentCat)}: ${createdList.length} added${skippedCount > 0 ? `, ${skippedCount} skipped (already in earlier lessons)` : ''}.`,
+    'success'
+  );
+}
+
+let priorityOrderWorkingList = [];
+
+function renderPriorityOrderList() {
+  const listEl = document.getElementById('priority-order-list');
+  if (!listEl) return;
+  listEl.innerHTML = "";
+
+  priorityOrderWorkingList.forEach((grp, idx) => {
+    const row = document.createElement('div');
+    row.className = 'priority-order-item';
+
+    const labelSpan = document.createElement('span');
+    labelSpan.textContent = `${idx + 1}. ${grp}`;
+    labelSpan.style.fontWeight = '600';
+    labelSpan.style.fontSize = '0.9rem';
+
+    const actions = document.createElement('div');
+    actions.style.display = 'flex';
+    actions.style.gap = '0.35rem';
+
+    const btnUp = document.createElement('button');
+    btnUp.type = 'button';
+    btnUp.className = 'btn btn-secondary btn-small';
+    btnUp.textContent = '▲';
+    btnUp.disabled = (idx === 0);
+    btnUp.addEventListener('click', () => {
+      if (idx > 0) {
+        const [moved] = priorityOrderWorkingList.splice(idx, 1);
+        priorityOrderWorkingList.splice(idx - 1, 0, moved);
+        renderPriorityOrderList();
       }
     });
 
-    if (currentSettings.customCategories) {
-      currentSettings.customCategories.forEach(cat => {
-        if (isOtherCat(cat) && !allCats.includes(cat)) {
-          allCats.push(cat);
-        }
-      });
-    }
-  } else if (isGrammerOthersGroup) {
-    let suffix = " G5";
-    if (group.startsWith("N4")) suffix = " G4";
-    else if (group.startsWith("N3")) suffix = " G3";
-    else if (group.startsWith("N2")) suffix = " G2";
-    else if (group.startsWith("N1")) suffix = " G1";
-    
-    const allKeys = Object.keys(currentWordsDb).filter(k => !k.endsWith(" - Hard"));
-    allKeys.forEach(k => {
-      if (k.endsWith(suffix) && k !== currentSettings.currentLesson) {
-        if (!allCats.includes(k)) allCats.push(k);
+    const btnDown = document.createElement('button');
+    btnDown.type = 'button';
+    btnDown.className = 'btn btn-secondary btn-small';
+    btnDown.textContent = '▼';
+    btnDown.disabled = (idx === priorityOrderWorkingList.length - 1);
+    btnDown.addEventListener('click', () => {
+      if (idx < priorityOrderWorkingList.length - 1) {
+        const [moved] = priorityOrderWorkingList.splice(idx, 1);
+        priorityOrderWorkingList.splice(idx + 1, 0, moved);
+        renderPriorityOrderList();
       }
     });
 
-    if (currentSettings.customCategories) {
-      currentSettings.customCategories.forEach(cat => {
-        if (cat.endsWith(suffix) && cat !== currentSettings.currentLesson) {
-          if (!allCats.includes(cat)) {
-            allCats.push(cat);
-          }
-        }
-      });
-    }
-  }
+    actions.appendChild(btnUp);
+    actions.appendChild(btnDown);
+    row.appendChild(labelSpan);
+    row.appendChild(actions);
+    listEl.appendChild(row);
+  });
+}
 
-  // Sort categories numerically / alphabetically
-  allCats.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+function openPriorityOrderModal() {
+  priorityOrderWorkingList = [...getPriorityOrder()];
+  renderPriorityOrderList();
+  openModal('modal-priority-order');
+}
 
-  if (btnSelectAll) {
-    btnSelectAll.onclick = (e) => {
-      e.preventDefault();
-      allCats.forEach(cat => {
-        if (!currentSettings.hiddenCategories.includes(cat)) {
-          currentSettings.hiddenCategories.push(cat);
-        }
-      });
-      saveSettings();
-      renderCards();
-      populateHiddenCategoriesUI();
-    };
-  }
+function savePriorityOrderSettings() {
+  currentSettings.priorityOrder = [...priorityOrderWorkingList];
+  saveSettings();
+  closeActiveModal();
+  renderCards();
+  showToast("Priority Order updated.", "success");
+}
 
-  if (btnSelectNone) {
-    btnSelectNone.onclick = (e) => {
-      e.preventDefault();
-      currentSettings.hiddenCategories = currentSettings.hiddenCategories.filter(cat => !allCats.includes(cat));
-      saveSettings();
-      renderCards();
-      populateHiddenCategoriesUI();
-    };
-  }
+function getAllGroupVocabCounts() {
+  const rows = [];
+  let sumNormal = 0;
+  let sumHard = 0;
+  let sumTotal = 0;
 
-  allCats.forEach(cat => {
-    const div = document.createElement('div');
-    div.style.display = "flex";
-    div.style.alignItems = "center";
-    div.style.gap = "0.5rem";
+  getPriorityOrder().forEach(grp => {
+    const cats = getOrderedCategoriesForSpecificGroup(grp);
+    let nCount = 0;
+    let hCount = 0;
+    cats.forEach(c => {
+      nCount += Array.isArray(currentWordsDb[c]) ? currentWordsDb[c].length : 0;
+      hCount += Array.isArray(currentWordsDb[c + " - Hard"]) ? currentWordsDb[c + " - Hard"].length : 0;
+    });
+    const tCount = nCount + hCount;
+    sumNormal += nCount;
+    sumHard += hCount;
+    sumTotal += tCount;
+    rows.push({ group: grp, normal: nCount, hard: hCount, total: tCount });
+  });
+
+  const othersCats = getOthersDatabaseCategories();
+  let othersNormal = 0;
+  let othersHard = 0;
+  othersCats.forEach(c => {
+    othersNormal += Array.isArray(currentWordsDb[c]) ? currentWordsDb[c].length : 0;
+    othersHard += Array.isArray(currentWordsDb[c + " - Hard"]) ? currentWordsDb[c + " - Hard"].length : 0;
+  });
+
+  return {
+    rows,
+    totals: { normal: sumNormal, hard: sumHard, total: sumTotal },
+    others: { group: "Others", normal: othersNormal, hard: othersHard, total: othersNormal + othersHard }
+  };
+}
+
+function openAllCountsModal() {
+  const container = document.getElementById('all-counts-table-container');
+  if (!container) return;
+
+  const data = getAllGroupVocabCounts();
+  let html = `
+    <table class="all-counts-table">
+      <thead>
+        <tr>
+          <th>Group</th>
+          <th class="num">Normal</th>
+          <th class="num">Hard</th>
+          <th class="num">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+
+  data.rows.forEach(r => {
+    html += `
+        <tr>
+          <td>${escapeHtml(r.group)}</td>
+          <td class="num">${r.normal}</td>
+          <td class="num">${r.hard}</td>
+          <td class="num">${r.total}</td>
+        </tr>
+    `;
+  });
+
+  html += `
+        <tr class="all-counts-total-row">
+          <td>Total (Excluding Others)</td>
+          <td class="num">${data.totals.normal}</td>
+          <td class="num">${data.totals.hard}</td>
+          <td class="num">${data.totals.total}</td>
+        </tr>
+        <tr class="all-counts-spacer-row">
+          <td colspan="4"></td>
+        </tr>
+        <tr class="all-counts-others-row">
+          <td>Others</td>
+          <td class="num">${data.others.normal}</td>
+          <td class="num">${data.others.hard}</td>
+          <td class="num">${data.others.total}</td>
+        </tr>
+      </tbody>
+    </table>
+  `;
+
+  container.innerHTML = html;
+  openModal('modal-all-counts');
+}
+
+function renderOthersShowOnlyList() {
+  const listEl = document.getElementById('others-show-only-list');
+  if (!listEl) return;
+  listEl.innerHTML = "";
+  if (!Array.isArray(currentSettings.othersHiddenGroups)) currentSettings.othersHiddenGroups = [];
+
+  getPriorityOrder().forEach(grp => {
+    const row = document.createElement('div');
+    row.style.display = 'flex';
+    row.style.alignItems = 'center';
+    row.style.gap = '0.5rem';
 
     const cb = document.createElement('input');
-    cb.type = "checkbox";
-    cb.value = cat;
-    cb.id = `hide-cat-${cat.replace(/\s+/g, '-')}`;
-    cb.checked = currentSettings.hiddenCategories.includes(cat);
-
+    cb.type = 'checkbox';
+    cb.id = `show-only-grp-${grp.replace(/\s+/g, '-')}`;
+    cb.value = grp;
+    cb.checked = !currentSettings.othersHiddenGroups.includes(grp);
     cb.addEventListener('change', () => {
       if (cb.checked) {
-        if (!currentSettings.hiddenCategories.includes(cat)) {
-          currentSettings.hiddenCategories.push(cat);
+        currentSettings.othersHiddenGroups = currentSettings.othersHiddenGroups.filter(g => g !== grp);
+      } else if (!currentSettings.othersHiddenGroups.includes(grp)) {
+        currentSettings.othersHiddenGroups.push(grp);
+      }
+      saveSettings();
+      renderCards();
+    });
+
+    const lbl = document.createElement('label');
+    lbl.htmlFor = cb.id;
+    lbl.textContent = grp;
+    lbl.style.cursor = 'pointer';
+    lbl.style.fontSize = '0.9rem';
+
+    row.appendChild(cb);
+    row.appendChild(lbl);
+    listEl.appendChild(row);
+  });
+}
+
+function openOthersShowOnlyModal() {
+  renderOthersShowOnlyList();
+  openModal('modal-others-show-only');
+}
+
+function renderHideCategoryWordsList() {
+  const listEl = document.getElementById('hide-category-words-list');
+  if (!listEl) return;
+  listEl.innerHTML = "";
+  if (!Array.isArray(currentSettings.hiddenOthersCategories)) currentSettings.hiddenOthersCategories = [];
+
+  const othersCats = getOthersDatabaseCategories();
+  othersCats.forEach(cat => {
+    const row = document.createElement('div');
+    row.style.display = 'flex';
+    row.style.alignItems = 'center';
+    row.style.gap = '0.5rem';
+
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.id = `hide-other-cat-${cat.replace(/\s+/g, '-')}`;
+    cb.value = cat;
+    cb.checked = currentSettings.hiddenOthersCategories.includes(cat);
+    cb.addEventListener('change', () => {
+      if (cb.checked) {
+        if (!currentSettings.hiddenOthersCategories.includes(cat)) {
+          currentSettings.hiddenOthersCategories.push(cat);
         }
       } else {
-        currentSettings.hiddenCategories = currentSettings.hiddenCategories.filter(c => c !== cat);
+        currentSettings.hiddenOthersCategories = currentSettings.hiddenOthersCategories.filter(c => c !== cat);
       }
       saveSettings();
       renderCards();
@@ -2637,13 +2211,26 @@ function populateHiddenCategoriesUI() {
     const lbl = document.createElement('label');
     lbl.htmlFor = cb.id;
     lbl.textContent = cleanCategoryNameForUI(cat);
-    lbl.style.fontSize = "0.85rem";
-    lbl.style.cursor = "pointer";
+    lbl.style.cursor = 'pointer';
+    lbl.style.fontSize = '0.9rem';
 
-    div.appendChild(cb);
-    div.appendChild(lbl);
-    container.appendChild(div);
+    row.appendChild(cb);
+    row.appendChild(lbl);
+    listEl.appendChild(row);
   });
+}
+
+function openHideCategoryWordsModal() {
+  if (isInOriginalOrder()) {
+    showToast('"Hide Category Words" is only available in Custom Order.', 'info');
+    return;
+  }
+  renderHideCategoryWordsList();
+  openModal('modal-hide-category-words');
+}
+
+function populateHiddenCategoriesUI() {
+  updateOrderModeButtonsUI();
 }
 
 function getCopiedCategoriesList(word) {
@@ -2660,8 +2247,21 @@ function removeWordFromSpecificCategory(word, categoryName) {
   if (!word || !categoryName || !word.japanese || !word.english) return;
   
   const wordJp = word.japanese.trim();
-  const wordEng = word.english.trim();
-  const db = getActiveDb();
+  const wordEng = (word.english || "").trim();
+  const preferOrig = isInOriginalOrder() && categoryName === currentSettings.currentLesson;
+  const customDb = getActiveDb();
+  const wordMatches = (w) => w && w.japanese && w.japanese.trim() === wordJp && (w.english || "").trim() === wordEng;
+
+  let isOrigRemoval = preferOrig;
+  let db = preferOrig ? currentOriginalWordsDb : customDb;
+  if (!preferOrig) {
+    const inNorm = Array.isArray(customDb[categoryName]) && customDb[categoryName].some(wordMatches);
+    const inHard = Array.isArray(customDb[categoryName + " - Hard"]) && customDb[categoryName + " - Hard"].some(wordMatches);
+    if (!inNorm && !inHard && currentOriginalWordsDb && Array.isArray(currentOriginalWordsDb[categoryName]) && currentOriginalWordsDb[categoryName].some(wordMatches)) {
+      db = currentOriginalWordsDb;
+      isOrigRemoval = true;
+    }
+  }
 
   let removedCount = 0;
   let savedNormalIndex = -1;
@@ -2669,11 +2269,9 @@ function removeWordFromSpecificCategory(word, categoryName) {
   let savedHardIndex = -1;
   let savedHardWord = null;
   
-  // 1. Remove from normal list of category while capturing exact index
+  // 1. Remove from normal/original list of category while capturing exact index
   if (Array.isArray(db[categoryName])) {
-    savedNormalIndex = db[categoryName].findIndex(w => 
-      w && w.japanese && w.english && w.japanese.trim() === wordJp && w.english.trim() === wordEng
-    );
+    savedNormalIndex = db[categoryName].findIndex(wordMatches);
     if (savedNormalIndex >= 0) {
       savedNormalWord = JSON.parse(JSON.stringify(db[categoryName][savedNormalIndex]));
       db[categoryName].splice(savedNormalIndex, 1);
@@ -2681,12 +2279,10 @@ function removeWordFromSpecificCategory(word, categoryName) {
     }
   }
 
-  // 2. Remove from hard list of category if present while capturing exact index
+  // 2. Remove from hard list of category if present (Custom Order only)
   const hardKey = categoryName + " - Hard";
-  if (Array.isArray(db[hardKey])) {
-    savedHardIndex = db[hardKey].findIndex(w => 
-      w && w.japanese && w.english && w.japanese.trim() === wordJp && w.english.trim() === wordEng
-    );
+  if (!isOrigRemoval && Array.isArray(db[hardKey])) {
+    savedHardIndex = db[hardKey].findIndex(wordMatches);
     if (savedHardIndex >= 0) {
       savedHardWord = JSON.parse(JSON.stringify(db[hardKey][savedHardIndex]));
       db[hardKey].splice(savedHardIndex, 1);
@@ -2703,8 +2299,7 @@ function removeWordFromSpecificCategory(word, categoryName) {
       hardIndex: savedHardIndex,
       savedHardWord: savedHardWord,
       wordDisplay: word.japanese,
-      isUltimate: isUltimateMode(),
-      isOnlyN4AndN5: isOnlyN4AndN5Mode()
+      isOriginalOrder: isOrigRemoval
     };
 
     saveWords();
@@ -2722,8 +2317,8 @@ function undoLastWordRemoval() {
     return;
   }
 
-  const { categoryName, normalIndex, savedNormalWord, hardIndex, savedHardWord, wordDisplay, isUltimate, isOnlyN4AndN5 } = lastRemovedWordUndoAction;
-  const db = isOnlyN4AndN5 ? currentOnlyN4AndN5WordsDb : (isUltimate ? currentUltimateWordsDb : currentWordsDb);
+  const { categoryName, normalIndex, savedNormalWord, hardIndex, savedHardWord, wordDisplay, isOriginalOrder } = lastRemovedWordUndoAction;
+  const db = isOriginalOrder ? currentOriginalWordsDb : currentWordsDb;
   let restored = false;
 
   // Restore into normal list at the exact previous position
@@ -2864,10 +2459,21 @@ function getCategoryWordsContext(word, categoryName) {
   let targetList = null;
   let isHard = false;
   let matchedCatKey = categoryName;
+  const matchWord = (w) => w && (w.japanese || '').trim() === wordJp && (w.english || '').trim() === wordEng;
+
+  // 0. If currently viewing category in Original Order, check Original Order first
+  if (isInOriginalOrder() && categoryName === currentSettings.currentLesson && currentOriginalWordsDb && Array.isArray(currentOriginalWordsDb[categoryName])) {
+    const idx = currentOriginalWordsDb[categoryName].findIndex(matchWord);
+    if (idx !== -1) {
+      targetList = currentOriginalWordsDb[categoryName];
+      isHard = false;
+      matchedCatKey = categoryName;
+    }
+  }
 
   // 1. If currently in Hard mode, check hard list first if available
-  if (currentSettings.isHard && Array.isArray(db[categoryName + " - Hard"])) {
-    const idx = db[categoryName + " - Hard"].findIndex(w => w && (w.japanese || '').trim() === wordJp && (w.english || '').trim() === wordEng);
+  if (!targetList && currentSettings.isHard && Array.isArray(db[categoryName + " - Hard"])) {
+    const idx = db[categoryName + " - Hard"].findIndex(matchWord);
     if (idx !== -1) {
       targetList = db[categoryName + " - Hard"];
       isHard = true;
@@ -2877,7 +2483,7 @@ function getCategoryWordsContext(word, categoryName) {
 
   // 2. Check standard normal list
   if (!targetList && Array.isArray(db[categoryName])) {
-    const idx = db[categoryName].findIndex(w => w && (w.japanese || '').trim() === wordJp && (w.english || '').trim() === wordEng);
+    const idx = db[categoryName].findIndex(matchWord);
     if (idx !== -1) {
       targetList = db[categoryName];
       isHard = false;
@@ -2887,11 +2493,21 @@ function getCategoryWordsContext(word, categoryName) {
 
   // 3. Check hard list as fallback if not in normal
   if (!targetList && Array.isArray(db[categoryName + " - Hard"])) {
-    const idx = db[categoryName + " - Hard"].findIndex(w => w && (w.japanese || '').trim() === wordJp && (w.english || '').trim() === wordEng);
+    const idx = db[categoryName + " - Hard"].findIndex(matchWord);
     if (idx !== -1) {
       targetList = db[categoryName + " - Hard"];
       isHard = true;
       matchedCatKey = categoryName + " - Hard";
+    }
+  }
+
+  // 4. Fallback to Original Order list for that category if not present in Custom Order
+  if (!targetList && currentOriginalWordsDb && Array.isArray(currentOriginalWordsDb[categoryName])) {
+    const idx = currentOriginalWordsDb[categoryName].findIndex(matchWord);
+    if (idx !== -1) {
+      targetList = currentOriginalWordsDb[categoryName];
+      isHard = false;
+      matchedCatKey = categoryName;
     }
   }
 
@@ -3088,7 +2704,12 @@ if (typeof window !== 'undefined') {
 function updateAppHeaderTitle() {
   const headerTitle = document.getElementById('app-header-title') || document.querySelector('.logo-area h1');
   if (headerTitle) {
-    headerTitle.textContent = isOnlyN4AndN5Mode() ? "Only N4 and N5" : (isUltimateMode() ? "Ultimate" : "N5 Vocab");
+    headerTitle.textContent = "N5 Vocab";
+  }
+  const btnClipboard = document.getElementById('btn-clipboard');
+  if (btnClipboard && typeof getActiveDatabaseId === 'function') {
+    const dbId = getActiveDatabaseId();
+    btnClipboard.title = `Copy ${dbId} vocabulary configuration (${dbId}.js) to clipboard`;
   }
 }
 
@@ -3120,6 +2741,7 @@ function renderCards() {
 
   // Update Statistics UI
   const lessonKey = currentSettings.currentLesson;
+  const origModeActive = isInOriginalOrder();
   let normalCount = 0;
   let hardCount = 0;
   const db = getActiveDb();
@@ -3130,6 +2752,9 @@ function renderCards() {
     const multiWords = getActiveWords();
     normalCount = multiWords.filter(w => w._sourceMode === 'normal').length;
     hardCount = multiWords.filter(w => w._sourceMode === 'hard').length;
+  } else if (origModeActive) {
+    normalCount = (currentOriginalWordsDb[lessonKey] || []).length;
+    hardCount = 0;
   } else if (lessonKey === 'Show All Words' || lessonKey === 'Same Meaning' || lessonKey === 'Same Romaji') {
     normalCount = getActiveWords().length;
     hardCount = 0;
@@ -3141,17 +2766,21 @@ function renderCards() {
   const selectedCount = currentSettings.selectedWordIndices.length;
 
   const statLesson = document.getElementById('stat-current-lesson');
+  const statGroupTotal = document.getElementById('stat-group-total');
+  const statGroupCompleted = document.getElementById('stat-group-completed');
+  const statGroupRemaining = document.getElementById('stat-group-remaining');
   const statTotal = document.getElementById('stat-total-words');
   const statNormal = document.getElementById('stat-normal-count');
   const statHard = document.getElementById('stat-hard-count');
+  const statHardWrapper = document.getElementById('stat-hard-wrapper');
+  const statOrderMode = document.getElementById('stat-order-mode');
   const statSelected = document.getElementById('stat-selected-count');
   const statSelectedItem = document.getElementById('stat-selected-item');
 
   const statLabelLesson = document.getElementById('stat-label-lesson');
-  const isLesson = lessonKey.match(/^Lesson\s+\d+/i);
 
   if (statLabelLesson) {
-    statLabelLesson.textContent = isLesson ? "Total Count:" : (isMultiCat ? "Multi-Cat:" : "Category:");
+    statLabelLesson.textContent = isMultiCat ? "Multi-Cat:" : "Category:";
   }
 
   if (statLesson) {
@@ -3159,55 +2788,68 @@ function renderCards() {
       const cfg = currentSettings.multiCategoryConfig;
       const catCount = (cfg && Array.isArray(cfg.categories)) ? cfg.categories.length : 0;
       statLesson.textContent = `${catCount} Categories`;
-    } else if (isLesson) {
-      let totalLessonsWords = 0;
-      for (let i = 1; i <= 25; i++) {
-        const keyN = `Lesson ${String(i).padStart(2, '0')}`;
-        const keyH = `${keyN} - Hard`;
-        totalLessonsWords += (db[keyN] ? db[keyN].length : 0);
-        totalLessonsWords += (db[keyH] ? db[keyH].length : 0);
-      }
-      statLesson.textContent = totalLessonsWords;
+    } else if (lessonKey === 'Search Results') {
+      const searchInput = document.getElementById('global-search-input');
+      const sq = searchInput ? searchInput.value.trim() : '';
+      statLesson.textContent = isSingleKanjiSearch(sq) ? `Kanji: ${sq}` : cleanCategoryNameForUI(lessonKey);
     } else {
-      if (lessonKey === 'Search Results') {
-        const searchInput = document.getElementById('global-search-input');
-        const sq = searchInput ? searchInput.value.trim() : '';
-        if (isSingleKanjiSearch(sq)) {
-          statLesson.textContent = `Kanji: ${sq}`;
-        } else {
-          statLesson.textContent = cleanCategoryNameForUI(lessonKey);
-        }
-      } else {
-        statLesson.textContent = cleanCategoryNameForUI(lessonKey);
-      }
+      statLesson.textContent = cleanCategoryNameForUI(lessonKey);
     }
   }
+
+  // Group-level Total, Completed (left categories), Remaining (current + right categories) for EVERY group
+  const orderedGroupCats = getOrderedCategoriesForActiveGroup();
+  const getCatCountForProgress = (cat) => {
+    if (origModeActive) {
+      return Array.isArray(currentOriginalWordsDb[cat]) ? currentOriginalWordsDb[cat].length : 0;
+    }
+    const nLen = Array.isArray(db[cat]) ? db[cat].length : 0;
+    const hLen = Array.isArray(db[cat + " - Hard"]) ? db[cat + " - Hard"].length : 0;
+    return nLen + hLen;
+  };
+  let groupTotalWords = 0;
+  let completedWordsCount = 0;
+  let remainingWordsCount = 0;
+  const curCatIdx = orderedGroupCats.indexOf(lessonKey);
+  orderedGroupCats.forEach((cat, idx) => {
+    const cnt = getCatCountForProgress(cat);
+    groupTotalWords += cnt;
+    if (curCatIdx >= 0) {
+      if (idx < curCatIdx) {
+        completedWordsCount += cnt;
+      } else {
+        remainingWordsCount += cnt;
+      }
+    }
+  });
+  if (curCatIdx < 0) {
+    remainingWordsCount = groupTotalWords;
+  }
+
+  if (statGroupTotal) statGroupTotal.textContent = groupTotalWords;
+  if (statGroupCompleted) statGroupCompleted.textContent = completedWordsCount;
+  if (statGroupRemaining) statGroupRemaining.textContent = remainingWordsCount;
+
   if (statTotal) statTotal.textContent = normalCount + hardCount;
   if (statNormal) statNormal.textContent = normalCount;
   if (statHard) statHard.textContent = hardCount;
+  if (statHardWrapper) statHardWrapper.style.display = origModeActive ? 'none' : 'flex';
+  if (statOrderMode) {
+    const orderSupported = isOriginalOrderSupported(currentSettings.activeDbGroup, lessonKey);
+    statOrderMode.textContent = !orderSupported ? 'Custom' : (origModeActive ? 'Original' : 'Custom');
+  }
   if (statSelected) statSelected.textContent = selectedCount;
 
-  // For "Ultimate" group: if there is at least one word in hard category, show Hard text in sky blue color (#38bdf8)
   const labelHard = document.querySelector('label[for="mode-hard"]');
   const statHardElem = document.getElementById('stat-hard-count');
   const statHardItem = statHardElem ? (statHardElem.closest ? statHardElem.closest('.stat-item') : statHardElem.parentElement) : null;
-  const isUltimateAndHasHard = isUltimateMode() && (hardCount > 0);
 
   if (labelHard) {
-    if (isUltimateAndHasHard) {
-      labelHard.classList.add('hard-has-words');
-      labelHard.style.color = '#38bdf8';
-    } else {
-      labelHard.classList.remove('hard-has-words');
-      labelHard.style.color = '';
-    }
+    labelHard.classList.remove('hard-has-words');
+    labelHard.style.color = '';
   }
   if (statHardItem) {
-    if (isUltimateAndHasHard) {
-      statHardItem.classList.add('hard-has-words');
-    } else {
-      statHardItem.classList.remove('hard-has-words');
-    }
+    statHardItem.classList.remove('hard-has-words');
   }
 
   if (statSelectedItem) {
@@ -3215,87 +2857,6 @@ function renderCards() {
       statSelectedItem.classList.remove('hidden');
     } else {
       statSelectedItem.classList.add('hidden');
-    }
-  }
-
-  // Display count of all words across all categories in Ultimate's Main and Dumps
-  const statMainItem = document.getElementById('stat-ultimate-main-item');
-  const statMainWords = document.getElementById('stat-ultimate-main-words');
-  const statDumpsItem = document.getElementById('stat-ultimate-dumps-item');
-  const statDumpsWords = document.getElementById('stat-ultimate-dumps-words');
-  const statLeftItem = document.getElementById('stat-ultimate-left-item');
-  const statLeftWords = document.getElementById('stat-ultimate-left-words');
-
-  if (statMainItem || statDumpsItem || statLeftItem) {
-    if (isUltimateMode()) {
-      let ultMainCount = 0;
-      let ultDumpsCount = 0;
-      const uDb = currentUltimateWordsDb || {};
-      for (const k in uDb) {
-        if (k === "Search Results" || k === "Search Results - Hard" || k === "Show All Words" || k === "Same Meaning" || k === "Same Romaji" || k === "Similar Words" || k === "Multi-Category View") continue;
-        const baseK = k.endsWith(" - Hard") ? k.replace(" - Hard", "") : k;
-        const partition = getUltimateCategoryPartition(baseK);
-        const count = (uDb[k] ? uDb[k].length : 0);
-        if (partition === 'Main') {
-          ultMainCount += count;
-        } else {
-          ultDumpsCount += count;
-        }
-      }
-      if (statMainWords) statMainWords.textContent = ultMainCount;
-      if (statMainItem) statMainItem.classList.remove('hidden');
-      if (statDumpsWords) statDumpsWords.textContent = ultDumpsCount;
-      if (statDumpsItem) statDumpsItem.classList.remove('hidden');
-
-      // Left Count and Remaining Words: (left count)/(main Total - (left count))
-      const reservedViews = ["Search Results", "Search Results - Hard", "Show All Words", "Same Meaning", "Same Romaji", "Similar Words", "Multi-Category View"];
-      const curCat = currentSettings.currentLesson;
-      if (statLeftItem && statLeftWords && curCat && !reservedViews.includes(curCat) && !curCat.startsWith("Search Results")) {
-        const curPart = getUltimateCategoryPartition(curCat);
-        const totalPartitionWords = (curPart === 'Dumps') ? ultDumpsCount : ultMainCount;
-        const orderedCats = getOrderedCategoriesForUltimatePartition(curPart);
-        let curIdx = orderedCats.indexOf(curCat);
-        if (curIdx === -1) {
-          curIdx = orderedCats.findIndex(c => cleanCategoryNameForUI(c) === cleanCategoryNameForUI(curCat));
-        }
-
-        if (curIdx >= 0) {
-          let leftCount = 0;
-          for (let i = 0; i < curIdx; i++) {
-            const catName = orderedCats[i];
-            const normalWords = (uDb[catName] && Array.isArray(uDb[catName])) ? uDb[catName].length : 0;
-            const hardWords = (uDb[catName + " - Hard"] && Array.isArray(uDb[catName + " - Hard"])) ? uDb[catName + " - Hard"].length : 0;
-            leftCount += normalWords + hardWords;
-          }
-          const remCount = Math.max(0, totalPartitionWords - leftCount);
-          statLeftWords.textContent = leftCount + '/' + remCount;
-          statLeftItem.classList.remove('hidden');
-        } else {
-          statLeftItem.classList.add('hidden');
-        }
-      } else if (statLeftItem) {
-        statLeftItem.classList.add('hidden');
-      }
-    } else {
-      if (statMainItem) statMainItem.classList.add('hidden');
-      if (statDumpsItem) statDumpsItem.classList.add('hidden');
-      if (statLeftItem) statLeftItem.classList.add('hidden');
-    }
-  }
-
-  // Update partition button (Move to Dumps / Move to Main)
-  const btnPartition = document.getElementById('btn-partition-category');
-  const btnPartitionText = document.getElementById('btn-partition-category-text');
-  if (btnPartition) {
-    if (isUltimateMode()) {
-      btnPartition.classList.remove('hidden');
-      const curPart = getUltimateCategoryPartition(currentSettings.currentLesson);
-      if (btnPartitionText) {
-        btnPartitionText.textContent = (curPart === 'Main') ? 'To Dump' : 'To Main';
-      }
-      btnPartition.title = (curPart === 'Main') ? 'Move Category to Dumps' : 'Move Category to Main';
-    } else {
-      btnPartition.classList.add('hidden');
     }
   }
 
@@ -3307,11 +2868,12 @@ function renderCards() {
   const isSameMeaning = (lessonKey === 'Same Meaning');
   const isSameRomaji = (lessonKey === 'Same Romaji');
 
-  // Toggle controls display
+  // Toggle controls display (hide Normal/Hard in Original Order since Original Order is a single list)
   const toggleGroup = document.querySelector('.toggle-group');
   const managementPanel = document.querySelector('.management-panel');
-  if (toggleGroup) toggleGroup.style.display = (isShowAll || isSimilar || isSameMeaning || isSameRomaji || isMultiCat) ? 'none' : 'flex';
+  if (toggleGroup) toggleGroup.style.display = (origModeActive || isShowAll || isSimilar || isSameMeaning || isSameRomaji || isMultiCat) ? 'none' : 'flex';
   if (managementPanel) managementPanel.style.display = (isShowAll || isSimilar || isSameMeaning || isSameRomaji) ? 'none' : 'flex';
+  updateOrderModeButtonsUI();
   updateQuickLgeButtons();
 
   if (isSimilar) {
@@ -3709,10 +3271,13 @@ function addTagsToSelectedWords() {
   const tagsToAdd = tagInput.split(',').map(t => t.trim()).filter(t => t.length > 0);
   if (tagsToAdd.length === 0) return;
 
-  const db = getActiveDb();
+  const targetList = isInOriginalOrder() ? currentOriginalWordsDb : getActiveDb();
+  const curCatOnly = isInOriginalOrder() ? currentSettings.currentLesson : null;
+
   selectedWords.forEach(targetWord => {
-    for (const key in db) {
-      const list = db[key] || [];
+    for (const key in targetList) {
+      if (curCatOnly && key !== curCatOnly) continue;
+      const list = targetList[key] || [];
       list.forEach(w => {
         if (w.japanese === targetWord.japanese && w.english === targetWord.english) {
           if (!Array.isArray(w.tags)) w.tags = [];
@@ -3957,6 +3522,7 @@ function navigateFocus(direction) {
 
 // Move selected items to Hard list
 function moveSelectedToHard() {
+  if (isInOriginalOrder()) return;
   const selectedIdxs = [...currentSettings.selectedWordIndices].sort((a, b) => a - b);
   if (selectedIdxs.length === 0 || currentSettings.isHard) return;
 
@@ -3967,9 +3533,7 @@ function moveSelectedToHard() {
   const itemsToMove = selectedIdxs.map(idx => (db[currentKey] || [])[idx]).filter(Boolean);
   
   // Custom categories: copy instead of move
-  const isCustomCategory = currentSettings.customCategories.includes(currentSettings.currentLesson);
-  const isListeningGroup = (currentSettings.activeDbGroup || "").includes("Listening");
-  const shouldCopy = isCustomCategory || isListeningGroup;
+  const shouldCopy = currentSettings.customCategories.includes(currentSettings.currentLesson);
 
   if (!shouldCopy) {
     db[currentKey] = (db[currentKey] || []).filter((_, idx) => !selectedIdxs.includes(idx));
@@ -3994,6 +3558,7 @@ function moveSelectedToHard() {
 
 // Move selected items to Normal list
 function moveSelectedToNormal() {
+  if (isInOriginalOrder()) return;
   const selectedIdxs = [...currentSettings.selectedWordIndices].sort((a, b) => a - b);
   if (selectedIdxs.length === 0 || !currentSettings.isHard) return;
 
@@ -4003,9 +3568,7 @@ function moveSelectedToNormal() {
 
   const itemsToMove = selectedIdxs.map(idx => (db[currentKey] || [])[idx]).filter(Boolean);
   
-  const isCustomCategory = currentSettings.customCategories.includes(currentSettings.currentLesson);
-  const isListeningGroup = (currentSettings.activeDbGroup || "").includes("Listening");
-  const shouldCopy = isCustomCategory || isListeningGroup;
+  const shouldCopy = currentSettings.customCategories.includes(currentSettings.currentLesson);
 
   if (!shouldCopy) {
     db[currentKey] = (db[currentKey] || []).filter((_, idx) => !selectedIdxs.includes(idx));
@@ -4030,8 +3593,9 @@ function moveSelectedToNormal() {
 
 // Move selected items UP in position (left)
 function moveSelectedUp() {
-  const currentKey = getActiveLessonKey();
-  const db = getActiveDb();
+  const inOrig = isInOriginalOrder();
+  const currentKey = inOrig ? currentSettings.currentLesson : getActiveLessonKey();
+  const db = inOrig ? currentOriginalWordsDb : getActiveDb();
   const list = db[currentKey];
   if (!list || list.length === 0) return;
 
@@ -4069,8 +3633,9 @@ function moveSelectedUp() {
 
 // Move selected items DOWN in position (right)
 function moveSelectedDown() {
-  const currentKey = getActiveLessonKey();
-  const db = getActiveDb();
+  const inOrig = isInOriginalOrder();
+  const currentKey = inOrig ? currentSettings.currentLesson : getActiveLessonKey();
+  const db = inOrig ? currentOriginalWordsDb : getActiveDb();
   const list = db[currentKey];
   if (!list || list.length === 0) return;
 
@@ -4111,8 +3676,9 @@ function moveSelectedDown() {
 
 // Delete selected items
 function deleteSelected() {
-  const currentKey = getActiveLessonKey();
-  const db = getActiveDb();
+  const inOrig = isInOriginalOrder();
+  const currentKey = inOrig ? currentSettings.currentLesson : getActiveLessonKey();
+  const db = inOrig ? currentOriginalWordsDb : getActiveDb();
   const list = db[currentKey];
   if (!list) return;
 
@@ -4142,11 +3708,11 @@ function isMultiCategoryImportText(text) {
   const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
   if (lines.length === 0) return false;
   const firstLine = lines[0];
-  return /^(Extra|Lesson|Genki|Genji|Grammer|Grammar|Grm)\s+(\d+)$/i.test(firstLine);
+  return /^(Extra|Lesson|Genki|Genji)\s+(\d+)$/i.test(firstLine);
 }
 
 function normalizeCategoryHeader(headerLine) {
-  const m = headerLine.trim().match(/^(Extra|Lesson|Genki|Genji|Grammer|Grammar|Grm)\s+(\d+)$/i);
+  const m = headerLine.trim().match(/^(Extra|Lesson|Genki|Genji)\s+(\d+)$/i);
   if (!m) return null;
   let prefix = m[1];
   const num = parseInt(m[2], 10);
@@ -4154,7 +3720,6 @@ function normalizeCategoryHeader(headerLine) {
   if (/^extra$/i.test(prefix)) prefix = "Extra";
   else if (/^lesson$/i.test(prefix)) prefix = "Lesson";
   else if (/^(genki|genji)$/i.test(prefix)) prefix = "Genki";
-  else if (/^(grammer|grammar|grm)$/i.test(prefix)) prefix = "Grm";
   
   return `${prefix} ${String(num).padStart(2, '0')}`;
 }
@@ -4217,22 +3782,24 @@ function triggerImport() {
     return;
   }
 
-  // Check if first non-empty line matches multi-category format {Extra/Lesson/Genki/Grammer} {number}
+  // Check if first non-empty line matches multi-category format {Extra/Lesson/Genki} {number}
+  const inOrig = isInOriginalOrder();
   if (isMultiCategoryImportText(text)) {
     const sections = parseMultiCategoryImport(text);
     let totalWords = 0;
     const updatedCategories = [];
 
-    const db = getActiveDb();
     sections.forEach(sec => {
       const catKey = sec.category;
-      if (!db[catKey]) {
-        db[catKey] = [];
+      if (inOrig) {
+        if (!currentOriginalWordsDb[catKey]) currentOriginalWordsDb[catKey] = [];
+        currentOriginalWordsDb[catKey] = currentOriginalWordsDb[catKey].concat(sec.words);
+      } else {
+        const db = getActiveDb();
+        if (!db[catKey]) db[catKey] = [];
+        if (!db[catKey + " - Hard"]) db[catKey + " - Hard"] = [];
+        db[catKey] = db[catKey].concat(sec.words);
       }
-      if (!db[catKey + " - Hard"]) {
-        db[catKey + " - Hard"] = [];
-      }
-      db[catKey] = db[catKey].concat(sec.words);
       totalWords += sec.words.length;
       if (!updatedCategories.includes(catKey)) {
         updatedCategories.push(catKey);
@@ -4250,9 +3817,9 @@ function triggerImport() {
     textarea.value = "";
     
     if (updatedCategories.length === 1) {
-      showToast(`Successfully imported ${totalWords} word(s) into ${cleanCategoryNameForUI(updatedCategories[0])}.`, 'success');
+      showToast(`Successfully imported ${totalWords} word(s) into ${cleanCategoryNameForUI(updatedCategories[0])} (${inOrig ? 'Original Order' : 'Custom Order'}).`, 'success');
     } else {
-      showToast(`Successfully imported ${totalWords} word(s) across ${updatedCategories.length} categories.`, 'success');
+      showToast(`Successfully imported ${totalWords} word(s) across ${updatedCategories.length} categories (${inOrig ? 'Original Order' : 'Custom Order'}).`, 'success');
     }
     return;
   }
@@ -4264,18 +3831,22 @@ function triggerImport() {
     return;
   }
 
-  const currentKey = getActiveLessonKey();
-  const db = getActiveDb();
-  if (!db[currentKey]) {
-    db[currentKey] = [];
+  if (inOrig) {
+    const baseKey = currentSettings.currentLesson;
+    if (!currentOriginalWordsDb[baseKey]) currentOriginalWordsDb[baseKey] = [];
+    currentOriginalWordsDb[baseKey] = currentOriginalWordsDb[baseKey].concat(parsed);
+  } else {
+    const currentKey = getActiveLessonKey();
+    const db = getActiveDb();
+    if (!db[currentKey]) db[currentKey] = [];
+    db[currentKey] = db[currentKey].concat(parsed);
   }
-  db[currentKey] = db[currentKey].concat(parsed);
 
   saveWords();
   renderCards();
   closeActiveModal();
   textarea.value = "";
-  showToast(`Successfully imported ${parsed.length} word(s).`, 'success');
+  showToast(`Successfully imported ${parsed.length} word(s) to ${inOrig ? 'Original Order' : 'Custom Order'}.`, 'success');
 }
 
 // ==========================================================================
@@ -4845,68 +4416,87 @@ function incrementWordFlag(word) {
 
 // Reset storage cache and reload settings
 function resetCache() {
-  if (isOnlyN4AndN5Mode()) {
-    if (confirm("Warning: This will reset the Only N4 and N5 cache and restore its defaults. Reset Only N4 and N5 cache?")) {
-      localStorage.removeItem('only_n4_n5_words');
-      localStorage.removeItem('only_n4_n5_app_settings');
-      window.location.reload();
-    }
-    return;
-  }
-  if (isUltimateMode()) {
-    if (confirm("Warning: This will reset the Ultimate cache and restore its defaults. Reset Ultimate cache?")) {
-      localStorage.removeItem('ultimate_words');
-      localStorage.removeItem('ultimate_app_settings');
-      localStorage.removeItem('ultimate_category_partitions');
-      window.location.reload();
-    }
-    return;
-  }
   if (confirm("Warning: This will clear all local overrides and flag records. Reset local storage cache?")) {
     localStorage.removeItem('n5_words');
+    DB_CONFIGS.forEach(cfg => {
+      localStorage.removeItem(cfg.storageKey);
+      if (cfg.origStorageKey) localStorage.removeItem(cfg.origStorageKey);
+    });
     localStorage.removeItem('n5_app_settings');
+    localStorage.removeItem('n5_show_kanji_info');
+    localStorage.removeItem('n5_special_mode');
+    localStorage.removeItem('category_custom_orders');
     window.location.reload();
   }
 }
 
-// Export the complete data package for words.js / Ultimate.js / OnlyN4AndN5.js clipboard replacement
+// Export ONLY the active database vocabulary data package (Custom + Original Order for N5..N1, Custom only for Others)
 function copySettingsToClipboard() {
   stopSpeech();
-  
-  let clipContent = "";
-  if (isOnlyN4AndN5Mode()) {
-    clipContent = "const allOnlyN4AndN5Words = {};\n\n";
-    for (const key in currentOnlyN4AndN5WordsDb) {
-      if (key === 'Search Results' || key === 'Search Results - Hard') continue;
-      clipContent += `allOnlyN4AndN5Words["${key}"] = \`${serializeWords(currentOnlyN4AndN5WordsDb[key])}\`;\n\n`;
+
+  const activeDbId = getActiveDatabaseId();
+  const cfg = DB_CONFIGS.find(c => c.id === activeDbId) || DB_CONFIGS[0];
+
+  let clipContent = `const ${cfg.varName} = {};\n\n`;
+  for (const key in currentWordsDb) {
+    if (key === 'Search Results' || key === 'Search Results - Hard' ||
+        key === 'Show All Words' || key === 'Same Meaning' ||
+        key === 'Same Romaji' || key === 'Similar Words') {
+      continue;
     }
-    clipContent += "const appOnlyN4AndN5Settings = " + JSON.stringify(currentSettings, null, 2) + ";\n";
-  } else if (isUltimateMode()) {
-    clipContent = "const allUltimateWords = {};\n\n";
-    for (const key in currentUltimateWordsDb) {
-      if (key === 'Search Results' || key === 'Search Results - Hard') continue;
-      clipContent += `allUltimateWords["${key}"] = \`${serializeWords(currentUltimateWordsDb[key])}\`;\n\n`;
+    if (getDatabaseForCategory(key) !== cfg.id) continue;
+    clipContent += `${cfg.varName}["${key}"] = \`${serializeWords(currentWordsDb[key])}\`;\n\n`;
+  }
+
+  if (cfg.origVarName) {
+    clipContent += `const ${cfg.origVarName} = {};\n\n`;
+    const emittedOrig = new Set();
+    for (const key in currentOriginalWordsDb) {
+      if (key === 'Search Results' || key === 'Search Results - Hard' ||
+          key === 'Show All Words' || key === 'Same Meaning' ||
+          key === 'Same Romaji' || key === 'Similar Words' || key.endsWith(' - Hard')) {
+        continue;
+      }
+      if (getDatabaseForCategory(key) !== cfg.id) continue;
+      emittedOrig.add(key);
+      clipContent += `${cfg.origVarName}["${key}"] = \`${serializeWords(currentOriginalWordsDb[key])}\`;\n\n`;
     }
-    clipContent += "const appUltimateSettings = " + JSON.stringify(currentSettings, null, 2) + ";\n";
-  } else {
-    clipContent = "const allWords = {};\n\n";
     for (const key in currentWordsDb) {
-      if (key === 'Search Results' || key === 'Search Results - Hard') continue;
-      if (SPECIAL_VERB_CATEGORY_SET.has(key)) continue;
-      if (key.endsWith(' - Hard') && SPECIAL_VERB_CATEGORY_SET.has(key.replace(/ - Hard$/, '')) && (!currentWordsDb[key] || currentWordsDb[key].length === 0)) continue;
-      clipContent += `allWords["${key}"] = \`${serializeWords(currentWordsDb[key])}\`;\n\n`;
+      if (key.endsWith(' - Hard') || key === 'Search Results' ||
+          key === 'Show All Words' || key === 'Same Meaning' ||
+          key === 'Same Romaji' || key === 'Similar Words') {
+        continue;
+      }
+      if (getDatabaseForCategory(key) !== cfg.id || emittedOrig.has(key)) continue;
+      emittedOrig.add(key);
+      clipContent += `${cfg.origVarName}["${key}"] = \`${serializeWords(currentOriginalWordsDb[key] || [])}\`;\n\n`;
     }
-    clipContent += "const appSettings = " + JSON.stringify(currentSettings, null, 2) + ";\n";
   }
 
   // Write copy
   navigator.clipboard.writeText(clipContent)
     .then(() => {
-      showToast("Configuration copied to clipboard successfully!", "success");
+      showToast(`${cfg.id} configuration (${cfg.fileName}) copied to clipboard!`, "success");
     })
     .catch(err => {
       console.error("Failed to copy clipboard data:", err);
-      showToast("Error writing configuration copy to clipboard.", "danger");
+      showToast(`Error writing ${cfg.id} configuration copy to clipboard.`, "danger");
+    });
+}
+
+// Export ONLY main application settings (settings.js)
+function copyMainConfigToClipboard() {
+  stopSpeech();
+
+  const clipContent = "const appSettings = " + JSON.stringify(currentSettings, null, 2) + ";\n";
+
+  navigator.clipboard.writeText(clipContent)
+    .then(() => {
+      showToast("Main configuration (settings.js) copied to clipboard!", "success");
+    })
+    .catch(err => {
+      console.error("Failed to copy main configuration:", err);
+      showToast("Error writing main configuration copy to clipboard.", "danger");
     });
 }
 
@@ -5005,54 +4595,24 @@ function updateGroupDropdownOptionsVisibility() {
   if (!selectLevel || !selectGroup) return;
 
   const level = selectLevel.value;
-  const isUltLevel = (level === "Ultimate");
-  const isOnlyN4N5Level = (level === "Only N4 and N5");
+  const isOthersDb = (level === "Others");
+  const groupContainer = selectGroup.closest ? selectGroup.closest('.quiz-option-group') : null;
 
-  const optMain = document.getElementById('opt-db-group-main');
-  const optDump = document.getElementById('opt-db-group-dump');
-  const optOnlyN4N5 = document.getElementById('opt-db-group-only-n4-n5');
+  if (groupContainer) {
+    groupContainer.style.display = isOthersDb ? "none" : "block";
+  }
+
   const standardOptIds = [
-    'opt-db-group-lessons', 'opt-db-group-others', 'opt-db-group-grammer',
-    'opt-db-group-grammer-others', 'opt-db-group-extra', 'opt-db-group-listening',
-    'opt-db-group-dumps', 'opt-db-group-genki', 'opt-db-group-kanji', 'opt-db-group-ultimate',
-    'opt-db-group-only-n4-n5'
+    'opt-db-group-lessons',
+    'opt-db-group-extra', 'opt-db-group-genki'
   ];
 
-  if (isOnlyN4N5Level) {
-    if (optMain) optMain.classList.add('hidden');
-    if (optDump) optDump.classList.add('hidden');
-    standardOptIds.forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.classList.add('hidden');
-    });
-    if (optOnlyN4N5) {
-      optOnlyN4N5.classList.remove('hidden');
-      optOnlyN4N5.style.display = "";
-    }
-    selectGroup.value = "Only N4 and N5";
-  } else if (isUltLevel) {
-    if (optOnlyN4N5) optOnlyN4N5.style.display = "";
-    if (optMain) optMain.classList.remove('hidden');
-    if (optDump) optDump.classList.remove('hidden');
-    standardOptIds.forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.classList.add('hidden');
-    });
-    if (selectGroup.value !== "Main" && selectGroup.value !== "Dump") {
-      selectGroup.value = "Main";
-    }
-  } else {
-    if (optOnlyN4N5) optOnlyN4N5.style.display = "";
-    if (optMain) optMain.classList.add('hidden');
-    if (optDump) optDump.classList.add('hidden');
-    standardOptIds.forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.classList.remove('hidden');
-    });
-    if (selectGroup.value === "Main" || selectGroup.value === "Dump" || selectGroup.value === "Only N4 and N5") {
-      selectGroup.value = "Lessons";
-    }
+  standardOptIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('hidden');
+  });
 
+  if (!isOthersDb) {
     const genkiOpt = document.getElementById('opt-db-group-genki');
     if (genkiOpt) {
       if (level === "N5" || level === "N4") {
@@ -5076,26 +4636,9 @@ function syncSettingsDropdownsFromActiveGroup() {
   const levelGroup = selectLevel.closest ? selectLevel.closest('.quiz-option-group') : null;
   if (levelGroup) levelGroup.style.display = "block";
 
-  if (active === "Only N4 and N5") {
-    selectLevel.value = "Only N4 and N5";
+  if (active === "Others" || active.endsWith("Others")) {
+    selectLevel.value = "Others";
     updateGroupDropdownOptionsVisibility();
-    selectGroup.value = "Only N4 and N5";
-  } else if (active.startsWith("Ultimate")) {
-    selectLevel.value = "Ultimate";
-    updateGroupDropdownOptionsVisibility();
-    if (active.includes("Dump")) {
-      selectGroup.value = "Dump";
-    } else {
-      selectGroup.value = "Main";
-    }
-  } else if (active === "Kanji") {
-    selectLevel.value = "N5";
-    updateGroupDropdownOptionsVisibility();
-    selectGroup.value = "Kanji";
-  } else if (active === "Others" || (active.endsWith("Others") && !active.includes("Grammer"))) {
-    selectLevel.value = "N5";
-    updateGroupDropdownOptionsVisibility();
-    selectGroup.value = "Others";
   } else {
     const parts = active.split(" ");
     const level = parts[0];
@@ -5111,30 +4654,12 @@ function syncActiveGroupFromSettingsDropdowns(changedSource) {
   const selectGroup = document.getElementById('select-db-group');
   if (!selectLevel || !selectGroup) return;
 
-  if (changedSource === 'group' && selectGroup.value === "Only N4 and N5") {
-    selectLevel.value = "Only N4 and N5";
-  } else if (changedSource === 'group' && selectGroup.value === "Ultimate") {
-    selectLevel.value = "Ultimate";
-  }
-
   updateGroupDropdownOptionsVisibility();
 
   const level = selectLevel.value;
   const group = selectGroup.value;
 
-  if (level === "Only N4 and N5" || group === "Only N4 and N5") {
-    currentSettings.activeDbGroup = "Only N4 and N5";
-  } else if (level === "Ultimate") {
-    if (group === "Dump" || group === "Dumps") {
-      currentSettings.activeDbGroup = "Ultimate Dumps";
-    } else {
-      currentSettings.activeDbGroup = "Ultimate Main";
-    }
-  } else if (group === "Ultimate") {
-    currentSettings.activeDbGroup = "Ultimate Main";
-  } else if (group === "Kanji") {
-    currentSettings.activeDbGroup = "Kanji";
-  } else if (group === "Others") {
+  if (level === "Others") {
     currentSettings.activeDbGroup = "Others";
   } else {
     currentSettings.activeDbGroup = `${level} ${group}`;
@@ -5163,14 +4688,13 @@ function openModal(modalId) {
     if (chkSpecialMode) {
       chkSpecialMode.checked = Boolean(currentSettings.specialMode);
     }
-    const chkSpecialVerbsN4 = document.getElementById('chk-special-verbs-n4');
-    if (chkSpecialVerbsN4) {
-      chkSpecialVerbsN4.checked = Boolean(currentSettings.specialVerbsN4Enabled);
-    }
+    const selectLevel = document.getElementById('select-db-level');
     const selectGroup = document.getElementById('select-db-group');
-    if (selectGroup) {
+    const isOthersDb = (currentSettings.activeDbGroup === "Others" || (currentSettings.activeDbGroup || "").endsWith("Others"));
+    const focusTarget = isOthersDb ? selectLevel : (selectGroup || selectLevel);
+    if (focusTarget) {
       setTimeout(() => {
-        selectGroup.focus();
+        focusTarget.focus();
       }, 100);
     }
   }
@@ -5306,25 +4830,25 @@ function navigateLessonCategory(direction) {
     currentSettings.multiCategoryConfig.active = false;
   }
   currentSettings.currentLesson = targetCategory;
+  syncOrderModeForCategoryNavigation(targetCategory, null);
   currentSettings.focusedWordIndex = -1;
   currentSettings.selectedWordIndices = [];
   selectLesson.value = targetCategory;
   
   saveSettings();
   renderCards();
-  showToast(`Category: ${targetCategory}`, 'info');
+  showToast(`Category: ${cleanCategoryNameForUI(targetCategory)}`, 'info');
 }
 
 function updateQuickLgeButtons() {
   const container = document.getElementById('quick-lge-group');
   const btnL = document.getElementById('btn-quick-lesson');
-  const btnG = document.getElementById('btn-quick-grammer');
   const btnE = document.getElementById('btn-quick-extra');
   
-  if (!container || !btnL || !btnG || !btnE) return;
+  if (!container || !btnL || !btnE) return;
 
   const currentLesson = currentSettings.currentLesson || "";
-  const m = currentLesson.match(/^(Lesson|Grm|Grammer|Grammar|Extra|Genki|Listening|Sentence)\s+(\d+)/i);
+  const m = currentLesson.match(/^(Lesson|Extra|Genki)\s+(\d+)/i);
   
   if (!m) {
     container.style.display = "none";
@@ -5336,30 +4860,22 @@ function updateQuickLgeButtons() {
   
   if (type === 'lesson') {
     btnL.style.display = 'none';
-    btnG.style.display = 'inline-flex';
-    btnE.style.display = 'inline-flex';
-  } else if (type === 'grm' || type === 'grammer' || type === 'grammar') {
-    btnL.style.display = 'inline-flex';
-    btnG.style.display = 'none';
     btnE.style.display = 'inline-flex';
   } else if (type === 'extra') {
     btnL.style.display = 'inline-flex';
-    btnG.style.display = 'inline-flex';
     btnE.style.display = 'none';
   } else {
     btnL.style.display = 'inline-flex';
-    btnG.style.display = 'inline-flex';
     btnE.style.display = 'inline-flex';
   }
 }
 
 function hasLessonForCategory(categoryName) {
-  if (isUltimateMode() || isOnlyN4AndN5Mode()) return false;
   let cat = categoryName || currentSettings.currentLesson || "";
   if (cat.endsWith(" - Hard")) {
     cat = cat.replace(" - Hard", "");
   }
-  const m = cat.match(/^(Lesson|Grm|Grammer|Grammar|Extra|Genki|Listening|Sentence)\s+(\d+)/i);
+  const m = cat.match(/^(Lesson|Extra|Genki)\s+(\d+)/i);
   if (!m) return false;
   
   const prefix = m[1].toLowerCase();
@@ -5387,7 +4903,7 @@ function hasLessonForCategory(categoryName) {
 
 function switchCategoryType(targetType) {
   const currentLesson = currentSettings.currentLesson || "";
-  const m = currentLesson.match(/^(Lesson|Grm|Grammer|Grammar|Extra|Genki|Listening|Sentence)\s+(\d+)/i);
+  const m = currentLesson.match(/^(Lesson|Extra|Genki)\s+(\d+)/i);
   if (!m) {
     if (targetType === 'L') {
       copySelectedWordsRomajiEnglishToClipboard();
@@ -5403,8 +4919,6 @@ function switchCategoryType(targetType) {
   let targetCategory = "";
   if (targetType === 'L') {
     targetCategory = `Lesson ${formattedNum}`;
-  } else if (targetType === 'G') {
-    targetCategory = `Grm ${formattedNum}`;
   } else if (targetType === 'E') {
     targetCategory = `Extra ${formattedNum}`;
   }
@@ -5423,43 +4937,18 @@ function switchCategoryType(targetType) {
 function navigateActiveGroup(direction) {
   const groups = [
     "N5 Lessons",
-    "N5 Grammer",
-    "N5 Grammer Others",
     "N5 Extra",
-    "N5 Sentences",
-    "N5 Listening",
-    "N5 Dumps",
     "N5 Genki",
     "N4 Lessons",
-    "N4 Grammer",
-    "N4 Grammer Others",
     "N4 Extra",
-    "N4 Sentences",
-    "N4 Listening",
-    "N4 Dumps",
     "N4 Genki",
     "N3 Lessons",
-    "N3 Grammer",
-    "N3 Grammer Others",
     "N3 Extra",
-    "N3 Listening",
-    "N3 Dumps",
     "N2 Lessons",
-    "N2 Grammer",
-    "N2 Grammer Others",
     "N2 Extra",
-    "N2 Listening",
-    "N2 Dumps",
     "N1 Lessons",
-    "N1 Grammer",
-    "N1 Grammer Others",
     "N1 Extra",
-    "N1 Listening",
-    "N1 Dumps",
-    "Kanji",
-    "Others",
-    "Ultimate",
-    "Only N4 and N5"
+    "Others"
   ];
   
   const currentGroup = currentSettings.activeDbGroup || "N5 Lessons";
@@ -5486,6 +4975,7 @@ function navigateActiveGroup(direction) {
     if (!currentSettings.lastGroupCategories) currentSettings.lastGroupCategories = {};
     currentSettings.lastGroupCategories[targetGroup] = currentSettings.currentLesson;
   }
+  syncOrderModeForCategoryNavigation(currentSettings.currentLesson, null);
   
   syncSettingsDropdownsFromActiveGroup();
   
@@ -5663,6 +5153,10 @@ function setQuizOrder(order) {
 }
 
 function toggleQuizHardMode() {
+  if (isInOriginalOrder()) {
+    showToast("Original Order has a single list (no Normal/Hard toggle).", "info");
+    return;
+  }
   currentSettings.isHard = !currentSettings.isHard;
   
   const normalRadio = document.getElementById('mode-normal');
@@ -5724,8 +5218,6 @@ function populateLessonsDropdown() {
   const group = currentSettings.activeDbGroup || "N5 Lessons";
   
   const lessonsList = [];
-  const kanjiList = [];
-  const grammerList = [];
   const othersList = [];
   
   const addStandard = (list, prefix, start, end) => {
@@ -5750,62 +5242,18 @@ function populateLessonsDropdown() {
     }
   };
 
-  if (isOnlyN4AndN5Mode()) {
-    const allKeys = Object.keys(currentOnlyN4AndN5WordsDb).filter(k =>
-      !k.endsWith(" - Hard") &&
-      k !== "Search Results" &&
-      k !== "Show All Words" &&
-      k !== "Same Meaning" &&
-      k !== "Same Romaji" &&
-      k !== "Similar Words" &&
-      k !== "Multi-Category View"
-    );
-    allKeys.forEach(k => {
-      lessonsList.push(k);
-    });
-  } else if (isUltimateMode()) {
-    const activePartition = (group === "Ultimate Dumps" || group === "Ultimate Dump") ? "Dumps" : "Main";
-    const allKeys = Object.keys(currentUltimateWordsDb).filter(k => 
-      !k.endsWith(" - Hard") && 
-      k !== "Search Results" && 
-      k !== "Show All Words" && 
-      k !== "Same Meaning" && 
-      k !== "Same Romaji" && 
-      k !== "Similar Words" &&
-      getUltimateCategoryPartition(k) === activePartition
-    );
-    allKeys.forEach(k => {
-      lessonsList.push(k);
-    });
-  }
-  else if (group === "N5 Lessons") addStandard(lessonsList, "Lesson", 1, 25);
+  if (group === "N5 Lessons") addStandard(lessonsList, "Lesson", 1, 25);
   else if (group === "N4 Lessons") addStandard(lessonsList, "Lesson", 26, 50);
   else if (group === "N3 Lessons") addStandard(lessonsList, "Lesson", 51, 75);
   else if (group === "N2 Lessons") addStandard(lessonsList, "Lesson", 76, 100);
   else if (group === "N1 Lessons") addStandard(lessonsList, "Lesson", 101, 125);
-  
-  else if (group === "N5 Grammer") addStandard(grammerList, "Grm", 1, 25);
-  else if (group === "N4 Grammer") addStandard(grammerList, "Grm", 26, 50);
-  else if (group === "N3 Grammer") addStandard(grammerList, "Grm", 51, 75);
-  else if (group === "N2 Grammer") addStandard(grammerList, "Grm", 76, 100);
-  else if (group === "N1 Grammer") addStandard(grammerList, "Grm", 101, 125);
-  
-  else if (group === "N5 Grammer Others") addCustom(othersList, " G5");
-  else if (group === "N4 Grammer Others") addCustom(othersList, " G4");
-  else if (group === "N3 Grammer Others") addCustom(othersList, " G3");
-  else if (group === "N2 Grammer Others") addCustom(othersList, " G2");
-  else if (group === "N1 Grammer Others") addCustom(othersList, " G1");
 
   else if (group === "N5 Extra") {
     addStandard(lessonsList, "Extra", 1, 25);
     addCustom(othersList, " E5");
-  } else if (group === "N5 Sentences") {
-    addStandard(lessonsList, "Sentence", 1, 25);
   } else if (group === "N4 Extra") {
     addStandard(lessonsList, "Extra", 26, 50);
     addCustom(othersList, " E4");
-  } else if (group === "N4 Sentences") {
-    addStandard(lessonsList, "Sentence", 26, 50);
   } else if (group === "N3 Extra") {
     addStandard(lessonsList, "Extra", 51, 75);
     addCustom(othersList, " E3");
@@ -5817,50 +5265,17 @@ function populateLessonsDropdown() {
     addCustom(othersList, " E1");
   }
 
-  else if (group === "N5 Listening") {
-    addStandard(lessonsList, "Listening", 1, 58);
-    addCustom(othersList, " L5");
-  } else if (group === "N4 Listening") {
-    addStandard(lessonsList, "Listening", 59, 116);
-    addCustom(othersList, " L4");
-  } else if (group === "N3 Listening") {
-    addStandard(lessonsList, "Listening", 117, 174);
-    addCustom(othersList, " L3");
-  } else if (group === "N2 Listening") {
-    addStandard(lessonsList, "Listening", 175, 232);
-    addCustom(othersList, " L2");
-  } else if (group === "N1 Listening") {
-    addStandard(lessonsList, "Listening", 233, 290);
-    addCustom(othersList, " L1");
-  }
-
-  else if (group === "N5 Dumps") addCustom(othersList, " D5");
-  else if (group === "N4 Dumps") addCustom(othersList, " D4");
-  else if (group === "N3 Dumps") addCustom(othersList, " D3");
-  else if (group === "N2 Dumps") addCustom(othersList, " D2");
-  else if (group === "N1 Dumps") addCustom(othersList, " D1");
-
   else if (group === "N5 Genki") addStandard(lessonsList, "Genki", 1, 12);
   else if (group === "N4 Genki") addStandard(lessonsList, "Genki", 13, 23);
-  else if (group === "Others" || (group.endsWith("Others") && !group.includes("Grammer"))) {
+  else if (group === "Others" || group.endsWith("Others")) {
     const isOtherCat = (k) => {
       const assignedGrp = getAssignedCustomGroup(k);
       if (assignedGrp && assignedGrp !== group) return false;
       return !k.endsWith(" - Hard") &&
-             !k.endsWith(" G5") && !k.endsWith(" G4") && !k.endsWith(" G3") && !k.endsWith(" G2") && !k.endsWith(" G1") &&
              !k.endsWith(" E5") && !k.endsWith(" E4") && !k.endsWith(" E3") && !k.endsWith(" E2") && !k.endsWith(" E1") &&
-             !k.endsWith(" L5") && !k.endsWith(" L4") && !k.endsWith(" L3") && !k.endsWith(" L2") && !k.endsWith(" L1") &&
-             !k.endsWith(" D5") && !k.endsWith(" D4") && !k.endsWith(" D3") && !k.endsWith(" D2") && !k.endsWith(" D1") &&
-             !k.match(/^Lesson\s+\d+/i) && 
-             !k.match(/^Kanji\s+\d+/i) && 
-             !k.match(/^Grm\s+\d+/i) && 
-             !k.match(/^Grammer\s+\d+/i) && 
-             !k.match(/^Extra\s+\d+/i) && 
-             !k.match(/^Sentence\s+\d+/i) && 
-             !k.match(/^Listening\s+\d+/i) && 
-             !k.match(/^Genki\s+\d+/i) && 
-             !k.match(/^N[1-5]\s+Kanji/i) &&
-             !SPECIAL_VERB_CATEGORY_SET.has(k) &&
+             !k.match(/^Lesson\s+\d+/i) &&
+             !k.match(/^Extra\s+\d+/i) &&
+             !k.match(/^Genki\s+\d+/i) &&
              k !== "Show All Words" && k !== "Same Meaning" && k !== "Same Romaji" && k !== "Similar Words";
     };
 
@@ -5879,69 +5294,34 @@ function populateLessonsDropdown() {
     }
   }
 
-  else if (group === "Kanji") {
-    const levels = ["N5", "N4", "N3", "N2", "N1"];
-    levels.forEach(lv => {
-      kanjiList.push(`${lv} Kanji`);
-      kanjiList.push(`${lv} Kanji New Vocab`);
-      kanjiList.push(`${lv} Kanji Hard`);
-    });
-  }
-
-  if (!isOnlyN4AndN5Mode() && !isUltimateMode()) {
-    getGroupCustomCategories(group).forEach(cat => {
-      if (!SPECIAL_VERB_CATEGORY_SET.has(cat) && !lessonsList.includes(cat) && !kanjiList.includes(cat) && !grammerList.includes(cat) && !othersList.includes(cat)) {
-        othersList.push(cat);
-      }
-    });
-  }
+  getGroupCustomCategories(group).forEach(cat => {
+    if (!lessonsList.includes(cat) && !othersList.includes(cat)) {
+      othersList.push(cat);
+    }
+  });
 
   // Sort lists
   lessonsList.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
-  if (group !== "Kanji" && !isUltimateMode() && !isOnlyN4AndN5Mode()) {
-    kanjiList.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
-  }
-  grammerList.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
   othersList.sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
 
-  let contentCategories = [...lessonsList, ...kanjiList, ...grammerList, ...othersList];
-
-  // Append Special Verbs categories at the end of the "Others" group
-  const activeSpCats = getActiveSpecialVerbCategoryNames();
-  const spVerbsList = [];
-  if (!isOnlyN4AndN5Mode() && !isUltimateMode() && (group === "Others" || (group.endsWith("Others") && !group.includes("Grammer")))) {
-    activeSpCats.forEach(cat => {
-      if (currentWordsDb[cat] && !contentCategories.includes(cat)) {
-        spVerbsList.push(cat);
-      }
-    });
-  }
+  let contentCategories = [...lessonsList, ...othersList];
 
   // Apply custom category order if saved for this group
   const groupOrderKey = getCategoryOrderGroupKey();
   const customOrder = currentSettings.customCategoryOrders && currentSettings.customCategoryOrders[groupOrderKey];
   if (customOrder && Array.isArray(customOrder) && customOrder.length > 0) {
-    contentCategories = contentCategories.filter(cat => !SPECIAL_VERB_CATEGORY_SET.has(cat) || activeSpCats.includes(cat));
-    contentCategories = [...contentCategories, ...spVerbsList];
     const orderMap = new Map();
     customOrder.forEach((cat, idx) => orderMap.set(cat, idx));
     contentCategories.sort((a, b) => {
       const idxA = orderMap.has(a) ? orderMap.get(a) : 999999;
       const idxB = orderMap.has(b) ? orderMap.get(b) : 999999;
       if (idxA !== idxB) return idxA - idxB;
-      const spIdxA = activeSpCats.indexOf(a);
-      const spIdxB = activeSpCats.indexOf(b);
-      if (spIdxA !== -1 && spIdxB !== -1) return spIdxA - spIdxB;
-      if (spIdxA !== -1) return 1;
-      if (spIdxB !== -1) return -1;
       return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
     });
-  } else {
-    contentCategories.push(...spVerbsList);
   }
 
   const specialList = [];
-  if (group === "Others" || isUltimateMode() || isOnlyN4AndN5Mode() || (group.endsWith("Others") && !group.includes("Grammer"))) {
+  if (group === "Others" || group.endsWith("Others")) {
     specialList.push("Show All Words", "Same Meaning", "Same Romaji");
   }
   const finalCategories = [...contentCategories, ...specialList];
@@ -5992,8 +5372,8 @@ function populateLessonsDropdown() {
 
 function createCustomCategory() {
   const group = currentSettings.activeDbGroup || "N5 Lessons";
-  if (group.endsWith("Lessons") || group.endsWith("Sentences") || group === "Kanji") {
-    showToast("Cannot create custom categories in Lessons, Sentences, or Kanji groups.", "danger");
+  if (group.endsWith("Lessons")) {
+    showToast("Cannot create custom categories in Lessons groups.", "danger");
     return;
   }
 
@@ -6005,31 +5385,23 @@ function createCustomCategory() {
     showToast("Category name cannot be empty.", "danger");
     return;
   }
+  if (trimmed.length > 50) {
+    trimmed = trimmed.slice(0, 50).trim();
+    showToast("Category name truncated to 50 characters.", "info");
+  }
   
   let suffix = "";
-  if (group === "Ultimate" || group === "Others" || (group.endsWith("Others") && !group.includes("Grammer"))) suffix = "";
-  else if (group === "N5 Grammer" || group === "N5 Grammer Others") suffix = " G5";
-  else if (group === "N4 Grammer" || group === "N4 Grammer Others") suffix = " G4";
-  else if (group === "N3 Grammer" || group === "N3 Grammer Others") suffix = " G3";
-  else if (group === "N2 Grammer" || group === "N2 Grammer Others") suffix = " G2";
-  else if (group === "N1 Grammer" || group === "N1 Grammer Others") suffix = " G1";
+  if (group === "Others" || group.endsWith("Others")) suffix = "";
   else if (group === "N5 Extra") suffix = " E5";
   else if (group === "N4 Extra") suffix = " E4";
   else if (group === "N3 Extra") suffix = " E3";
   else if (group === "N2 Extra") suffix = " E2";
   else if (group === "N1 Extra") suffix = " E1";
-  else if (group === "N5 Listening") suffix = " L5";
-  else if (group === "N4 Listening") suffix = " L4";
-  else if (group === "N3 Listening") suffix = " L3";
-  else if (group === "N2 Listening") suffix = " L2";
-  else if (group === "N1 Listening") suffix = " L1";
-  else if (group === "N5 Dumps") suffix = " D5";
-  else if (group === "N4 Dumps") suffix = " D4";
-  else if (group === "N3 Dumps") suffix = " D3";
-  else if (group === "N2 Dumps") suffix = " D2";
-  else if (group === "N1 Dumps") suffix = " D1";
   
   if (suffix && !trimmed.endsWith(suffix)) {
+    if (trimmed.length + suffix.length > 50) {
+      trimmed = trimmed.slice(0, 50 - suffix.length).trim();
+    }
     trimmed += suffix;
   }
   
@@ -6053,15 +5425,6 @@ function createCustomCategory() {
   saveSettings();
   saveWords();
   
-  // Switch group if needed
-  let activeGroup = currentSettings.activeDbGroup || "N5 Lessons";
-  if (activeGroup.endsWith(" Grammer")) {
-    const level = activeGroup.split(" ")[0];
-    const targetGroup = `${level} Grammer Others`;
-    currentSettings.activeDbGroup = targetGroup;
-    syncSettingsDropdownsFromActiveGroup();
-  }
-  
   populateLessonsDropdown();
   
   // Switch to new category
@@ -6084,10 +5447,14 @@ function renameCurrentCategory() {
     return;
   }
 
-  const newName = prompt(`Enter new name for category "${currentCat}":`, currentCat);
+  const newName = prompt(`Enter new name for category "${currentCat}" (max 50 chars):`, currentCat);
   if (newName === null) return;
-  const trimmed = newName.trim();
+  let trimmed = newName.trim();
   if (!trimmed || trimmed === currentCat) return;
+  if (trimmed.length > 50) {
+    trimmed = trimmed.slice(0, 50).trim();
+    showToast("Category name truncated to 50 characters.", "info");
+  }
 
   if (reserved.includes(trimmed)) {
     showToast("This category name is reserved.", "danger");
@@ -6139,6 +5506,11 @@ function renameCurrentCategory() {
   }
   Object.assign(db, rebuiltDb);
 
+  if (Object.prototype.hasOwnProperty.call(currentOriginalWordsDb, currentCat)) {
+    currentOriginalWordsDb[trimmed] = currentOriginalWordsDb[currentCat];
+    delete currentOriginalWordsDb[currentCat];
+  }
+
   // 3. Update customCategoryOrders across all groups in-place
   if (!currentSettings.customCategoryOrders) {
     currentSettings.customCategoryOrders = {};
@@ -6180,19 +5552,7 @@ function renameCurrentCategory() {
   }
   renameCustomCategoryInGroups(currentCat, trimmed);
 
-  // 6. Carry over Ultimate partition (Main / Dumps)
-  if (isUltimateMode()) {
-    const curPart = getUltimateCategoryPartition(currentCat);
-    setUltimateCategoryPartition(trimmed, curPart);
-    if (currentSettings.ultimateCategoryPartitions) {
-      delete currentSettings.ultimateCategoryPartitions[currentCat];
-      try {
-        localStorage.setItem('ultimate_category_partitions', JSON.stringify(currentSettings.ultimateCategoryPartitions));
-      } catch (e) {}
-    }
-  }
-
-  // 7. Update lastGroupCategories
+  // 6. Update lastGroupCategories
   if (!currentSettings.lastGroupCategories) currentSettings.lastGroupCategories = {};
   for (const g in currentSettings.lastGroupCategories) {
     if (currentSettings.lastGroupCategories[g] === currentCat) {
@@ -6265,6 +5625,7 @@ function deleteCurrentCategory() {
   const db = getActiveDb();
   delete db[currentCat];
   delete db[currentCat + " - Hard"];
+  delete currentOriginalWordsDb[currentCat];
 
   if (currentSettings.customCategories) {
     currentSettings.customCategories = currentSettings.customCategories.filter(c => c !== currentCat);
@@ -6279,13 +5640,6 @@ function deleteCurrentCategory() {
     }
     try {
       localStorage.setItem('category_custom_orders', JSON.stringify(currentSettings.customCategoryOrders));
-    } catch (e) {}
-  }
-
-  if (isUltimateMode() && currentSettings.ultimateCategoryPartitions) {
-    delete currentSettings.ultimateCategoryPartitions[currentCat];
-    try {
-      localStorage.setItem('ultimate_category_partitions', JSON.stringify(currentSettings.ultimateCategoryPartitions));
     } catch (e) {}
   }
 
@@ -7052,19 +6406,55 @@ function isSingleKanjiSearch(str) {
   return ALL_KANJIS_INDEX_MAP.has(t) || /[\u4E00-\u9FFF\u3400-\u4DBF\uF900-\uFAFF\u3005]/.test(t);
 }
 
+// Extract comma/slash-separated kanji variants for a vocabulary word (e.g. "お幾つ, 御幾つ" -> [["幾"], ["御", "幾"]])
+function getWordKanjiVariants(word) {
+  if (!word) return [];
+  const kanjiField = (word.kanji && typeof word.kanji === 'string') ? word.kanji.trim() : '';
+  const japaneseField = (word.japanese && typeof word.japanese === 'string') ? word.japanese.trim() : '';
+
+  const splitVariants = (str) => {
+    if (!str) return [];
+    return str
+      .split(/[,，、\/]+/)
+      .map(seg => extractKanjis(seg))
+      .filter(arr => arr.length > 0);
+  };
+
+  const kanjiFieldVariants = splitVariants(kanjiField);
+  if (kanjiFieldVariants.length > 0) {
+    return kanjiFieldVariants;
+  }
+  return splitVariants(japaneseField);
+}
+
 // Extract kanji metadata and count of other kanjis relative to targetKanji
 function getWordKanjiMeta(word, targetKanji) {
   if (!word) {
     return { kanjis: [], hasTarget: false, otherKanjis: [], otherCount: 0, totalOtherCount: 0, otherIndices: [] };
   }
-  const kanjis = getWordKanjis(word);
-  const text = ((word.kanji && word.kanji.trim()) ? word.kanji : "") + " " + (word.japanese || "");
-  const allMatches = text.match(KANJI_CHAR_REGEX) || [];
-  const hasTarget = kanjis.includes(targetKanji) || 
-                    (typeof word.kanji === 'string' && word.kanji.includes(targetKanji)) || 
+  const variants = getWordKanjiVariants(word);
+  const allKanjis = getWordKanjis(word);
+  const hasTarget = variants.some(v => v.includes(targetKanji)) ||
+                    allKanjis.includes(targetKanji) ||
+                    (typeof word.kanji === 'string' && word.kanji.includes(targetKanji)) ||
                     (typeof word.japanese === 'string' && word.japanese.includes(targetKanji));
+
+  // If comma-separated kanji forms exist, evaluate other-kanji count against the best matching form
+  let kanjis = allKanjis;
+  if (hasTarget && variants.length > 1) {
+    const matchingVariants = variants.filter(v => v.includes(targetKanji));
+    if (matchingVariants.length > 0) {
+      matchingVariants.sort((a, b) => a.filter(k => k !== targetKanji).length - b.filter(k => k !== targetKanji).length);
+      kanjis = matchingVariants[0];
+    }
+  }
+
+  const rawText = ((word.kanji && word.kanji.trim()) ? word.kanji : "") + " " + (word.japanese || "");
+  const allMatches = rawText.match(KANJI_CHAR_REGEX) || [];
   const otherKanjis = kanjis.filter(k => k !== targetKanji);
-  const totalOtherMatches = allMatches.filter(k => k !== targetKanji);
+  const totalOtherMatches = (variants.length > 1 && matchingTextCountAvailable(variants, targetKanji))
+    ? otherKanjis
+    : allMatches.filter(k => k !== targetKanji);
   const otherIndices = otherKanjis.map(k => ALL_KANJIS_INDEX_MAP.has(k) ? ALL_KANJIS_INDEX_MAP.get(k) : 999999).sort((a, b) => a - b);
   return {
     kanjis,
@@ -7074,6 +6464,10 @@ function getWordKanjiMeta(word, targetKanji) {
     totalOtherCount: totalOtherMatches.length,
     otherIndices
   };
+}
+
+function matchingTextCountAvailable(variants, targetKanji) {
+  return variants.some(v => v.includes(targetKanji));
 }
 
 // Comparator to sort words in ascending order of other kanji count, then other kanji learning order, then reading
@@ -7199,35 +6593,36 @@ function partitionWordsByLearnedKanjis(candidateWords, learnedKanjiString) {
 
   (candidateWords || []).forEach(w => {
     if (!w || !w.japanese) return;
-    const wordKanjis = getWordKanjis(w);
+    const kanjiVariants = getWordKanjiVariants(w);
 
-    if (wordKanjis.length === 0) {
-      // 1. Pure kana word (0 kanji): goes to Normal (first group)
-      normalNoKanjiWords.push(w);
+    if (kanjiVariants.length === 0) {
+      // Do not show words that don't have even a single kanji
+      excludedWords.push(w);
+      return;
+    }
+
+    // Consider comma-separated forms (e.g. "お幾つ, 御幾つ") independently:
+    // if at least one form has all its kanjis learned, the word belongs in Normal.
+    const anyVariantAllLearned = kanjiVariants.some(variant => variant.every(k => learnedSet.has(k)));
+    if (anyVariantAllLearned) {
+      normalLearnedWords.push(w);
     } else {
-      const allLearned = wordKanjis.every(k => learnedSet.has(k));
-      if (allLearned) {
-        // 2. Contains ONLY so-far learned kanjis: goes to Normal (second group)
-        normalLearnedWords.push(w);
+      const anyVariantHasLearned = kanjiVariants.some(variant => variant.some(k => learnedSet.has(k)));
+      if (anyVariantHasLearned) {
+        // Not in Normal, but at least one form has a learned kanji -> Hard
+        hardWords.push(w);
       } else {
-        const hasAtLeastOne = wordKanjis.some(k => learnedSet.has(k));
-        if (hasAtLeastOne) {
-          // 3. Not in normal, but has at least one learned kanji: goes to Hard
-          hardWords.push(w);
-        } else {
-          // 4. None of its kanjis are learned: excluded
-          excludedWords.push(w);
-        }
+        // None of its kanjis are learned -> Excluded
+        excludedWords.push(w);
       }
     }
   });
 
   // Sort each partition by reading
-  normalNoKanjiWords.sort(sortWordsByReading);
   normalLearnedWords.sort(sortWordsByReading);
   hardWords.sort(sortWordsByReading);
 
-  const normalWords = [...normalNoKanjiWords, ...normalLearnedWords];
+  const normalWords = [...normalLearnedWords];
 
   return {
     learnedKanjis,
@@ -7307,7 +6702,7 @@ function updateKanjiFilterLivePreview() {
 
   if (summaryEl) {
     summaryEl.style.display = 'block';
-    summaryEl.innerHTML = `<strong>Preview:</strong> ${result.normalWords.length} Normal (${result.normalNoKanjiWords.length} no kanji + ${result.normalLearnedWords.length} learned kanji), ${result.hardWords.length} Hard, ${result.excludedWords.length} Excluded (out of ${candidateWords.length} words)`;
+    summaryEl.innerHTML = `<strong>Preview:</strong> ${result.normalWords.length} Normal (learned kanji only), ${result.hardWords.length} Hard, ${result.excludedWords.length} Excluded (out of ${candidateWords.length} words)`;
   }
 }
 
@@ -7351,22 +6746,14 @@ function submitLearnedKanjiFilter() {
   // Persist learned kanjis input
   localStorage.setItem('n5_learned_kanjis', rawText);
 
-  // Manage custom categories list and partitions — always keep within the SAME database & SAME group
-  if (isOnlyN4AndN5Mode()) {
-    // Only N4 and N5 has a single group and tracks categories directly on currentOnlyN4AndN5WordsDb
-  } else if (isUltimateMode()) {
-    if (!currentSettings.ultimateCategoryPartitions) currentSettings.ultimateCategoryPartitions = {};
-    const activePart = (currentSettings.activeDbGroup === "Ultimate Dumps" || currentSettings.activeDbGroup === "Ultimate Dump") ? "Dumps" : "Main";
-    currentSettings.ultimateCategoryPartitions[targetCat] = activePart;
-  } else {
-    if (!currentSettings.customCategories) currentSettings.customCategories = [];
-    if (!currentSettings.customCategories.includes(targetCat)) {
-      currentSettings.customCategories.push(targetCat);
-    }
-
-    const activeGroup = currentSettings.activeDbGroup || "N5 Lessons";
-    assignCustomCategoryToGroup(targetCat, activeGroup);
+  // Manage custom categories list — always keep within the SAME database & SAME group
+  if (!currentSettings.customCategories) currentSettings.customCategories = [];
+  if (!currentSettings.customCategories.includes(targetCat)) {
+    currentSettings.customCategories.push(targetCat);
   }
+
+  const activeGroup = currentSettings.activeDbGroup || "N5 Lessons";
+  assignCustomCategoryToGroup(targetCat, activeGroup);
 
   // Deactivate Multi-Category view if active
   if (currentSettings.multiCategoryConfig) {
@@ -7789,14 +7176,17 @@ function serializeLessonCL(categoriesOrCategory) {
   }
 
   const db = getActiveDb();
+  const inOrig = isInOriginalOrder();
   let totalNormalCount = 0;
   let totalHardCount = 0;
   const categoryBlocks = [];
 
   validCategories.forEach(cat => {
-    const normalWords = Array.isArray(db[cat]) ? db[cat] : [];
+    const normalWords = inOrig
+      ? (Array.isArray(currentOriginalWordsDb[cat]) ? currentOriginalWordsDb[cat] : [])
+      : (Array.isArray(db[cat]) ? db[cat] : []);
     const hardKey = cat + " - Hard";
-    const hardWords = Array.isArray(db[hardKey]) ? db[hardKey] : [];
+    const hardWords = inOrig ? [] : (Array.isArray(db[hardKey]) ? db[hardKey] : []);
 
     totalNormalCount += normalWords.length;
     totalHardCount += hardWords.length;
@@ -7805,7 +7195,9 @@ function serializeLessonCL(categoriesOrCategory) {
     const hardBlocks = hardWords.map(serializeCLWord).filter(Boolean).join('\n\n');
 
     let body = "";
-    if (normalBlocks && hardBlocks) {
+    if (inOrig) {
+      body = normalBlocks;
+    } else if (normalBlocks && hardBlocks) {
       body = `${normalBlocks}\n\n--- hard ---\n\n${hardBlocks}`;
     } else if (normalBlocks && !hardBlocks) {
       body = `${normalBlocks}\n\n--- hard ---`;
@@ -8185,7 +7577,7 @@ function updateICLLivePreview() {
   }
 }
 
-// Submit ICL: replace words in target category/categories and synchronize across Ultimate
+// Submit ICL: replace words in target category/categories
 function submitImportLessonICL() {
   const currentCat = currentSettings.currentLesson;
   if (!currentCat || currentCat === 'Show All Words' || currentCat === 'Multi-Category View' || currentCat === 'Same Meaning' || currentCat === 'Same Romaji' || currentCat === 'Search Results' || currentCat === 'Similar Words') {
@@ -8262,8 +7654,16 @@ function submitImportLessonICL() {
   const allChanges = [];
   const updatedCategoryKeys = new Set();
 
+  const inOrig = isInOriginalOrder();
   categoriesToUpdate.forEach(item => {
     const catKey = item.categoryKey;
+    if (inOrig) {
+      const mergedOrig = [...item.normalWords, ...item.hardWords];
+      currentOriginalWordsDb[catKey] = mergedOrig;
+      updatedCategoryKeys.add(catKey);
+      return;
+    }
+
     const hardKey = catKey + " - Hard";
     updatedCategoryKeys.add(catKey);
     updatedCategoryKeys.add(hardKey);
@@ -8279,67 +7679,6 @@ function submitImportLessonICL() {
     db[catKey] = item.normalWords;
     db[hardKey] = item.hardWords;
   });
-
-  // Propagate to other categories if in Ultimate mode
-  let propagatedCount = 0;
-  const affectedCategories = new Set();
-
-  if ((isUltimateMode() || isOnlyN4AndN5Mode()) && allChanges.length > 0) {
-    const targetSyncDb = isOnlyN4AndN5Mode() ? currentOnlyN4AndN5WordsDb : currentUltimateWordsDb;
-    for (const catKey in targetSyncDb) {
-      if (updatedCategoryKeys.has(catKey)) continue;
-      if (catKey === "Search Results" || catKey === "Search Results - Hard") continue;
-
-      const catWords = targetSyncDb[catKey];
-      if (!Array.isArray(catWords)) continue;
-
-      catWords.forEach(targetW => {
-        for (const { oldW, newW } of allChanges) {
-          const targetJp = (targetW.japanese || '').trim().toLowerCase();
-          const targetEng = (targetW.english || '').trim().toLowerCase();
-          const oldJp = (oldW.japanese || '').trim().toLowerCase();
-          const oldEng = (oldW.english || '').trim().toLowerCase();
-
-          // Match by japanese + english, or japanese + romaji
-          const isMatch = (targetJp === oldJp && targetEng === oldEng) ||
-                          (targetJp === oldJp && (targetW.romaji || '').trim().toLowerCase() === (oldW.romaji || '').trim().toLowerCase());
-
-          if (isMatch) {
-            let wordChanged = false;
-            if (targetW.kanji !== newW.kanji) {
-              targetW.kanji = newW.kanji;
-              wordChanged = true;
-            }
-            if (targetW.japanese !== newW.japanese) {
-              targetW.japanese = newW.japanese;
-              wordChanged = true;
-            }
-            if (targetW.english !== newW.english) {
-              targetW.english = newW.english;
-              wordChanged = true;
-            }
-            if (targetW.romaji !== newW.romaji) {
-              targetW.romaji = newW.romaji;
-              wordChanged = true;
-            }
-            if (Array.isArray(newW.tags) && newW.tags.length > 0) {
-              const existingTags = Array.isArray(targetW.tags) ? targetW.tags : [];
-              const merged = Array.from(new Set([...existingTags, ...newW.tags]));
-              if (merged.join(',') !== existingTags.join(',')) {
-                targetW.tags = merged;
-                wordChanged = true;
-              }
-            }
-            if (wordChanged) {
-              propagatedCount++;
-              affectedCategories.add(catKey);
-            }
-            break;
-          }
-        }
-      });
-    }
-  }
 
   // Persist and refresh UI
   saveWords();
@@ -8362,10 +7701,6 @@ function submitImportLessonICL() {
     feedback = `Updated "${cleanName}": ${totalNormalUpdated} Normal, ${totalHardUpdated} Hard words.`;
   }
 
-  if (propagatedCount > 0) {
-    const syncDbLabel = isOnlyN4AndN5Mode() ? 'Only N4 and N5' : 'Ultimate';
-    feedback += ` Propagated ${propagatedCount} update${propagatedCount === 1 ? '' : 's'} across ${affectedCategories.size} other category/list${affectedCategories.size === 1 ? '' : 's'} in ${syncDbLabel}.`;
-  }
   showToast(feedback, "success");
   return true;
 }
@@ -8610,6 +7945,7 @@ function openWordEditModal(lesson, index) {
   const modal = document.getElementById('modal-edit-word');
   modal.setAttribute('data-source-lesson', sourceLesson);
   modal.setAttribute('data-source-index', String(sourceIndex));
+  modal.setAttribute('data-order-mode', isInOriginalOrder() ? 'original' : 'custom');
   modal.setAttribute('data-orig-japanese', targetWord.japanese);
   modal.setAttribute('data-orig-english', targetWord.english);
   
@@ -8622,6 +7958,8 @@ function openWordEditModal(lesson, index) {
   if (tagsInput) {
     tagsInput.value = (Array.isArray(targetWord.tags) && targetWord.tags.length > 0) ? targetWord.tags.join(', ') : "";
   }
+
+  resetSyncWordSearchUI();
   
   openModal('modal-edit-word');
   setTimeout(() => {
@@ -8637,6 +7975,7 @@ function saveWordEditChanges() {
   const modal = document.getElementById('modal-edit-word');
   const origJp = modal.getAttribute('data-orig-japanese');
   const origEng = modal.getAttribute('data-orig-english');
+  const orderMode = modal.getAttribute('data-order-mode') || (isInOriginalOrder() ? 'original' : 'custom');
   
   const newJp = document.getElementById('edit-word-japanese').value.trim();
   const newRomaji = document.getElementById('edit-word-romaji').value.trim();
@@ -8650,9 +7989,9 @@ function saveWordEditChanges() {
     return;
   }
 
-  const db = getActiveDb();
-  for (const key in db) {
-    const list = db[key] || [];
+  if (orderMode === 'original') {
+    const sourceCat = modal.getAttribute('data-source-lesson') || currentSettings.currentLesson;
+    const list = currentOriginalWordsDb[sourceCat] || [];
     list.forEach(w => {
       if (w.japanese === origJp && w.english === origEng) {
         w.japanese = newJp;
@@ -8662,23 +8001,37 @@ function saveWordEditChanges() {
         w.tags = [...newTags];
       }
     });
-  }
+  } else {
+    const db = getActiveDb();
+    for (const key in db) {
+      const list = db[key] || [];
+      list.forEach(w => {
+        if (w.japanese === origJp && w.english === origEng) {
+          w.japanese = newJp;
+          w.romaji = newRomaji;
+          w.english = newEng;
+          w.kanji = newKanji;
+          w.tags = [...newTags];
+        }
+      });
+    }
 
-  // Update in Similar Words groups
-  if (currentSettings.similarWordGroups) {
-    currentSettings.similarWordGroups.forEach(group => {
-      if (group.words) {
-        group.words.forEach(w => {
-          if (w.japanese === origJp && w.english === origEng) {
-            w.japanese = newJp;
-            w.romaji = newRomaji;
-            w.english = newEng;
-            w.kanji = newKanji;
-            w.tags = [...newTags];
-          }
-        });
-      }
-    });
+    // Update in Similar Words groups
+    if (currentSettings.similarWordGroups) {
+      currentSettings.similarWordGroups.forEach(group => {
+        if (group.words) {
+          group.words.forEach(w => {
+            if (w.japanese === origJp && w.english === origEng) {
+              w.japanese = newJp;
+              w.romaji = newRomaji;
+              w.english = newEng;
+              w.kanji = newKanji;
+              w.tags = [...newTags];
+            }
+          });
+        }
+      });
+    }
   }
 
   // Update flag counts key if changed
@@ -8696,6 +8049,209 @@ function saveWordEditChanges() {
   closeActiveModal();
   renderCards();
   showToast("Saved word changes.", "success");
+}
+
+let syncWordResults = [];
+let activeSyncWordIndex = -1;
+
+function resetSyncWordSearchUI(keepContainerVisible = false) {
+  syncWordResults = [];
+  activeSyncWordIndex = -1;
+  const container = document.getElementById('edit-sync-word-container');
+  const input = document.getElementById('edit-sync-word-search');
+  const dropdown = document.getElementById('edit-sync-word-dropdown');
+  if (input) input.value = "";
+  if (dropdown) {
+    dropdown.innerHTML = "";
+    dropdown.classList.add('hidden');
+  }
+  if (container && !keepContainerVisible) {
+    container.classList.add('hidden');
+  }
+}
+
+function findSyncWordMatches(rawQuery) {
+  const trimmedVal = String(rawQuery || "").trim();
+  const query = trimmedVal.toLowerCase();
+  if (!query) return [];
+
+  const currentL = currentSettings.currentLesson;
+  const currentLHard = currentL + " - Hard";
+  const searchableEntries = getSearchableVocabEntries();
+
+  const group1 = []; // current category
+  const group2 = []; // exact match
+  const group3 = []; // partial match
+  const seenKeys = new Set();
+
+  for (const entry of searchableEntries) {
+    const isCurrentCat = (entry.lessonKey === currentL || entry.lessonKey === currentLHard);
+    entry.words.forEach(w => {
+      if (!w) return;
+      const engLower = (w.english || "").toLowerCase();
+      const romajiLower = (w.romaji || "").toLowerCase();
+      const jpLower = (w.japanese || "").toLowerCase();
+      const kanjiLower = (w.kanji || "").toLowerCase();
+
+      if (engLower.includes(query) || romajiLower.includes(query) || jpLower.includes(query) || kanjiLower.includes(query)) {
+        const dedupKey = `${(w.japanese || '').trim()}::${(w.english || '').trim()}::${(w.romaji || '').trim()}::${(w.kanji || '').trim()}`;
+        if (seenKeys.has(dedupKey)) return;
+        seenKeys.add(dedupKey);
+
+        const isExact = (engLower === query || romajiLower === query || jpLower === query || kanjiLower === query);
+        const item = {
+          word: w,
+          lessonKey: entry.lessonKey,
+          lessonBase: entry.lessonBase,
+          orderMode: entry.orderMode
+        };
+        if (isCurrentCat) {
+          group1.push(item);
+        } else if (isExact) {
+          group2.push(item);
+        } else {
+          group3.push(item);
+        }
+      }
+    });
+  }
+
+  return [...group1, ...group2, ...group3].slice(0, 25);
+}
+
+function applySyncWordSelection(syncWord) {
+  if (!syncWord) return;
+  const jpInput = document.getElementById('edit-word-japanese');
+  const engInput = document.getElementById('edit-word-english');
+  const romajiInput = document.getElementById('edit-word-romaji');
+  const kanjiInput = document.getElementById('edit-word-kanji');
+
+  if (jpInput) jpInput.value = syncWord.japanese || "";
+  if (engInput) engInput.value = syncWord.english || "";
+  if (romajiInput) romajiInput.value = syncWord.romaji || "";
+  if (kanjiInput) kanjiInput.value = syncWord.kanji || "";
+
+  resetSyncWordSearchUI(false);
+  if (jpInput) {
+    jpInput.focus();
+  }
+  showToast(`Synced all 4 fields from "${syncWord.japanese}".`, "info");
+}
+
+function initSyncWordInEditModal() {
+  const btnSyncWord = document.getElementById('btn-sync-word');
+  const container = document.getElementById('edit-sync-word-container');
+  const searchInput = document.getElementById('edit-sync-word-search');
+  const dropdown = document.getElementById('edit-sync-word-dropdown');
+  if (!btnSyncWord || !container || !searchInput || !dropdown) return;
+
+  const updateSyncHighlight = () => {
+    const rows = dropdown.querySelectorAll('.search-result-row');
+    rows.forEach((row, idx) => {
+      if (idx === activeSyncWordIndex) {
+        row.classList.add('selected');
+        if (typeof row.scrollIntoView === 'function') {
+          row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      } else {
+        row.classList.remove('selected');
+      }
+    });
+  };
+
+  btnSyncWord.addEventListener('click', () => {
+    const isHidden = container.classList.contains('hidden');
+    if (isHidden) {
+      resetSyncWordSearchUI(true);
+      container.classList.remove('hidden');
+      searchInput.focus();
+      searchInput.select();
+    } else {
+      resetSyncWordSearchUI(false);
+    }
+  });
+
+  searchInput.addEventListener('input', (e) => {
+    const rawVal = e.target.value;
+    activeSyncWordIndex = -1;
+    dropdown.innerHTML = "";
+
+    if (!rawVal.trim()) {
+      syncWordResults = [];
+      dropdown.classList.add('hidden');
+      return;
+    }
+
+    syncWordResults = findSyncWordMatches(rawVal);
+    dropdown.classList.remove('hidden');
+
+    if (syncWordResults.length === 0) {
+      dropdown.innerHTML = '<div class="search-no-results">No matches found.</div>';
+      return;
+    }
+
+    syncWordResults.forEach((res) => {
+      const row = document.createElement('div');
+      row.className = 'search-result-row';
+      const isHardWord = res.lessonKey.endsWith(" - Hard");
+      const categoryBadge = (res.orderMode === 'original') ? "Original" : (isHardWord ? "Hard" : "Normal");
+      const displayJp = (res.word.kanji && res.word.kanji.trim() && res.word.kanji !== res.word.japanese)
+        ? `${res.word.kanji} <small style="font-size:0.85em; opacity:0.75;">(${res.word.japanese})</small>`
+        : res.word.japanese;
+
+      row.innerHTML = `
+        <div class="search-result-meta">
+          <span>${cleanCategoryNameForUI(res.lessonBase)}</span>
+          <span>${categoryBadge}</span>
+        </div>
+        <div class="search-result-text">
+          <span class="jp">${displayJp}</span>
+          <span>${escapeHtml(res.word.english || '')}</span>
+          <span class="romaji">${escapeHtml(res.word.romaji || '')}</span>
+        </div>
+      `;
+
+      row.addEventListener('click', () => {
+        applySyncWordSelection(res.word);
+      });
+
+      dropdown.appendChild(row);
+    });
+  });
+
+  searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (typeof e.stopPropagation === 'function') e.stopPropagation();
+      if (syncWordResults.length === 0) return;
+      activeSyncWordIndex++;
+      if (activeSyncWordIndex >= syncWordResults.length) {
+        activeSyncWordIndex = syncWordResults.length - 1;
+      }
+      updateSyncHighlight();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (typeof e.stopPropagation === 'function') e.stopPropagation();
+      if (syncWordResults.length === 0) return;
+      activeSyncWordIndex--;
+      if (activeSyncWordIndex < 0) {
+        activeSyncWordIndex = -1;
+      }
+      updateSyncHighlight();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (typeof e.stopPropagation === 'function') e.stopPropagation();
+      if (syncWordResults.length === 0) return;
+      const targetIdx = (activeSyncWordIndex >= 0 && activeSyncWordIndex < syncWordResults.length) ? activeSyncWordIndex : 0;
+      applySyncWordSelection(syncWordResults[targetIdx].word);
+    } else if (e.key === 'Escape' || e.key === 'Esc') {
+      e.preventDefault();
+      if (typeof e.stopPropagation === 'function') e.stopPropagation();
+      resetSyncWordSearchUI(false);
+      const jpInput = document.getElementById('edit-word-japanese');
+      if (jpInput) jpInput.focus();
+    }
+  });
 }
 
 // ==========================================================================
@@ -8865,34 +8421,38 @@ function getParsedPoints() {
 }
 
 function getPointsForWord(word) {
-  if (!word) return null;
+  if (!word || !word.romaji) return null;
   const blocks = getParsedPoints();
   if (!blocks || blocks.length === 0) return null;
 
-  const cleanRomaji = cleanWordForMatching(word.romaji);
-  if (!cleanRomaji) return null;
-  const cleanRomajiNorm = cleanRomaji.replace(/du/g, 'zu');
+  // Treat comma-separated romaji entries as separate candidates
+  const romajiParts = String(word.romaji)
+    .split(/[,，、]+/)
+    .map(part => cleanWordForMatching(part))
+    .filter(Boolean);
+  if (romajiParts.length === 0) return null;
+
+  const fullCleanRomaji = cleanWordForMatching(word.romaji);
+  const fullCleanRomajiNorm = fullCleanRomaji.replace(/du/g, 'zu');
 
   const matchedBlocks = [];
   for (const block of blocks) {
+    const allowWholeHeaderMatch = Boolean(block.rawHeader && block.rawHeader.includes(','));
     let isMatch = false;
     for (const keyword of block.keywords) {
       const keywordNorm = keyword.replace(/du/g, 'zu');
-      if (cleanRomaji === keyword || cleanRomajiNorm === keywordNorm) {
+      if (allowWholeHeaderMatch && (fullCleanRomaji === keyword || fullCleanRomajiNorm === keywordNorm)) {
         isMatch = true;
         break;
       }
-      const tokens = cleanRomaji.split(/\s+/);
-      const tokensNorm = cleanRomajiNorm.split(/\s+/);
-      if (tokens.includes(keyword) || tokensNorm.includes(keywordNorm)) {
-        isMatch = true;
-        break;
+      for (const part of romajiParts) {
+        const partNorm = part.replace(/du/g, 'zu');
+        if (part === keyword || partNorm === keywordNorm) {
+          isMatch = true;
+          break;
+        }
       }
-      if (cleanRomaji.endsWith(" " + keyword) || cleanRomaji.startsWith(keyword + " ") ||
-          cleanRomajiNorm.endsWith(" " + keywordNorm) || cleanRomajiNorm.startsWith(keywordNorm + " ")) {
-        isMatch = true;
-        break;
-      }
+      if (isMatch) break;
     }
     if (isMatch) {
       matchedBlocks.push(block);
@@ -9431,6 +8991,71 @@ function createSimilarWordGroup() {
 
 let wordsToCopy = [];
 let categorySelectorMode = 'copy'; // 'copy' or 'move'
+let availableDestinationCategories = [];
+let selectorPickerMode = 'categories'; // 'categories' or 'groups'
+let selectorScopeGroup = 'Others';
+
+function getSelectorGroupOptions() {
+  return [...getPriorityOrder(), 'Others'];
+}
+
+function updateCategorySelectorModalChrome() {
+  const scopeLabel = document.getElementById('cat-sel-scope-label');
+  const lblSearch = document.getElementById('lbl-cat-sel-search');
+  const lblDest = document.getElementById('lbl-select-copy-dest');
+  const searchInput = document.getElementById('input-cat-sel-search');
+  const btnConfirm = document.getElementById('btn-confirm-copy');
+
+  if (selectorPickerMode === 'groups') {
+    if (scopeLabel) scopeLabel.textContent = 'Select Group';
+    if (lblSearch) lblSearch.textContent = 'Search Group';
+    if (lblDest) lblDest.textContent = 'Database Groups';
+    if (searchInput) searchInput.placeholder = 'Search group (e.g. N5 Lessons, Genki)...';
+    if (btnConfirm) btnConfirm.textContent = 'Select Group';
+  } else {
+    if (scopeLabel) scopeLabel.textContent = `${selectorScopeGroup} Categories`;
+    if (lblSearch) lblSearch.textContent = 'Search Category';
+    if (lblDest) lblDest.textContent = 'Destination Category';
+    if (searchInput) searchInput.placeholder = "Search (e.g. 'jit', 'jit w')...";
+    if (btnConfirm) btnConfirm.textContent = (categorySelectorMode === 'move') ? 'Move Words' : 'Copy Words';
+  }
+}
+
+function populateDestinationListForScopeGroup(groupName) {
+  const currentL = currentSettings.currentLesson;
+  selectorScopeGroup = groupName || 'Others';
+  selectorPickerMode = 'categories';
+
+  if (selectorScopeGroup === 'Others') {
+    availableDestinationCategories = getOthersDatabaseCategories().filter(c => c !== currentL);
+  } else {
+    availableDestinationCategories = getOrderedCategoriesForSpecificGroup(selectorScopeGroup).filter(c => c !== currentL);
+  }
+
+  const searchInput = document.getElementById('input-cat-sel-search');
+  if (searchInput) searchInput.value = '';
+  updateCategorySelectorModalChrome();
+  renderDestinationCategoryOptions('');
+}
+
+function toggleCategorySelectorBackToGroups() {
+  if (selectorPickerMode === 'categories') {
+    selectorPickerMode = 'groups';
+    const searchInput = document.getElementById('input-cat-sel-search');
+    if (searchInput) searchInput.value = '';
+    updateCategorySelectorModalChrome();
+    renderDestinationCategoryOptions('');
+    if (searchInput) {
+      setTimeout(() => { searchInput.focus(); searchInput.select(); }, 50);
+    }
+  } else {
+    populateDestinationListForScopeGroup(selectorScopeGroup || 'Others');
+    const searchInput = document.getElementById('input-cat-sel-search');
+    if (searchInput) {
+      setTimeout(() => { searchInput.focus(); searchInput.select(); }, 50);
+    }
+  }
+}
 
 function openCategorySelectorModal(customWordsList = null, mode = 'copy') {
   categorySelectorMode = mode;
@@ -9454,142 +9079,15 @@ function openCategorySelectorModal(customWordsList = null, mode = 'copy') {
   
   const selectDest = document.getElementById('select-copy-destination');
   if (!selectDest) return;
-  
   selectDest.innerHTML = "";
 
   const titleEl = document.getElementById('cat-sel-title');
   if (titleEl) {
     titleEl.textContent = (mode === 'move') ? 'Move Words to Category' : 'Copy Words to Category';
   }
-  const btnConfirm = document.getElementById('btn-confirm-copy');
-  if (btnConfirm) {
-    btnConfirm.textContent = (mode === 'move') ? 'Move Words' : 'Copy Words';
-  }
-  
-  const currentL = currentSettings.currentLesson;
-  
-  const group = currentSettings.activeDbGroup || "N5 Lessons";
-  let targetSuffix = "1";
-  if (group.startsWith("N4")) {
-    targetSuffix = "2";
-  } else if (group.startsWith("N3")) {
-    targetSuffix = "3";
-  }
 
-  const targetCats = [];
-
-  const isUlt = isUltimateMode() || (group === "Ultimate");
-  const isOnlyN4N5 = isOnlyN4AndN5Mode() || (group === "Only N4 and N5");
-  if (isUlt || isOnlyN4N5) {
-    const db = getActiveDb();
-    const allKeys = Object.keys(db).filter(k => 
-      !k.endsWith(" - Hard") && 
-      k !== "Search Results" && 
-      k !== "Show All Words" && 
-      k !== "Same Meaning" && 
-      k !== "Same Romaji" && 
-      k !== "Similar Words" &&
-      k !== currentL
-    );
-    allKeys.forEach(k => {
-      if (!targetCats.includes(k)) targetCats.push(k);
-    });
-  } else {
-    const addStandard = (prefix, start, end) => {
-      for (let i = start; i <= end; i++) {
-        const name = `${prefix} ${String(i).padStart(2, '0')}`;
-        if (name !== currentL && !targetCats.includes(name)) {
-          targetCats.push(name);
-        }
-      }
-    };
-
-    const addCustom = (suffix) => {
-      const allKeys = Object.keys(currentWordsDb).filter(k => !k.endsWith(" - Hard"));
-      allKeys.forEach(k => {
-        if (k.endsWith(suffix) && k !== currentL && !targetCats.includes(k)) {
-          targetCats.push(k);
-        }
-      });
-      if (currentSettings.customCategories) {
-        currentSettings.customCategories.forEach(cat => {
-          if (cat.endsWith(suffix) && cat !== currentL && !targetCats.includes(cat)) {
-            targetCats.push(cat);
-          }
-        });
-      }
-    };
-
-    const isOtherCat = (k) => {
-      return !k.endsWith(" - Hard") &&
-             !k.endsWith(" G5") && !k.endsWith(" G4") && !k.endsWith(" G3") && !k.endsWith(" G2") && !k.endsWith(" G1") &&
-             !k.endsWith(" E5") && !k.endsWith(" E4") && !k.endsWith(" E3") && !k.endsWith(" E2") && !k.endsWith(" E1") &&
-             !k.endsWith(" L5") && !k.endsWith(" L4") && !k.endsWith(" L3") && !k.endsWith(" L2") && !k.endsWith(" L1") &&
-             !k.endsWith(" D5") && !k.endsWith(" D4") && !k.endsWith(" D3") && !k.endsWith(" D2") && !k.endsWith(" D1") &&
-             !k.match(/^Lesson\s+\d+/i) && 
-             !k.match(/^Kanji\s+\d+/i) && 
-             !k.match(/^Grm\s+\d+/i) && 
-             !k.match(/^Grammer\s+\d+/i) && 
-             !k.match(/^Extra\s+\d+/i) && 
-             !k.match(/^Sentence\s+\d+/i) && 
-             !k.match(/^Listening\s+\d+/i) && 
-             !k.match(/^Genki\s+\d+/i) && 
-             !k.match(/^N[1-5]\s+Kanji/i) &&
-             !SPECIAL_VERB_CATEGORY_SET.has(k) &&
-             k !== "Show All Words" && k !== "Same Meaning" && k !== "Same Romaji" && k !== "Similar Words";
-    };
-
-    if (group.includes("Grammer")) {
-      let suffix = " G5";
-      if (group.startsWith("N4")) suffix = " G4";
-      else if (group.startsWith("N3")) suffix = " G3";
-      else if (group.startsWith("N2")) suffix = " G2";
-      else if (group.startsWith("N1")) suffix = " G1";
-      addCustom(suffix);
-    }
-
-    const allKeys = Object.keys(currentWordsDb);
-    allKeys.forEach(k => {
-      if (isOtherCat(k) && k !== currentL && !targetCats.includes(k)) {
-        targetCats.push(k);
-      }
-    });
-    if (currentSettings.customCategories) {
-      currentSettings.customCategories.forEach(cat => {
-        if (isOtherCat(cat) && cat !== currentL && !targetCats.includes(cat)) {
-          targetCats.push(cat);
-        }
-      });
-    }
-  }
-
-  if (isUlt) {
-    const mainCats = [];
-    const dumpCats = [];
-    targetCats.forEach(cat => {
-      const part = getUltimateCategoryPartition(cat);
-      if (part === 'Main') {
-        mainCats.push(cat);
-      } else {
-        dumpCats.push(cat);
-      }
-    });
-    mainCats.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
-    dumpCats.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
-    targetCats.length = 0;
-    targetCats.push(...mainCats, ...dumpCats);
-  } else {
-    targetCats.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
-  }
-
-  availableDestinationCategories = [...targetCats];
-
-  const searchInput = document.getElementById('input-cat-sel-search');
-  if (searchInput) {
-    searchInput.value = "";
-  }
-
-  renderDestinationCategoryOptions("");
+  // Default: show picklist for categories present in "Others" database
+  populateDestinationListForScopeGroup('Others');
   
   openModal('modal-category-selector');
   setTimeout(() => {
@@ -9604,19 +9102,13 @@ function openCategorySelectorModal(customWordsList = null, mode = 'copy') {
   }, 100);
 }
 
-let availableDestinationCategories = [];
-
-function categoryMatchesSearch(categoryName, query, isUlt = false) {
+function categoryMatchesSearch(categoryName, query) {
   if (!query || !query.trim()) return true;
 
   const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (tokens.length === 0) return true;
 
-  let fullLabel = cleanCategoryNameForUI(categoryName);
-  if (isUlt && typeof getUltimateCategoryPartition === 'function') {
-    fullLabel += ` ${getUltimateCategoryPartition(categoryName)}`;
-  }
-
+  const fullLabel = cleanCategoryNameForUI(categoryName);
   const candidateStrings = [fullLabel, categoryName];
 
   function matchWords(wordsArr) {
@@ -9660,28 +9152,24 @@ function renderDestinationCategoryOptions(query = "") {
   const btnConfirm = document.getElementById('btn-confirm-copy');
   if (!selectDest) return;
 
-  const group = currentSettings.activeDbGroup || "N5 Lessons";
-  const isUlt = isUltimateMode() || (group === "Ultimate");
-
-  const filtered = availableDestinationCategories.filter(cat => categoryMatchesSearch(cat, query, isUlt));
+  const sourceList = (selectorPickerMode === 'groups') ? getSelectorGroupOptions() : availableDestinationCategories;
+  const filtered = sourceList.filter(item => categoryMatchesSearch(item, query));
   selectDest.innerHTML = "";
 
   if (filtered.length > 0) {
-    filtered.forEach(cat => {
+    filtered.forEach(item => {
       const opt = document.createElement('option');
-      opt.value = cat;
-      let label = cleanCategoryNameForUI(cat);
-      if (isUlt) {
-        const part = getUltimateCategoryPartition(cat);
-        label = `${label} (${part})`;
-      }
+      opt.value = item;
+      const label = (selectorPickerMode === 'groups') ? item : cleanCategoryNameForUI(item);
       opt.textContent = label;
       selectDest.appendChild(opt);
     });
 
     const lastDest = currentSettings.lastDestCategory;
-    if (!query.trim() && lastDest && filtered.includes(lastDest)) {
+    if (selectorPickerMode === 'categories' && !query.trim() && lastDest && filtered.includes(lastDest)) {
       selectDest.value = lastDest;
+    } else if (selectorPickerMode === 'groups' && !query.trim() && selectorScopeGroup && filtered.includes(selectorScopeGroup)) {
+      selectDest.value = selectorScopeGroup;
     } else {
       selectDest.selectedIndex = 0;
       if (selectDest.options.length > 0) {
@@ -9693,7 +9181,7 @@ function renderDestinationCategoryOptions(query = "") {
     const opt = document.createElement('option');
     opt.value = "";
     opt.disabled = true;
-    opt.textContent = "-- No matching categories --";
+    opt.textContent = selectorPickerMode === 'groups' ? "-- No matching groups --" : "-- No matching categories --";
     selectDest.appendChild(opt);
     if (btnConfirm) btnConfirm.disabled = true;
   }
@@ -9702,6 +9190,20 @@ function renderDestinationCategoryOptions(query = "") {
 function executeCategoryWordCopy() {
   const selectDest = document.getElementById('select-copy-destination');
   if (!selectDest) return;
+
+  if (selectorPickerMode === 'groups') {
+    const pickedGroup = selectDest.value;
+    if (!pickedGroup) {
+      showToast("Please select a group.", "warning");
+      return;
+    }
+    populateDestinationListForScopeGroup(pickedGroup);
+    const searchInput = document.getElementById('input-cat-sel-search');
+    if (searchInput) {
+      setTimeout(() => { searchInput.focus(); searchInput.select(); }, 50);
+    }
+    return;
+  }
   
   const destCategory = selectDest.value;
   if (!destCategory) {
@@ -9738,25 +9240,39 @@ function executeCategoryWordCopy() {
     }
   });
 
-  // If in 'move' mode, remove words from current category (both normal and hard if present)
+  // If in 'move' mode, remove words from active source list (Original Order or Custom Order Normal+Hard)
   let removedCount = 0;
   if (categorySelectorMode === 'move') {
     const currentLesson = currentSettings.currentLesson;
-    const normalKey = currentLesson;
-    const hardKey = currentLesson + " - Hard";
-    [normalKey, hardKey].forEach(k => {
-      if (Array.isArray(db[k])) {
-        const initialLen = db[k].length;
-        db[k] = db[k].filter(w => {
-          return !wordsToCopy.some(movedW => 
+    if (isInOriginalOrder()) {
+      if (Array.isArray(currentOriginalWordsDb[currentLesson])) {
+        const initialLen = currentOriginalWordsDb[currentLesson].length;
+        currentOriginalWordsDb[currentLesson] = currentOriginalWordsDb[currentLesson].filter(w => {
+          return !wordsToCopy.some(movedW =>
             movedW && w &&
-            movedW.japanese.trim() === w.japanese.trim() && 
+            movedW.japanese.trim() === w.japanese.trim() &&
             movedW.english.trim() === w.english.trim()
           );
         });
-        removedCount += (initialLen - db[k].length);
+        removedCount += (initialLen - currentOriginalWordsDb[currentLesson].length);
       }
-    });
+    } else {
+      const normalKey = currentLesson;
+      const hardKey = currentLesson + " - Hard";
+      [normalKey, hardKey].forEach(k => {
+        if (Array.isArray(db[k])) {
+          const initialLen = db[k].length;
+          db[k] = db[k].filter(w => {
+            return !wordsToCopy.some(movedW => 
+              movedW && w &&
+              movedW.japanese.trim() === w.japanese.trim() && 
+              movedW.english.trim() === w.english.trim()
+            );
+          });
+          removedCount += (initialLen - db[k].length);
+        }
+      });
+    }
   }
   
   saveWords();
@@ -9868,43 +9384,10 @@ let categoryJumpMatches = [];
 function getAllAppCategories() {
   const cats = [];
   const added = new Set();
-  
-  if (isOnlyN4AndN5Mode()) {
-    for (const key in currentOnlyN4AndN5WordsDb) {
-      if (key === "Search Results" || key === "Search Results - Hard") continue;
-      const baseKey = key.endsWith(" - Hard") ? key.replace(" - Hard", "") : key;
-      if (!added.has(baseKey)) {
-        added.add(baseKey);
-        cats.push({
-          name: baseKey,
-          group: "Only N4 and N5"
-        });
-      }
-    }
-    cats.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
-    return cats;
-  }
-
-  if (isUltimateMode()) {
-    for (const key in currentUltimateWordsDb) {
-      if (key === "Search Results" || key === "Search Results - Hard") continue;
-      const baseKey = key.endsWith(" - Hard") ? key.replace(" - Hard", "") : key;
-      if (!added.has(baseKey)) {
-        added.add(baseKey);
-        cats.push({
-          name: baseKey,
-          group: "Ultimate"
-        });
-      }
-    }
-    cats.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
-    return cats;
-  }
 
   for (const key in currentWordsDb) {
     if (key === "Search Results" || key === "Search Results - Hard") continue;
     const baseKey = key.endsWith(" - Hard") ? key.replace(" - Hard", "") : key;
-    if (SPECIAL_VERB_CATEGORY_SET.has(baseKey) && !isVisibleSpecialVerbCategory(baseKey)) continue;
     if (!added.has(baseKey)) {
       added.add(baseKey);
       cats.push({
@@ -9946,13 +9429,8 @@ function getCategoryTypeRank(catName, groupName) {
 
   if (clean.startsWith("lesson ") || raw.startsWith("lesson ") || group.includes("lessons")) return 1;
   if (clean.startsWith("extra ") || raw.startsWith("extra ") || group.includes("extra")) return 2;
-  if (clean.startsWith("grm ") || clean.startsWith("grammer ") || raw.startsWith("grm ") || raw.startsWith("grammer ") || group.includes("grammer")) return 3;
-  if (clean.includes("dump") || raw.includes("dump") || group.includes("dump")) return 4;
-  if (clean.startsWith("genki ") || raw.startsWith("genki ") || group.includes("genki")) return 5;
-  if (clean.startsWith("listening ") || raw.startsWith("listening ") || group.includes("listening")) return 6;
-  if (clean.startsWith("sentence ") || raw.startsWith("sentence ") || group.includes("sentence")) return 7;
-  if (clean.includes("kanji") || raw.includes("kanji") || group.includes("kanji")) return 8;
-  return 9;
+  if (clean.startsWith("genki ") || raw.startsWith("genki ") || group.includes("genki")) return 3;
+  return 4;
 }
 
 function getCategoryNumbers(item) {
@@ -9966,7 +9444,7 @@ function getCategoryNumbers(item) {
     numbers.add(parseInt(m[1], 10));
   }
   
-  const mRaw = rawName.match(/^(Lesson|Extra|Grm|Grammer|Genki|Listening|Sentence|Kanji)\s+(\d+)/i);
+  const mRaw = rawName.match(/^(Lesson|Extra|Genki)\s+(\d+)/i);
   if (mRaw) {
     numbers.add(parseInt(mRaw[2], 10));
   }
@@ -10137,46 +9615,6 @@ function openCategoryJumpModal() {
 function jumpToCategory(categoryName) {
   stopSpeech();
 
-  if (isOnlyN4AndN5Mode()) {
-    currentSettings.currentLesson = categoryName;
-    currentSettings.focusedWordIndex = -1;
-    currentSettings.selectedWordIndices = [];
-    if (!currentSettings.lastGroupCategories) {
-      currentSettings.lastGroupCategories = {};
-    }
-    currentSettings.lastGroupCategories["Only N4 and N5"] = categoryName;
-
-    const selectLesson = document.getElementById('select-lesson');
-    if (selectLesson) {
-      selectLesson.value = categoryName;
-    }
-
-    saveSettings();
-    renderCards();
-    showToast(`Jumped to: ${cleanCategoryNameForUI(categoryName)} (Only N4 and N5)`, 'info');
-    return;
-  }
-  
-  if (isUltimateMode()) {
-    currentSettings.currentLesson = categoryName;
-    currentSettings.focusedWordIndex = -1;
-    currentSettings.selectedWordIndices = [];
-    if (!currentSettings.lastGroupCategories) {
-      currentSettings.lastGroupCategories = {};
-    }
-    currentSettings.lastGroupCategories["Ultimate"] = categoryName;
-
-    const selectLesson = document.getElementById('select-lesson');
-    if (selectLesson) {
-      selectLesson.value = categoryName;
-    }
-
-    saveSettings();
-    renderCards();
-    showToast(`Jumped to: ${cleanCategoryNameForUI(categoryName)} (Ultimate)`, 'info');
-    return;
-  }
-
   const targetGroup = determineGroupForCategory(categoryName);
   
   if (targetGroup !== currentSettings.activeDbGroup) {
@@ -10187,6 +9625,7 @@ function jumpToCategory(categoryName) {
   }
 
   currentSettings.currentLesson = categoryName;
+  syncOrderModeForCategoryNavigation(categoryName, null);
   currentSettings.focusedWordIndex = -1;
   currentSettings.selectedWordIndices = [];
   
@@ -10217,8 +9656,6 @@ function determineGroupForCategory(lessonKey) {
   const assignedGrp = getAssignedCustomGroup(baseKey);
   if (assignedGrp) return assignedGrp;
 
-  if (SPECIAL_VERB_CATEGORY_SET.has(baseKey)) return "Others";
-  
   if (baseKey.match(/^Lesson\s+(\d+)/i)) {
     const num = parseInt(baseKey.match(/^Lesson\s+(\d+)/i)[1], 10);
     if (num >= 1 && num <= 25) return "N5 Lessons";
@@ -10226,22 +9663,6 @@ function determineGroupForCategory(lessonKey) {
     if (num >= 51 && num <= 75) return "N3 Lessons";
     if (num >= 76 && num <= 100) return "N2 Lessons";
     if (num >= 101 && num <= 125) return "N1 Lessons";
-  } else if (baseKey.match(/^Kanji\s+(\d+)/i)) {
-    const num = parseInt(baseKey.match(/^Kanji\s+(\d+)/i)[1], 10);
-    if (num >= 1 && num <= 20) return "N5 Kanji";
-    if (num === 21) return "N4 Kanji";
-    if (num >= 41 && num <= 60) return "N3 Kanji";
-  } else if (baseKey.match(/^(Grm|Grammer)\s+(\d+)/i)) {
-    const num = parseInt(baseKey.match(/^(Grm|Grammer)\s+(\d+)/i)[2], 10);
-    if (num >= 1 && num <= 25) return "N5 Grammer";
-    if (num >= 26 && num <= 50) return "N4 Grammer";
-    if (num >= 51 && num <= 75) return "N3 Grammer";
-    if (num >= 76 && num <= 100) return "N2 Grammer";
-    if (num >= 101 && num <= 125) return "N1 Grammer";
-  } else if (baseKey.match(/^Sentence\s+(\d+)/i)) {
-    const num = parseInt(baseKey.match(/^Sentence\s+(\d+)/i)[1], 10);
-    if (num >= 1 && num <= 25) return "N5 Sentences";
-    if (num >= 26 && num <= 50) return "N4 Sentences";
   } else if (baseKey.match(/^Extra\s+(\d+)/i)) {
     const num = parseInt(baseKey.match(/^Extra\s+(\d+)/i)[1], 10);
     if (num >= 1 && num <= 25) return "N5 Extra";
@@ -10249,46 +9670,86 @@ function determineGroupForCategory(lessonKey) {
     if (num >= 51 && num <= 75) return "N3 Extra";
     if (num >= 76 && num <= 100) return "N2 Extra";
     if (num >= 101 && num <= 125) return "N1 Extra";
-  } else if (baseKey.match(/^Listening\s+(\d+)/i)) {
-    const num = parseInt(baseKey.match(/^Listening\s+(\d+)/i)[1], 10);
-    if (num >= 1 && num <= 58) return "N5 Listening";
-    if (num >= 59 && num <= 116) return "N4 Listening";
-    if (num >= 117 && num <= 174) return "N3 Listening";
-    if (num >= 175 && num <= 232) return "N2 Listening";
-    if (num >= 233 && num <= 290) return "N1 Listening";
   } else if (baseKey.match(/^Genki\s+(\d+)/i)) {
     const num = parseInt(baseKey.match(/^Genki\s+(\d+)/i)[1], 10);
     if (num >= 1 && num <= 12) return "N5 Genki";
     if (num >= 13 && num <= 23) return "N4 Genki";
-  } else if (baseKey.match(/^(N[1-5])\s+Kanji/i)) {
-    return "Kanji";
   } else {
-    if (baseKey.endsWith(" G5")) return "N5 Grammer Others";
-    if (baseKey.endsWith(" G4")) return "N4 Grammer Others";
-    if (baseKey.endsWith(" G3")) return "N3 Grammer Others";
-    if (baseKey.endsWith(" G2")) return "N2 Grammer Others";
-    if (baseKey.endsWith(" G1")) return "N1 Grammer Others";
     if (baseKey.endsWith(" E5")) return "N5 Extra";
     if (baseKey.endsWith(" E4")) return "N4 Extra";
     if (baseKey.endsWith(" E3")) return "N3 Extra";
     if (baseKey.endsWith(" E2")) return "N2 Extra";
     if (baseKey.endsWith(" E1")) return "N1 Extra";
-    if (baseKey.endsWith(" L5")) return "N5 Listening";
-    if (baseKey.endsWith(" L4")) return "N4 Listening";
-    if (baseKey.endsWith(" L3")) return "N3 Listening";
-    if (baseKey.endsWith(" L2")) return "N2 Listening";
-    if (baseKey.endsWith(" L1")) return "N1 Listening";
-    if (baseKey.endsWith(" D5")) return "N5 Dumps";
-    if (baseKey.endsWith(" D4")) return "N4 Dumps";
-    if (baseKey.endsWith(" D3")) return "N3 Dumps";
-    if (baseKey.endsWith(" D2")) return "N2 Dumps";
-    if (baseKey.endsWith(" D1")) return "N1 Dumps";
     return "Others";
   }
   return "Others";
 }
 
 let activeSearchResultIndex = -1;
+
+// Gather searchable vocab lists across BOTH Custom Order (currentWordsDb)
+// and Original Order (currentOriginalWordsDb), avoiding duplicate rows for
+// words already present in Custom Order of the same category.
+function getSearchableVocabEntries() {
+  const reservedKeys = new Set([
+    "Search Results",
+    "Search Results - Hard",
+    "Show All Words",
+    "Same Meaning",
+    "Same Romaji",
+    "Similar Words",
+    "Multi-Category View"
+  ]);
+
+  const entries = [];
+  const customSeenByBase = new Map();
+
+  for (const lessonKey in currentWordsDb) {
+    if (reservedKeys.has(lessonKey) || lessonKey.startsWith("Search Results")) continue;
+    const list = currentWordsDb[lessonKey];
+    if (!Array.isArray(list) || list.length === 0) continue;
+
+    const lessonBase = lessonKey.endsWith(" - Hard") ? lessonKey.slice(0, -7) : lessonKey;
+    if (!customSeenByBase.has(lessonBase)) customSeenByBase.set(lessonBase, new Set());
+    const seen = customSeenByBase.get(lessonBase);
+
+    list.forEach(w => {
+      if (w) {
+        seen.add(`${(w.japanese || '').trim()}::${(w.english || '').trim()}`);
+      }
+    });
+
+    entries.push({
+      lessonKey,
+      lessonBase,
+      orderMode: 'custom',
+      words: list
+    });
+  }
+
+  for (const lessonKey in currentOriginalWordsDb) {
+    if (reservedKeys.has(lessonKey) || lessonKey.startsWith("Search Results") || lessonKey.endsWith(" - Hard")) continue;
+    const list = currentOriginalWordsDb[lessonKey];
+    if (!Array.isArray(list) || list.length === 0) continue;
+
+    const lessonBase = lessonKey;
+    const seenInCustom = customSeenByBase.get(lessonBase);
+    const filteredList = seenInCustom
+      ? list.filter(w => w && !seenInCustom.has(`${(w.japanese || '').trim()}::${(w.english || '').trim()}`))
+      : list;
+
+    if (filteredList.length === 0) continue;
+
+    entries.push({
+      lessonKey,
+      lessonBase,
+      orderMode: 'original',
+      words: filteredList
+    });
+  }
+
+  return entries;
+}
 
 function initGlobalSearch() {
   const searchInput = document.getElementById('global-search-input');
@@ -10310,7 +9771,7 @@ function initGlobalSearch() {
       const currentL = currentSettings.currentLesson;
       const currentLHard = currentL + " - Hard";
 
-      const targetDb = getActiveDb();
+      const searchableEntries = getSearchableVocabEntries();
 
       const isSingleKanji = isSingleKanjiSearch(trimmedVal);
       const targetKanji = trimmedVal;
@@ -10320,20 +9781,19 @@ function initGlobalSearch() {
         const matches = [];
         const seenInDropdown = new Set();
 
-        for (const lessonKey in targetDb) {
-          if (lessonKey === "Search Results" || lessonKey === "Search Results - Hard") continue;
-          const list = targetDb[lessonKey] || [];
-          const isCurrentCat = (lessonKey === currentL || lessonKey === currentLHard);
+        for (const entry of searchableEntries) {
+          const isCurrentCat = (entry.lessonKey === currentL || entry.lessonKey === currentLHard);
 
-          list.forEach(w => {
+          entry.words.forEach(w => {
             const meta = getWordKanjiMeta(w, targetKanji);
             if (meta.hasTarget) {
-              const dupKey = `${(w.japanese || '').trim()}::${(w.english || '').trim()}::${(w.kanji || '').trim()}::${lessonKey}`;
+              const dupKey = `${(w.japanese || '').trim()}::${(w.english || '').trim()}::${(w.kanji || '').trim()}::${entry.lessonBase}`;
               if (!seenInDropdown.has(dupKey)) {
                 seenInDropdown.add(dupKey);
                 matches.push({
                   word: w,
-                  lessonKey: lessonKey,
+                  lessonKey: entry.lessonKey,
+                  orderMode: entry.orderMode,
                   isCurrentCat: isCurrentCat,
                   targetKanji: targetKanji,
                   _kanjiMeta: meta
@@ -10350,12 +9810,10 @@ function initGlobalSearch() {
         const group2 = []; // exact match
         const group3 = []; // partial match
 
-        for (const lessonKey in targetDb) {
-          if (lessonKey === "Search Results" || lessonKey === "Search Results - Hard") continue;
-          const list = targetDb[lessonKey] || [];
-          const isCurrentCat = (lessonKey === currentL || lessonKey === currentLHard);
+        for (const entry of searchableEntries) {
+          const isCurrentCat = (entry.lessonKey === currentL || entry.lessonKey === currentLHard);
 
-          list.forEach(w => {
+          entry.words.forEach(w => {
             const engLower = (w.english || "").toLowerCase();
             const romajiLower = (w.romaji || "").toLowerCase();
             const jpLower = (w.japanese || "").toLowerCase();
@@ -10370,7 +9828,8 @@ function initGlobalSearch() {
               const isExact = (engLower === query || romajiLower === query || jpLower === query || kanjiLower === query);
               const item = {
                 word: w,
-                lessonKey: lessonKey
+                lessonKey: entry.lessonKey,
+                orderMode: entry.orderMode
               };
               if (isCurrentCat) {
                 group1.push(item);
@@ -10411,7 +9870,7 @@ function initGlobalSearch() {
           // Display Lesson and category
           const isHardWord = res.lessonKey.endsWith(" - Hard");
           const lessonBase = isHardWord ? res.lessonKey.replace(" - Hard", "") : res.lessonKey;
-          const categoryName = isHardWord ? "Hard" : "Normal";
+          const categoryName = (res.orderMode === 'original') ? "Original" : (isHardWord ? "Hard" : "Normal");
           
           const metaBadge = (isSingleKanji && res._kanjiMeta)
             ? (res._kanjiMeta.otherCount === 0
@@ -10441,55 +9900,6 @@ function initGlobalSearch() {
             // Click handler
             stopSpeech();
 
-            if (isUltimateMode() || isOnlyN4AndN5Mode()) {
-              currentSettings.currentLesson = lessonBase;
-              currentSettings.isHard = isHardWord;
-              
-              if (!currentSettings.lastGroupCategories) {
-                currentSettings.lastGroupCategories = {};
-              }
-              currentSettings.lastGroupCategories[isOnlyN4AndN5Mode() ? "Only N4 and N5" : "Ultimate"] = lessonBase;
-
-              const selectLesson = document.getElementById('select-lesson');
-              if (selectLesson) selectLesson.value = lessonBase;
-              
-              const normalRadio = document.getElementById('mode-normal');
-              const hardRadio = document.getElementById('mode-hard');
-              if (isHardWord) {
-                if (hardRadio) hardRadio.checked = true;
-              } else {
-                if (normalRadio) normalRadio.checked = true;
-              }
-              
-              saveSettings();
-              renderCards();
-              
-              const activeWords = getActiveWords();
-              const idx = activeWords.findIndex(w => w.japanese === res.word.japanese && w.english === res.word.english);
-              
-              if (idx >= 0) {
-                currentSettings.focusedWordIndex = idx;
-                currentSettings.selectedWordIndices = [idx];
-                saveSettings();
-                renderCards();
-                
-                setTimeout(() => {
-                  const card = document.querySelector(`.vocab-card[data-index="${idx}"]`);
-                  if (card) {
-                    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    card.focus();
-                  }
-                  speakText(cleanJapaneseSpeakText(res.word.japanese), 'ja');
-                }, 100);
-              }
-              
-              searchInput.value = "";
-              localStorage.removeItem('n5_search_term');
-              if (btnClear) btnClear.classList.add('hidden');
-              searchResults.classList.add('hidden');
-              return;
-            }
-            
             // Switch DB Group if it has changed
             const targetGroup = determineGroupForCategory(res.lessonKey);
             if (targetGroup !== currentSettings.activeDbGroup) {
@@ -10499,9 +9909,12 @@ function initGlobalSearch() {
               populateQuizSetupLessons();
             }
 
-            // Switch lesson and difficulty
+            // Switch lesson, order mode, and difficulty
+            const targetOrderMode = res.orderMode === 'original' ? 'original' : 'custom';
             currentSettings.currentLesson = lessonBase;
-            currentSettings.isHard = isHardWord;
+            currentSettings.isHard = (targetOrderMode === 'custom') ? isHardWord : false;
+            currentSettings.manualOrderMode = targetOrderMode;
+            syncOrderModeForCategoryNavigation(lessonBase, targetOrderMode);
             
             // Update lastGroupCategories for that group
             if (!currentSettings.lastGroupCategories) {
@@ -10653,13 +10066,12 @@ function triggerSearchResultsCategory() {
   const results = [];
   const uniqueKeys = new Set();
   const db = getActiveDb();
+  const searchableEntries = getSearchableVocabEntries();
 
   if (isSingleKanji) {
     const matchedItems = [];
-    for (const key in db) {
-      if (key === "Search Results" || key === "Search Results - Hard") continue;
-      const list = db[key] || [];
-      list.forEach(w => {
+    for (const entry of searchableEntries) {
+      entry.words.forEach(w => {
         const meta = getWordKanjiMeta(w, targetKanji);
         if (meta.hasTarget) {
           const dupKey = `${(w.japanese || '').trim()}::${(w.english || '').trim()}::${(w.kanji || '').trim()}`;
@@ -10678,10 +10090,8 @@ function triggerSearchResultsCategory() {
     matchedItems.sort((a, b) => sortWordsByOtherKanjiCount(a, b, targetKanji));
     matchedItems.forEach(item => results.push(item.word));
   } else {
-    for (const key in db) {
-      if (key === "Search Results" || key === "Search Results - Hard") continue;
-      const list = db[key] || [];
-      list.forEach(w => {
+    for (const entry of searchableEntries) {
+      entry.words.forEach(w => {
         const engMatch = (w.english || "").toLowerCase().includes(query);
         const romajiMatch = (w.romaji || "").toLowerCase().includes(query);
         const jpMatch = (w.japanese || "").toLowerCase().includes(query);
@@ -10797,27 +10207,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnAddCategory = document.getElementById('btn-add-category');
   if (btnAddCategory) {
     btnAddCategory.addEventListener('click', createCustomCategory);
-  }
-
-  // Partition category toggle (Move to Dumps / Move to Main)
-  const btnPartitionCategory = document.getElementById('btn-partition-category');
-  if (btnPartitionCategory) {
-    btnPartitionCategory.addEventListener('click', () => {
-      if (!isUltimateMode()) return;
-      const cat = currentSettings.currentLesson;
-      if (!cat) return;
-      const reserved = ["Show All Words", "Similar Words", "Same Meaning", "Same Romaji", "Search Results"];
-      if (reserved.includes(cat)) {
-        showToast("Cannot move this view.", "danger");
-        return;
-      }
-      const curPart = getUltimateCategoryPartition(cat);
-      const nextPart = (curPart === 'Main') ? 'Dumps' : 'Main';
-      setUltimateCategoryPartition(cat, nextPart);
-      showToast(`Category "${cleanCategoryNameForUI(cat)}" moved to ${nextPart}`, "success");
-      populateLessonsDropdown();
-      renderCards();
-    });
   }
 
   // Reorder Categories listeners
@@ -11024,6 +10413,11 @@ document.addEventListener('DOMContentLoaded', () => {
     btnConfirmCopy.addEventListener('click', executeCategoryWordCopy);
   }
 
+  const btnCatSelBack = document.getElementById('btn-cat-sel-back');
+  if (btnCatSelBack) {
+    btnCatSelBack.addEventListener('click', toggleCategorySelectorBackToGroups);
+  }
+
   const catSelSearchInput = document.getElementById('input-cat-sel-search');
   const catSelDropdown = document.getElementById('select-copy-destination');
 
@@ -11035,21 +10429,44 @@ document.addEventListener('DOMContentLoaded', () => {
     catSelSearchInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
-        if (catSelDropdown && catSelDropdown.options.length > 0 && !catSelDropdown.options[0].disabled) {
-          catSelDropdown.selectedIndex = 0;
-          catSelDropdown.value = catSelDropdown.options[0].value;
-          executeCategoryWordCopy();
+        if (catSelDropdown && catSelDropdown.options.length > 0) {
+          const curIdx = catSelDropdown.selectedIndex >= 0 ? catSelDropdown.selectedIndex : 0;
+          const opt = catSelDropdown.options[curIdx] || catSelDropdown.options[0];
+          if (opt && !opt.disabled) {
+            catSelDropdown.selectedIndex = curIdx;
+            catSelDropdown.value = opt.value;
+            executeCategoryWordCopy();
+          }
         }
       } else if (e.key === 'ArrowDown') {
         e.preventDefault();
-        if (catSelDropdown) {
-          catSelDropdown.focus();
+        if (catSelDropdown && catSelDropdown.options.length > 0) {
+          const maxIdx = catSelDropdown.options.length - 1;
+          const curIdx = catSelDropdown.selectedIndex >= 0 ? catSelDropdown.selectedIndex : 0;
+          const nextIdx = Math.min(maxIdx, curIdx + 1);
+          if (!catSelDropdown.options[nextIdx].disabled) {
+            catSelDropdown.selectedIndex = nextIdx;
+            catSelDropdown.value = catSelDropdown.options[nextIdx].value;
+          }
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (catSelDropdown && catSelDropdown.options.length > 0) {
+          const curIdx = catSelDropdown.selectedIndex >= 0 ? catSelDropdown.selectedIndex : 0;
+          const prevIdx = Math.max(0, curIdx - 1);
+          if (!catSelDropdown.options[prevIdx].disabled) {
+            catSelDropdown.selectedIndex = prevIdx;
+            catSelDropdown.value = catSelDropdown.options[prevIdx].value;
+          }
         }
       }
     });
   }
 
   if (catSelDropdown) {
+    catSelDropdown.addEventListener('dblclick', () => {
+      executeCategoryWordCopy();
+    });
     catSelDropdown.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
@@ -11070,6 +10487,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnSaveWord) {
     btnSaveWord.addEventListener('click', saveWordEditChanges);
   }
+  initSyncWordInEditModal();
 
   // Open WaniKani links when clicking on Kanji label in Edit Word Modal
   const labelEditKanji = document.querySelector('label[for="edit-word-kanji"]');
@@ -11152,6 +10570,7 @@ document.addEventListener('DOMContentLoaded', () => {
       stopSpeech();
       const val = e.target.value;
       currentSettings.currentLesson = val;
+      syncOrderModeForCategoryNavigation(val, null);
       if (val !== 'Multi-Category View') {
         if (currentSettings.multiCategoryConfig) {
           currentSettings.multiCategoryConfig.active = false;
@@ -11229,10 +10648,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
-  const btnQuickG = document.getElementById('btn-quick-grammer');
-  if (btnQuickG) {
-    btnQuickG.addEventListener('click', () => switchCategoryType('G'));
-  }
   const btnQuickE = document.getElementById('btn-quick-extra');
   if (btnQuickE) {
     btnQuickE.addEventListener('click', () => switchCategoryType('E'));
@@ -11291,7 +10706,108 @@ document.addEventListener('DOMContentLoaded', () => {
     btnCopyC.addEventListener('click', copyCurrentCategoryToClipboardNewFormat);
   }
   document.getElementById('btn-clipboard').addEventListener('click', copySettingsToClipboard);
+  const btnCopyMainConfig = document.getElementById('btn-copy-main-config');
+  if (btnCopyMainConfig) {
+    btnCopyMainConfig.addEventListener('click', copyMainConfigToClipboard);
+  }
   document.getElementById('btn-reset-cache').addEventListener('click', resetCache);
+
+  // Original Order, Make as Original, Create Custom Order, Show Only, Hide Category Words, Priority Order, All Counts listeners
+  const btnToggleOrder = document.getElementById('btn-toggle-order');
+  if (btnToggleOrder) {
+    btnToggleOrder.addEventListener('click', toggleOrderMode);
+  }
+  const btnMakeOriginal = document.getElementById('btn-make-original');
+  if (btnMakeOriginal) {
+    btnMakeOriginal.addEventListener('click', openMakeOriginalModal);
+  }
+  const inputMakeOrigCount = document.getElementById('input-make-original-count');
+  if (inputMakeOrigCount) {
+    inputMakeOrigCount.addEventListener('input', updateMakeOriginalPreview);
+  }
+  const btnConfirmMakeOrig = document.getElementById('btn-confirm-make-original');
+  if (btnConfirmMakeOrig) {
+    btnConfirmMakeOrig.addEventListener('click', confirmMakeOriginalOrder);
+  }
+  const btnCreateCustomOrder = document.getElementById('btn-create-custom-order');
+  if (btnCreateCustomOrder) {
+    btnCreateCustomOrder.addEventListener('click', createCustomOrderFromOriginal);
+  }
+  const btnEditShowOnly = document.getElementById('btn-edit-show-only');
+  if (btnEditShowOnly) {
+    btnEditShowOnly.addEventListener('click', openOthersShowOnlyModal);
+  }
+  const btnHideCatWords = document.getElementById('btn-hide-category-words');
+  if (btnHideCatWords) {
+    btnHideCatWords.addEventListener('click', openHideCategoryWordsModal);
+  }
+  const btnShowOnlyAll = document.getElementById('btn-show-only-select-all');
+  if (btnShowOnlyAll) {
+    btnShowOnlyAll.addEventListener('click', (e) => {
+      e.preventDefault();
+      currentSettings.othersHiddenGroups = [];
+      saveSettings();
+      renderOthersShowOnlyList();
+      renderCards();
+    });
+  }
+  const btnShowOnlyClear = document.getElementById('btn-show-only-clear-all');
+  if (btnShowOnlyClear) {
+    btnShowOnlyClear.addEventListener('click', (e) => {
+      e.preventDefault();
+      currentSettings.othersHiddenGroups = [...getPriorityOrder()];
+      saveSettings();
+      renderOthersShowOnlyList();
+      renderCards();
+    });
+  }
+  const btnHideCatAll = document.getElementById('btn-hide-cat-words-select-all');
+  if (btnHideCatAll) {
+    btnHideCatAll.addEventListener('click', (e) => {
+      e.preventDefault();
+      currentSettings.hiddenOthersCategories = [...getOthersDatabaseCategories()];
+      saveSettings();
+      renderHideCategoryWordsList();
+      renderCards();
+    });
+  }
+  const btnHideCatClear = document.getElementById('btn-hide-cat-words-clear-all');
+  if (btnHideCatClear) {
+    btnHideCatClear.addEventListener('click', (e) => {
+      e.preventDefault();
+      currentSettings.hiddenOthersCategories = [];
+      saveSettings();
+      renderHideCategoryWordsList();
+      renderCards();
+    });
+  }
+  const btnOpenPriorityOrder = document.getElementById('btn-open-priority-order');
+  if (btnOpenPriorityOrder) {
+    btnOpenPriorityOrder.addEventListener('click', () => {
+      const settingsModalEl = document.getElementById('modal-settings');
+      if (settingsModalEl) settingsModalEl.classList.add('hidden');
+      openPriorityOrderModal();
+    });
+  }
+  const btnPriorityReset = document.getElementById('btn-priority-reset-default');
+  if (btnPriorityReset) {
+    btnPriorityReset.addEventListener('click', () => {
+      priorityOrderWorkingList = [...DEFAULT_PRIORITY_ORDER];
+      renderPriorityOrderList();
+    });
+  }
+  const btnSavePriority = document.getElementById('btn-save-priority-order');
+  if (btnSavePriority) {
+    btnSavePriority.addEventListener('click', savePriorityOrderSettings);
+  }
+  const btnShowAllCounts = document.getElementById('btn-show-all-counts');
+  if (btnShowAllCounts) {
+    btnShowAllCounts.addEventListener('click', () => {
+      const settingsModalEl = document.getElementById('modal-settings');
+      if (settingsModalEl) settingsModalEl.classList.add('hidden');
+      openAllCountsModal();
+    });
+  }
 
   // Show Kanji Info Checkbox in Settings
   const chkShowKanjiInfo = document.getElementById('chk-show-kanji-info');
@@ -11323,26 +10839,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // N4 Special Verbs Checkbox in Settings
-  const chkSpecialVerbsN4 = document.getElementById('chk-special-verbs-n4');
-  if (chkSpecialVerbsN4) {
-    chkSpecialVerbsN4.checked = Boolean(currentSettings.specialVerbsN4Enabled);
-    chkSpecialVerbsN4.addEventListener('change', (e) => {
-      currentSettings.specialVerbsN4Enabled = Boolean(e.target.checked);
-      try {
-        localStorage.setItem('n5_special_verbs_n4', currentSettings.specialVerbsN4Enabled ? 'true' : 'false');
-      } catch (err) {}
-      seedSpecialVerbCategoriesIntoDb();
-      if (typeof invalidateSearchIndex === 'function') {
-        invalidateSearchIndex();
-      }
-      populateLessonsDropdown();
-      saveSettings();
-      renderCards();
-      showToast(currentSettings.specialVerbsN4Enabled ? "N4 Special Verbs: ON" : "N4 Special Verbs: OFF", "info");
-    });
-  }
-
   // Settings Toggle
   const settingsToggle = document.getElementById('settings-toggle');
   if (settingsToggle) {
@@ -11363,17 +10859,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const handleDbSelectionChange = (changedSource) => {
     syncActiveGroupFromSettingsDropdowns(changedSource);
     const targetGroup = currentSettings.activeDbGroup || "N5 Lessons";
-    if (isUltimateMode()) {
-      try {
-        const rawPart = localStorage.getItem('ultimate_category_partitions');
-        if (rawPart) {
-          currentSettings.ultimateCategoryPartitions = { ...(currentSettings.ultimateCategoryPartitions || {}), ...JSON.parse(rawPart) };
-        }
-      } catch (e) {}
-      if (typeof appUltimateSettings !== 'undefined' && appUltimateSettings && appUltimateSettings.ultimateCategoryPartitions) {
-        currentSettings.ultimateCategoryPartitions = { ...appUltimateSettings.ultimateCategoryPartitions, ...(currentSettings.ultimateCategoryPartitions || {}) };
-      }
-    }
     if (currentSettings.multiCategoryConfig) {
       currentSettings.multiCategoryConfig.active = false;
     }
@@ -11385,6 +10870,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!currentSettings.lastGroupCategories) currentSettings.lastGroupCategories = {};
       currentSettings.lastGroupCategories[targetGroup] = currentSettings.currentLesson;
     }
+    syncOrderModeForCategoryNavigation(currentSettings.currentLesson, null);
     saveSettings();
     populateLessonsDropdown();
     renderCards();
@@ -11395,18 +10881,7 @@ document.addEventListener('DOMContentLoaded', () => {
     selectDbLevel.addEventListener('change', () => handleDbSelectionChange('level'));
   }
   if (selectDbGroup) {
-    selectDbGroup.addEventListener('change', (e) => {
-      if (e.target.value === "Kanji" || e.target.value === "Ultimate" || e.target.value === "Others") {
-        if (selectDbLevel) {
-          const lg = selectDbLevel.closest('.quiz-option-group');
-          if (lg) lg.style.display = "none";
-        }
-      } else {
-        if (selectDbLevel) {
-          const lg = selectDbLevel.closest('.quiz-option-group');
-          if (lg) lg.style.display = "block";
-        }
-      }
+    selectDbGroup.addEventListener('change', () => {
       handleDbSelectionChange('group');
       closeActiveModal();
     });
@@ -12038,12 +11513,6 @@ document.addEventListener('DOMContentLoaded', () => {
           switchCategoryType('L');
         }
         break;
-      case 'g':
-      case 'G':
-        if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
-        e.preventDefault();
-        switchCategoryType('G');
-        break;
       case 'e':
       case 'E':
         if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
@@ -12387,16 +11856,8 @@ function handleShiftDigit(digit) {
   
   const currentGroup = currentSettings.activeDbGroup || "N5 Lessons";
   let mode = "Lesson";
-  if (currentGroup.includes("Kanji")) {
-    mode = "Kanji";
-  } else if (currentGroup.includes("Grammer")) {
-    mode = "Grm";
-  } else if (currentGroup.includes("Extra")) {
+  if (currentGroup.includes("Extra")) {
     mode = "Extra";
-  } else if (currentGroup.includes("Sentences")) {
-    mode = "Sentence";
-  } else if (currentGroup.includes("Listening")) {
-    mode = "Listening";
   } else if (currentGroup.includes("Genki")) {
     mode = "Genki";
   }
@@ -12426,64 +11887,44 @@ function switchLessonOrKanjiDirectly(num, mode) {
   let targetGroup = "";
   let categoryName = "";
   
-  if (mode === "Kanji") {
-    if (num < 1) num = 1;
-    if (num > 5) num = 5;
-    targetGroup = "Kanji";
-    categoryName = `N${num} Kanji`;
-  } else {
-    const active = currentSettings.activeDbGroup || "N5 Lessons";
-    let level = "N5";
-    let levelIndex = 0;
-    if (active.startsWith("N4")) { level = "N4"; levelIndex = 1; }
-    else if (active.startsWith("N3")) { level = "N3"; levelIndex = 2; }
-    else if (active.startsWith("N2")) { level = "N2"; levelIndex = 3; }
-    else if (active.startsWith("N1")) { level = "N1"; levelIndex = 4; }
+  const active = currentSettings.activeDbGroup || "N5 Lessons";
+  let level = "N5";
+  let levelIndex = 0;
+  if (active.startsWith("N4")) { level = "N4"; levelIndex = 1; }
+  else if (active.startsWith("N3")) { level = "N3"; levelIndex = 2; }
+  else if (active.startsWith("N2")) { level = "N2"; levelIndex = 3; }
+  else if (active.startsWith("N1")) { level = "N1"; levelIndex = 4; }
 
-    if (num < 1) num = 1;
-    
-    if (mode === "Grm" || mode === "Grammer" || mode === "Extra" || mode === "Lesson" || mode === "Sentence") {
-      prefix = (mode === "Grammer") ? "Grm" : mode;
-      targetGroup = `${level} ${mode === "Lesson" ? "Lessons" : mode === "Sentence" ? "Sentences" : (mode === "Grm" || mode === "Grammer") ? "Grammer" : mode}`;
-      let baseStart = levelIndex * 25 + 1; // N5: 1, N4: 26, N3: 51, N2: 76, N1: 101
-      let baseEnd = baseStart + 24;        // N5: 25, N4: 50, N3: 75, N2: 100, N1: 125
-      let internalNum = num;
-      if (num >= baseStart && num <= baseEnd) {
-        internalNum = num;
-      } else if (num >= 1 && num <= 25) {
-        internalNum = (baseStart - 1) + num;
-      } else if (num < 1) {
-        internalNum = baseStart;
-      } else {
-        internalNum = baseEnd;
-      }
-      categoryName = `${prefix} ${String(internalNum).padStart(2, '0')}`;
-    } else if (mode === "Listening") {
-      prefix = "Listening";
-      max = 58;
-      min = 1;
-      targetGroup = `${level} Listening`;
-      if (num < min) num = min;
-      if (num > max) num = max;
-      let internalNum = num + (levelIndex * 58);
-      categoryName = `${prefix} ${String(internalNum).padStart(2, '0')}`;
-    } else if (mode === "Genki") {
-      prefix = "Genki";
-      targetGroup = `${level} Genki`;
-      if (level === "N5") {
-        min = 1;
-        max = 12;
-      } else if (level === "N4") {
-        min = 13;
-        max = 23;
-      } else {
-        min = 1;
-        max = 12;
-      }
-      if (num < min) num = min;
-      if (num > max) num = max;
-      categoryName = `${prefix} ${String(num).padStart(2, '0')}`;
+  if (num < 1) num = 1;
+  
+  if (mode === "Extra" || mode === "Lesson") {
+    const prefix = mode;
+    targetGroup = `${level} ${mode === "Lesson" ? "Lessons" : mode}`;
+    let baseStart = levelIndex * 25 + 1; // N5: 1, N4: 26, N3: 51, N2: 76, N1: 101
+    let baseEnd = baseStart + 24;        // N5: 25, N4: 50, N3: 75, N2: 100, N1: 125
+    let internalNum = num;
+    if (num >= baseStart && num <= baseEnd) {
+      internalNum = num;
+    } else if (num >= 1 && num <= 25) {
+      internalNum = (baseStart - 1) + num;
+    } else if (num < 1) {
+      internalNum = baseStart;
+    } else {
+      internalNum = baseEnd;
     }
+    categoryName = `${prefix} ${String(internalNum).padStart(2, '0')}`;
+  } else if (mode === "Genki") {
+    const prefix = "Genki";
+    targetGroup = `${level} Genki`;
+    let min = 1;
+    let max = 12;
+    if (level === "N4") {
+      min = 13;
+      max = 23;
+    }
+    if (num < min) num = min;
+    if (num > max) num = max;
+    categoryName = `${prefix} ${String(num).padStart(2, '0')}`;
   }
   
   if (currentSettings.multiCategoryConfig) {
@@ -12491,6 +11932,7 @@ function switchLessonOrKanjiDirectly(num, mode) {
   }
   currentSettings.activeDbGroup = targetGroup;
   currentSettings.currentLesson = categoryName;
+  syncOrderModeForCategoryNavigation(categoryName, null);
   currentSettings.focusedWordIndex = -1;
   currentSettings.selectedWordIndices = [];
   

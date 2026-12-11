@@ -1,0 +1,102 @@
+Copy Clipboard logic -> should work only copy configuration of current database
+
+
+
+Original Order -> 
+    Initially make Original Order as blank, give me an button, make as original
+    that will be giving option to select the number, if 5 is selected, then current category and right to 
+    current category 4 categories to be marked as Original Order, 
+    Basically i want to preserve initial order, and later even if i update the words order, i can still be able
+    to just check original order how it was initially.
+
+    Give me an button -> Original Button, clicking on it, it will switch to Original Order,
+    when we are in Original Order, clicking on Switch to Custom Order, it should take us back to custom order.
+    The Original Order info also should be saved as current database configuration.
+
+Priority Order ->
+    When we are in Original Order, and doing changes it will do changes in original order.
+    (should not impact custom order anything)
+    same way for Custom order change.
+
+    Doing Import when we are in Original Order should update the that data in Original order, 
+    import when we are in Custom order should update in the Custom Order.
+
+    For Original Order, no need of Hard and Normal, it is only single, so no need to switch.
+    Custom Order (or) Original Order information should be present in url itself
+
+    If an category is empty then by default we will be in Original Order.
+    Clicking on Create Custom Order button should crate me custom order as is using Original Order, but
+    When we are in Custom Order, if an word block is already present in any of the previous lessons, then 
+    dont add that block in custom order, but it should still be present in Original Order.
+
+    Give me one option to configure priority Order when i click on Setting Icon,
+    Default Priority N5 Lessons, N4 Lessons, N5 Genki, N4 Genki, N5 Extra, N4 Extra .... ("Others" is not considered)
+    
+    The categories present in "Others" database will always has only Custom Order, no such
+    thing as Original Order here.
+
+    When i'm in "Others" database, Give "Edit Show Only Option" button, give checkboxes 
+     "N5 Lessons", "N4 Lessons", "N5 Genki"..
+    in the order of Priority order, if any check box is disabled then dont show vocab present in that.
+    (this check is based on only Custom Order, not based on the Original order)
+
+-------------------------
+Make Category name to be of max 50 characters, always make the Category dropdown as fixed lenght 
+irrespective of how many characters it has.
+
+Show Total Vocab count, and How Vocab Completed, 
+Completed Count = Words count of vocab present in it's left side categories.
+Remaining Count = Words count in current category + all right side categories.
+
+This information should be show for every Group.
+
+All in Setting Icon, when i click on show all counts button, then show all Vocabs count
+For Each Group "N5 Lessons", "N4 Lessons", "N5 Genki".. as per the priority Order and then at last
+"Others" Category.
+
+Show Count of Hard and Normal seperatly and also total words
+Show this data in table fromat.
+
+Show total counts of all Hards, All Normals and all total words before the "Others" category counts.
+
+"Others" category count will be shown only after the total counts row, after total counts row, show 
+some empty space and then show "Others" category count, since "Others' category basically has only information
+that was already present in Other Group, so this count should not be included in total counts.
+
+------------------------
+When i'm not in "Others" Database, then show me "Hide Category Words" button, clicking on it will show 
+check boxes one for each category present in "Others" categories, if an checkbox is clicked then hide the words
+present in that category. (this feature only when we are in custom order)
+
+Change "Lesson / Category" text to only "Category"
+
+Changing Order of categories, Edit Category, Delete category, New Category, Move these buttons some what below
+I should be seeing "Category" dropdown and "Normal" (or) "Hard" selection side by side, and then i should be seeing
+previous and next category button.
+Nothign else to be shown on the first line.
+
+--------------------
+Move to (or) copy to -> in the search results it should show result in the dropdown, and up
+and down arrows should allow me to select other options.
+
+move to, copy to -> 
+    By Default -> show picklist search result as categories present in "Others" database.
+    
+    But give me also back arrow button, clicking on it i should be able to select the group.
+    and once i select the group then it should show search results as the categories present in that group.
+
+
+----------------
+(new)
+
+Need to fix, how info for word works, 
+it should be based on romanji, and if an word has words seperated by "," then think those as seperate ones
+and if atleast one of those seperate one matches "points.js" then only show info of the points.js
+
+When doing kanji filter, consider, "お幾つ, 御幾つ" as 2 different kanjis
+and if in kanji filter we have "幾" and we dont have "御" then also should this word, since we are considering
+these as different kanjis
+
+also dont show words that dont have even an single kanji.
+Kanji filter purpose it to learn words that have those kanjis
+

@@ -1,0 +1,73 @@
+const appSettings = {
+  "flagCounts": {},
+  "currentLesson": "Lesson 01",
+  "isHard": false,
+  "displayMode": "big-english",
+  "customDisplayConfig": {
+    "lineCount": 3,
+    "lines": [
+      "english",
+      "japanese",
+      "romaji",
+      "kanji"
+    ],
+    "bigText": "line1",
+    "fontScale": "1"
+  },
+  "readingGap": "0",
+  "quizMode": "quiz1",
+  "quizOrder": "random",
+  "revealRomaji": false,
+  "focusedWordIndex": -1,
+  "selectedWordIndices": [],
+  "isSelectionModeActive": false,
+  "activeTagFilter": "",
+  "customCategories": [],
+  "groupCustomCategories": {},
+  "similarWordGroups": [],
+  "hiddenCategories": [],
+  "lastDestCategory": "",
+  "activeDbGroup": "N5 Lessons",
+  "showCategoryModeActive": true,
+  "showKanjiInfo": false,
+  "specialMode": false,
+  "customCategoryOrders": {},
+  "multiCategoryConfig": {
+    "active": false,
+    "categories": [],
+    "mode": "both"
+  },
+  "lastGroupCategories": {
+    "N5 Lessons": "Lesson 01",
+    "N5 Extra": "Extra 01",
+    "N5 Genki": "Genki 01",
+    "N4 Lessons": "Lesson 26",
+    "N4 Extra": "Extra 26",
+    "N4 Genki": "Genki 13",
+    "N3 Lessons": "Lesson 51",
+    "N3 Extra": "Extra 51",
+    "N2 Lessons": "Lesson 76",
+    "N2 Extra": "Extra 76",
+    "N1 Lessons": "Lesson 101",
+    "N1 Extra": "Extra 101",
+    "Others": "Dummy Category"
+  },
+  "clCategoryCount": 3,
+  "activeOrderMode": "original",
+  "priorityOrder": [
+    "N5 Lessons",
+    "N4 Lessons",
+    "N5 Genki",
+    "N4 Genki",
+    "N5 Extra",
+    "N4 Extra",
+    "N3 Lessons",
+    "N3 Extra",
+    "N2 Lessons",
+    "N2 Extra",
+    "N1 Lessons",
+    "N1 Extra"
+  ],
+  "othersHiddenGroups": [],
+  "hiddenOthersCategories": []
+};

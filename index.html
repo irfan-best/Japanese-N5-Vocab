@@ -55,219 +55,146 @@
   <!-- Main Grid / Page Content -->
   <main class="app-main">
     <div class="control-panel">
-      <!-- Lesson and Sub-list Selectors -->
-      <div class="panel-section selection-controls">
-        <div class="input-group">
-          <label for="select-lesson">Lesson / Category</label>
-          <div class="lesson-select-wrapper" style="display: flex; gap: 0.35rem; align-items: center;">
-            <select id="select-lesson" class="custom-select" style="flex: 1;">
-              <!-- Programmatically populated: Lesson 01 - Lesson 25, custom categories, Show All, Similar Words -->
-            </select>
-            <button id="btn-add-category" class="btn btn-secondary" title="Create Custom Category" style="padding: 0 0.65rem; height: 42px; font-weight: bold; font-size: 1.2rem;">+</button>
-            <button id="btn-rename-category" class="btn btn-secondary" title="Rename Current Category" style="padding: 0 0.55rem; height: 42px; display: inline-flex; align-items: center; justify-content: center;">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-            </button>
-            <button id="btn-delete-category" class="btn btn-danger" title="Delete Current Category" style="padding: 0 0.55rem; height: 42px; display: inline-flex; align-items: center; justify-content: center;">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-            </button>
-            <button id="btn-partition-category" class="btn btn-secondary hidden" title="Move Category to Dumps/Main" style="padding: 0 0.55rem; height: 42px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600;">
-              <span id="btn-partition-category-text">To Dump</span>
-            </button>
-            <button id="btn-reorder-categories" class="btn btn-secondary" title="Change Category Order (Drag & Drop)" style="padding: 0 0.55rem; height: 42px; display: inline-flex; align-items: center; justify-content: center;">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="7 15 12 20 17 15"></polyline>
-                <polyline points="7 9 12 4 17 9"></polyline>
-                <line x1="12" y1="4" x2="12" y2="20"></line>
-              </svg>
-            </button>
-            <button id="btn-multi-category" class="btn btn-secondary" title="View Multiple Categories" style="padding: 0 0.55rem; height: 42px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600; white-space: nowrap;">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 3px;">
-                <path d="M4 6h16M4 12h16M4 18h7"></path>
-                <polyline points="15 15 18 18 21 15"></polyline>
-              </svg>
-              <span>Multi</span>
-            </button>
-            <button id="btn-remove-from-other-categories" class="btn btn-secondary" title="Remove from other categories" style="padding: 0 0.65rem; height: 42px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600; white-space: nowrap;">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px;">
-                <polyline points="3 6 5 6 21 6"></polyline>
-                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-                <line x1="10" y1="11" x2="10" y2="17"></line>
-                <line x1="14" y1="11" x2="14" y2="17"></line>
-              </svg>
-              <span>Remove from other categories</span>
-            </button>
-            <button id="btn-kanji-vocab-filter" class="btn btn-secondary" title="Filter / Generate Category from Learned Kanjis" style="padding: 0 0.55rem; height: 42px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600; white-space: nowrap;">
-              <span style="font-size: 0.95rem; margin-right: 3px; font-weight: bold; color: var(--accent);">漢</span>
-              <span>Kanji Filter</span>
-            </button>
-            <button id="btn-kanji-report" class="btn btn-secondary" title="Kanji Report: Occurrence Counts for Excel" style="padding: 0 0.55rem; height: 42px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600; white-space: nowrap;">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px;">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-                <polyline points="10 9 9 9 8 9"></polyline>
-              </svg>
-              <span>Kanji Report</span>
-            </button>
-            <button id="btn-copy-lesson-cl" class="btn btn-secondary" title="Copy all vocabulary of current lesson (both Normal and Hard) - CL" style="padding: 0 0.55rem; height: 42px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; white-space: nowrap;">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 3px;">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-              <span>CL</span>
-            </button>
-            <button id="btn-import-lesson-icl" class="btn btn-secondary" title="Update vocabulary of current lesson - ICL" style="padding: 0 0.55rem; height: 42px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; white-space: nowrap;">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 3px;">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="17 8 12 3 7 8"></polyline>
-                <line x1="12" y1="3" x2="12" y2="15"></line>
-              </svg>
-              <span>ICL</span>
-            </button>
-            <div id="cl-count-control" class="cl-count-control" title="Number of categories to copy/update with CL & ICL (Default: 3)" style="height: 42px; display: inline-flex; align-items: center; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 0 0.45rem; gap: 0.3rem;">
-              <span style="font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); white-space: nowrap;">Cats:</span>
-              <input type="number" id="input-cl-cat-count" min="1" max="50" value="3" style="width: 42px; height: 26px; text-align: center; font-weight: 700; font-size: 0.85rem; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-tertiary); color: var(--text-primary); padding: 0 2px;">
-            </div>
-          </div>
+      <!-- First Line: Category Dropdown + Normal/Hard Toggle + Previous/Next Category -->
+      <div class="controls-first-line">
+        <div class="input-group category-select-group">
+          <label for="select-lesson">Category</label>
+          <select id="select-lesson" class="custom-select category-fixed-select">
+            <!-- Programmatically populated -->
+          </select>
         </div>
-
-        <div class="input-group toggle-group">
-          <span class="toggle-label">Category</span>
+        <div class="input-group toggle-group" id="toggle-group-normal-hard">
+          <span class="toggle-label">Mode</span>
           <div class="segmented-control">
             <input type="radio" id="mode-normal" name="lesson-type" value="normal" checked>
             <label for="mode-normal">Normal</label>
-            
             <input type="radio" id="mode-hard" name="lesson-type" value="hard">
             <label for="mode-hard">Hard</label>
           </div>
         </div>
-
-        <div class="input-group tag-filter-group" id="tag-filter-group">
-          <label for="select-tag-filter">Filter by Tag</label>
-          <select id="select-tag-filter" class="custom-select" style="min-width: 130px;">
-            <option value="">All Tags</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Display Options -->
-      <div class="panel-section display-controls">
-        <div class="input-group">
-          <div style="display: flex; align-items: center; gap: 0.4rem;">
-            <label for="select-display-mode" style="margin: 0;">Display Mode</label>
-            <button id="btn-custom-disp-gear" class="btn-custom-disp-gear hidden" title="Configure Custom Display Mode" aria-label="Configure Custom Display Mode" style="background: none; border: none; cursor: pointer; color: var(--accent); padding: 0; display: inline-flex; align-items: center; justify-content: center; line-height: 1;">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83-2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-            </button>
-          </div>
-          <select id="select-display-mode" class="custom-select">
-            <option value="big-english">Big English</option>
-            <option value="big-japanese">Big Japanese</option>
-            <option value="english-only">English Only</option>
-            <option value="japanese-only">Japanese Only</option>
-            <option value="romaji-only">Romaji Only</option>
-            <option value="kanji-only">Kanji Only</option>
-            <option value="custom">Custom</option>
-          </select>
-        </div>
-
-        <div class="input-group">
-          <label for="select-gap">Reading Gap</label>
-          <select id="select-gap" class="custom-select">
-            <option value="0">0 sec</option>
-            <option value="0.5">0.5 sec</option>
-            <option value="1">1 sec</option>
-            <option value="1.5">1.5 sec</option>
-            <option value="2">2 sec</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Hidden Categories -->
-      <div class="panel-section hidden-categories-controls" style="display: flex; flex-direction: column; gap: 0.5rem; min-width: 180px;">
-        <div class="input-group" style="width: 100%;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; width: 100%;">
-            <!-- <label style="font-weight: 500; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); margin: 0; display: block;">Hidden Categories</label> -->
-            <div id="hidden-categories-actions" style="display: flex; gap: 0.5rem; font-size: 0.75rem;">
-              <a href="#" id="btn-hide-select-all" style="color: var(--accent); text-decoration: none; font-weight: 600;">Select All</a>
-              <span style="color: var(--border-color);">|</span>
-              <a href="#" id="btn-hide-select-none" style="color: var(--accent); text-decoration: none; font-weight: 600;">Clear All</a>
-            </div>
-          </div>
-          <div id="hidden-categories-container" style="max-height: 100px; overflow-y: auto; border: 1px solid var(--border-color); padding: 0.5rem; border-radius: var(--radius-sm); display: flex; flex-direction: column; gap: 0.35rem; background-color: var(--bg-primary); width: 100%; box-sizing: border-box;">
-            <!-- Programmatically populated checkboxes -->
-          </div>
-        </div>
-      </div>
-
-      <!-- Actions Panel -->
-      <div class="panel-section action-controls">
-        <div class="action-buttons-grid">
-          <button id="btn-play-all" class="btn btn-primary btn-play">
-            <svg class="play-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-            <svg class="pause-icon hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
-            <span>Play All</span>
-          </button>
-          <button id="btn-quiz" class="btn btn-accent">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-            Quiz
-          </button>
-          <button id="btn-import" class="btn btn-secondary">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-            Import
-          </button>
-          <button id="btn-multi-category-mobile" class="btn btn-secondary" title="View Multiple Categories">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M4 6h16M4 12h16M4 18h7"></path>
-              <polyline points="15 15 18 18 21 15"></polyline>
-            </svg>
-            <span>Multi</span>
-          </button>
-          <button id="btn-kanji-vocab-filter-mobile" class="btn btn-secondary" title="Filter / Generate Category from Learned Kanjis">
-            <span style="font-size: 0.95rem; margin-right: 2px; font-weight: bold; color: var(--accent);">漢</span>
-            <span>Kanji</span>
-          </button>
-          <button id="btn-kanji-report-mobile" class="btn btn-secondary" title="Kanji Report: Occurrence Counts for Excel">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 2px;">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-              <line x1="16" y1="13" x2="8" y2="13"></line>
-              <line x1="16" y1="17" x2="8" y2="17"></line>
-            </svg>
-            <span>Report</span>
-          </button>
-          <button id="btn-copy-lesson-cl-mobile" class="btn btn-secondary" title="Copy Current Lesson (CL)">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 2px;">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-            <span>CL</span>
-          </button>
-          <button id="btn-import-lesson-icl-mobile" class="btn btn-secondary" title="Update Current Lesson (ICL)">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 2px;">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="17 8 12 3 7 8"></polyline>
-              <line x1="12" y1="3" x2="12" y2="15"></line>
-            </svg>
-            <span>ICL</span>
-          </button>
-          <div id="cl-count-control-mobile" class="cl-count-control-mobile" title="Number of categories for CL & ICL" style="display: none; align-items: center; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 0 0.4rem; gap: 0.25rem;">
-            <span style="font-size: 0.72rem; font-weight: 600; color: var(--text-secondary); white-space: nowrap;">Cats:</span>
-            <input type="number" id="input-cl-cat-count-mobile" min="1" max="50" value="3" style="width: 38px; height: 26px; text-align: center; font-weight: 700; font-size: 0.85rem; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-tertiary); color: var(--text-primary); padding: 0;">
-          </div>
-        </div>
-        <div class="action-nav-row">
+        <div class="first-line-nav-buttons">
           <button id="btn-nav-prev-cat" class="btn btn-secondary btn-cat-nav" title="Previous Category (Ctrl+Left)" aria-label="Previous Category">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
           </button>
-          <div id="quick-lge-group" class="quick-lge-group">
-            <button id="btn-quick-lesson" class="btn btn-secondary btn-lge" title="Switch to Lesson (L)">L</button>
-            <button id="btn-quick-grammer" class="btn btn-secondary btn-lge" title="Switch to Grm (G)">G</button>
-            <button id="btn-quick-extra" class="btn btn-secondary btn-lge" title="Switch to Extra (E)">E</button>
-          </div>
           <button id="btn-nav-next-cat" class="btn btn-secondary btn-cat-nav" title="Next Category (Ctrl+Right)" aria-label="Next Category">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
           </button>
+        </div>
+      </div>
+
+      <!-- Secondary Line: Category Management, Original/Custom Order, Filters, Display & Actions -->
+      <div class="controls-secondary-rows">
+        <div class="lesson-select-wrapper controls-tools-row" style="display: flex; gap: 0.35rem; align-items: center; flex-wrap: wrap;">
+          <button id="btn-add-category" class="btn btn-secondary" title="Create Custom Category" style="padding: 0 0.65rem; height: 38px; font-weight: bold; font-size: 1.1rem;">+</button>
+          <button id="btn-rename-category" class="btn btn-secondary" title="Rename Current Category" style="padding: 0 0.55rem; height: 38px; display: inline-flex; align-items: center; justify-content: center;">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+          </button>
+          <button id="btn-delete-category" class="btn btn-danger" title="Delete Current Category" style="padding: 0 0.55rem; height: 38px; display: inline-flex; align-items: center; justify-content: center;">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+          </button>
+          <button id="btn-reorder-categories" class="btn btn-secondary" title="Change Category Order (Drag & Drop)" style="padding: 0 0.55rem; height: 38px; display: inline-flex; align-items: center; justify-content: center;">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="7 15 12 20 17 15"></polyline>
+              <polyline points="7 9 12 4 17 9"></polyline>
+              <line x1="12" y1="4" x2="12" y2="20"></line>
+            </svg>
+          </button>
+          <div id="quick-lge-group" class="quick-lge-group">
+            <button id="btn-quick-lesson" class="btn btn-secondary btn-lge" title="Switch to Lesson (L)">L</button>
+            <button id="btn-quick-extra" class="btn btn-secondary btn-lge" title="Switch to Extra (E)">E</button>
+          </div>
+          <button id="btn-toggle-order" class="btn btn-secondary" title="Switch between Original Order and Custom Order" style="padding: 0 0.65rem; height: 38px; font-size: 0.78rem; font-weight: 600; white-space: nowrap;">Original</button>
+          <button id="btn-make-original" class="btn btn-secondary" title="Snapshot current & next N categories as Original Order" style="padding: 0 0.65rem; height: 38px; font-size: 0.78rem; font-weight: 600; white-space: nowrap;">Make as Original</button>
+          <button id="btn-create-custom-order" class="btn btn-secondary" title="Create Custom Order from Original Order skipping earlier Priority lessons" style="padding: 0 0.65rem; height: 38px; font-size: 0.78rem; font-weight: 600; white-space: nowrap;">Create Custom Order</button>
+          <button id="btn-edit-show-only" class="btn btn-secondary hidden" title="Filter which groups appear in Others" style="padding: 0 0.65rem; height: 38px; font-size: 0.78rem; font-weight: 600; white-space: nowrap;">Edit Show Only Option</button>
+          <button id="btn-hide-category-words" class="btn btn-secondary" title="Hide words belonging to selected Others categories" style="padding: 0 0.65rem; height: 38px; font-size: 0.78rem; font-weight: 600; white-space: nowrap;">Hide Category Words</button>
+          <button id="btn-multi-category" class="btn btn-secondary" title="View Multiple Categories" style="padding: 0 0.55rem; height: 38px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600; white-space: nowrap;">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 3px;"><path d="M4 6h16M4 12h16M4 18h7"></path><polyline points="15 15 18 18 21 15"></polyline></svg>
+            <span>Multi</span>
+          </button>
+          <button id="btn-remove-from-other-categories" class="btn btn-secondary" title="Remove from other categories" style="padding: 0 0.6rem; height: 38px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600; white-space: nowrap;">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px;"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+            <span>Remove from other categories</span>
+          </button>
+          <button id="btn-kanji-vocab-filter" class="btn btn-secondary" title="Filter / Generate Category from Learned Kanjis" style="padding: 0 0.55rem; height: 38px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600; white-space: nowrap;">
+            <span style="font-size: 0.95rem; margin-right: 3px; font-weight: bold; color: var(--accent);">漢</span>
+            <span>Kanji Filter</span>
+          </button>
+          <button id="btn-kanji-report" class="btn btn-secondary" title="Kanji Report: Occurrence Counts for Excel" style="padding: 0 0.55rem; height: 38px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600; white-space: nowrap;">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <span>Kanji Report</span>
+          </button>
+          <button id="btn-copy-lesson-cl" class="btn btn-secondary" title="Copy all vocabulary of current lesson - CL" style="padding: 0 0.55rem; height: 38px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; white-space: nowrap;">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 3px;"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span>CL</span>
+          </button>
+          <button id="btn-import-lesson-icl" class="btn btn-secondary" title="Update vocabulary of current lesson - ICL" style="padding: 0 0.55rem; height: 38px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; white-space: nowrap;">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 3px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            <span>ICL</span>
+          </button>
+          <div id="cl-count-control" class="cl-count-control" title="Number of categories to copy/update with CL & ICL (Default: 3)" style="height: 38px; display: inline-flex; align-items: center; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 0 0.45rem; gap: 0.3rem;">
+            <span style="font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); white-space: nowrap;">Cats:</span>
+            <input type="number" id="input-cl-cat-count" min="1" max="50" value="3" style="width: 42px; height: 26px; text-align: center; font-weight: 700; font-size: 0.85rem; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-tertiary); color: var(--text-primary); padding: 0 2px;">
+          </div>
+        </div>
+
+        <div class="panel-section controls-display-actions-row">
+          <div class="input-group tag-filter-group" id="tag-filter-group">
+            <label for="select-tag-filter">Filter by Tag</label>
+            <select id="select-tag-filter" class="custom-select" style="min-width: 130px;">
+              <option value="">All Tags</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <div style="display: flex; align-items: center; gap: 0.4rem;">
+              <label for="select-display-mode" style="margin: 0;">Display Mode</label>
+              <button id="btn-custom-disp-gear" class="btn-custom-disp-gear hidden" title="Configure Custom Display Mode" aria-label="Configure Custom Display Mode" style="background: none; border: none; cursor: pointer; color: var(--accent); padding: 0; display: inline-flex; align-items: center; justify-content: center; line-height: 1;">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+              </button>
+            </div>
+            <select id="select-display-mode" class="custom-select">
+              <option value="big-english">Big English</option>
+              <option value="big-japanese">Big Japanese</option>
+              <option value="english-only">English Only</option>
+              <option value="japanese-only">Japanese Only</option>
+              <option value="romaji-only">Romaji Only</option>
+              <option value="kanji-only">Kanji Only</option>
+              <option value="custom">Custom</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="select-gap">Reading Gap</label>
+            <select id="select-gap" class="custom-select">
+              <option value="0">0 sec</option>
+              <option value="0.5">0.5 sec</option>
+              <option value="1">1 sec</option>
+              <option value="1.5">1.5 sec</option>
+              <option value="2">2 sec</option>
+            </select>
+          </div>
+          <div class="action-buttons-grid" style="flex: 1; min-width: 240px;">
+            <button id="btn-play-all" class="btn btn-primary btn-play">
+              <svg class="play-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              <svg class="pause-icon hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+              <span>Play All</span>
+            </button>
+            <button id="btn-quiz" class="btn btn-accent">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+              Quiz
+            </button>
+            <button id="btn-import" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              Import
+            </button>
+            <button id="btn-multi-category-mobile" class="btn btn-secondary" title="View Multiple Categories"><span>Multi</span></button>
+            <button id="btn-kanji-vocab-filter-mobile" class="btn btn-secondary" title="Filter / Generate Category from Learned Kanjis"><span>Kanji</span></button>
+            <button id="btn-kanji-report-mobile" class="btn btn-secondary" title="Kanji Report"><span>Report</span></button>
+            <button id="btn-copy-lesson-cl-mobile" class="btn btn-secondary" title="Copy Current Lesson (CL)"><span>CL</span></button>
+            <button id="btn-import-lesson-icl-mobile" class="btn btn-secondary" title="Update Current Lesson (ICL)"><span>ICL</span></button>
+            <div id="cl-count-control-mobile" class="cl-count-control-mobile" style="display: none;">
+              <input type="number" id="input-cl-cat-count-mobile" min="1" max="50" value="3">
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -275,36 +202,40 @@
     <!-- Statistics Bar -->
     <div id="stats-panel" class="stats-panel">
       <div class="stat-item">
-        <span id="stat-label-lesson" class="stat-label">Lesson:</span>
+        <span id="stat-label-lesson" class="stat-label">Category:</span>
         <span id="stat-current-lesson" class="stat-value">-</span>
       </div>
       <div class="stat-item">
-        <span class="stat-label">Total Words:</span>
+        <span class="stat-label">Group Total:</span>
+        <span id="stat-group-total" class="stat-value">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Completed:</span>
+        <span id="stat-group-completed" class="stat-value">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Remaining:</span>
+        <span id="stat-group-remaining" class="stat-value">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Category Words:</span>
         <span id="stat-total-words" class="stat-value">0</span>
       </div>
       <div class="stat-item">
         <span class="stat-label">Normal:</span>
         <span id="stat-normal-count" class="stat-value">0</span>
       </div>
-      <div class="stat-item">
+      <div class="stat-item" id="stat-hard-wrapper">
         <span class="stat-label">Hard:</span>
         <span id="stat-hard-count" class="stat-value">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Order:</span>
+        <span id="stat-order-mode" class="stat-value">Custom</span>
       </div>
       <div id="stat-selected-item" class="stat-item hidden">
         <span class="stat-label">Selected:</span>
         <span id="stat-selected-count" class="stat-value">0</span>
-      </div>
-      <div id="stat-ultimate-main-item" class="stat-item hidden" title="Total words in Ultimate Main categories">
-        <span class="stat-label">Main Total:</span>
-        <span id="stat-ultimate-main-words" class="stat-value">0</span>
-      </div>
-      <div id="stat-ultimate-dumps-item" class="stat-item hidden" title="Total words in Ultimate Dumps categories">
-        <span class="stat-label">Dumps Total:</span>
-        <span id="stat-ultimate-dumps-words" class="stat-value">0</span>
-      </div>
-      <div id="stat-ultimate-left-item" class="stat-item hidden" title="(Left Count) / (Main Total - Left Count)">
-        <span class="stat-label">Left/Rem:</span>
-        <span id="stat-ultimate-left-words" class="stat-value">0/0</span>
       </div>
     </div>
 
@@ -345,7 +276,8 @@
       <div class="manage-right">
         <button id="btn-toggle-selection-mode" class="btn btn-outline" title="Toggle Selection Mode">Enable Selection Mode</button>
         <button id="btn-copy-c-format" class="btn btn-outline" title="Copy current category in plain text format">C</button>
-        <button id="btn-clipboard" class="btn btn-outline" title="Copy N5 configuration to clipboard">Copy to Clipboard</button>
+        <button id="btn-clipboard" class="btn btn-outline" title="Copy active database vocabulary configuration to clipboard">Copy to Clipboard</button>
+        <button id="btn-copy-main-config" class="btn btn-outline" title="Copy main application configuration (settings.js) to clipboard">Copy Main Configuration</button>
         <button id="btn-reset-cache" class="btn btn-outline-danger" title="Clear all local settings and word overrides">Reset Cache</button>
       </div>
     </div>
@@ -681,7 +613,7 @@
               </tr>
               <tr>
                 <td><kbd>W</kbd></td>
-                <td>Focus Lesson / Category dropdown.</td>
+                <td>Focus Category dropdown.</td>
               </tr>
               <tr>
                 <td><kbd>K</kbd></td>
@@ -704,10 +636,6 @@
                 <td>Copy selected words (Romaji & English) to clipboard (in Selection Mode), or quick switch to corresponding Lesson category.</td>
               </tr>
               <tr>
-                <td><kbd>G</kbd></td>
-                <td>Quick switch to corresponding Grm category (e.g. Grm 25).</td>
-              </tr>
-              <tr>
                 <td><kbd>E</kbd></td>
                 <td>Edit selected word card, or quick switch to corresponding Extra category (when no card is selected).</td>
               </tr>
@@ -717,7 +645,7 @@
               </tr>
               <tr>
                 <td><kbd>C</kbd> (in Normal Mode)</td>
-                <td>Copy full database JSON backup copy to clipboard.</td>
+                <td>Copy active database vocabulary configuration to clipboard.</td>
               </tr>
               <tr>
                 <td><kbd>C</kbd> (in Selection Mode)</td>
@@ -733,7 +661,7 @@
               </tr>
               <tr>
                 <td><kbd>Shift</kbd> + two digits (e.g. <kbd>03</kbd>, <kbd>27</kbd>)</td>
-                <td>Navigate directly to that Lesson (or Kanji if in Kanji group) across N5/N4/N3.</td>
+                <td>Navigate directly to that Lesson / Extra / Genki category across N5..N1.</td>
               </tr>
               <tr>
                 <td><kbd>Ctrl</kbd> + <kbd>P</kbd></td>
@@ -798,7 +726,7 @@
         <div class="help-section">
           <h3>Application Guidelines</h3>
           <h4>Vocabulary Storage & Import</h4>
-          <p>Words are organized inside <code>words.js</code> within an <code>allWords</code> dictionary. You can import new words by tapping the <strong>Import</strong> button. Use three-line blocks:</p>
+          <p>Words are organized inside each database file (<code>N5.js</code>–<code>N1.js</code>, <code>Others.js</code>) and main settings in <code>settings.js</code>. You can import new words by tapping the <strong>Import</strong> button. Use three-line blocks:</p>
           <pre class="code-block">けんきゅうしゃ
 researcher, scholar
 kenkyuusha</pre>
@@ -806,8 +734,8 @@ kenkyuusha</pre>
           <h4>Backup Workflow</h4>
           <ol>
             <li>Configure your lessons, flag counts, and preferences.</li>
-            <li>Click <strong>Copy to Clipboard</strong> to copy the output representation.</li>
-            <li>Paste the output into <code>words.js</code> on your machine.</li>
+            <li>Click <strong>Copy to Clipboard</strong> to copy the active database vocabulary (e.g. <code>N5.js</code>–<code>N1.js</code> or <code>Others.js</code>), or click <strong>Copy Main Configuration</strong> for settings.</li>
+            <li>Paste the output into the corresponding <code>.js</code> file (or <code>settings.js</code>) on your machine.</li>
             <li>Click <strong>Reset Cache</strong> to clean up local overrides; your past states are preserved in the code file.</li>
           </ol>
         </div>
@@ -857,7 +785,7 @@ kenkyuusha</pre>
         
         <div class="help-section">
           <h3>Application Guidelines</h3>
-          <p>Words are organized inside <code>words.js</code> within an <code>allWords</code> dictionary. You can import new words by tapping the <strong>Import</strong> button. Use three-line blocks:</p>
+          <p>Words are organized inside each database file (<code>N5.js</code>–<code>N1.js</code>, <code>Others.js</code>) and main settings in <code>settings.js</code>. You can import new words by tapping the <strong>Import</strong> button. Use three-line blocks:</p>
           <pre class="code-block">けんきゅうしゃ
 researcher, scholar
 kenkyuusha</pre>
@@ -874,33 +802,22 @@ kenkyuusha</pre>
     </div>
     <div class="modal-body">
       <div class="quiz-option-group" style="margin-bottom: 1rem;">
-        <label for="select-db-level" style="font-weight: 500; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); margin-bottom: 0.5rem; display: block;">JLPT Level</label>
+        <label for="select-db-level" style="font-weight: 500; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); margin-bottom: 0.5rem; display: block;">Database</label>
         <select id="select-db-level" class="custom-select" style="width: 100%;">
           <option value="N5">N5</option>
           <option value="N4">N4</option>
           <option value="N3">N3</option>
           <option value="N2">N2</option>
           <option value="N1">N1</option>
-          <option value="Ultimate" id="opt-db-level-ultimate">Ultimate</option>
-          <option value="Only N4 and N5" id="opt-db-level-only-n4-n5">Only N4 and N5</option>
+          <option value="Others" id="opt-db-level-others">Others</option>
         </select>
       </div>
       <div class="quiz-option-group" style="margin-bottom: 1.5rem;">
         <label for="select-db-group" style="font-weight: 500; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); margin-bottom: 0.5rem; display: block;">Database Group</label>
         <select id="select-db-group" class="custom-select" style="width: 100%;">
           <option value="Lessons" id="opt-db-group-lessons">Lessons</option>
-          <option value="Others" id="opt-db-group-others">Others</option>
-          <option value="Grammer" id="opt-db-group-grammer">Grammer</option>
-          <option value="Grammer Others" id="opt-db-group-grammer-others">Grammer Others</option>
           <option value="Extra" id="opt-db-group-extra">Extra</option>
-          <option value="Listening" id="opt-db-group-listening">Listening</option>
-          <option value="Dumps" id="opt-db-group-dumps">Dumps</option>
           <option value="Genki" id="opt-db-group-genki">Genki</option>
-          <option value="Kanji" id="opt-db-group-kanji">Kanji</option>
-          <option value="Ultimate" id="opt-db-group-ultimate">Ultimate</option>
-          <option value="Only N4 and N5" id="opt-db-group-only-n4-n5">Only N4 and N5</option>
-          <option value="Main" id="opt-db-group-main" class="hidden">Main</option>
-          <option value="Dump" id="opt-db-group-dump" class="hidden">Dump</option>
         </select>
       </div>
       <div class="quiz-option-group" style="margin-bottom: 0.75rem;">
@@ -909,17 +826,15 @@ kenkyuusha</pre>
           <span>Show Kanji Info</span>
         </label>
       </div>
-      <div class="quiz-option-group" style="margin-bottom: 0.75rem;">
+      <div class="quiz-option-group" style="margin-bottom: 1.25rem;">
         <label for="chk-special-mode" class="settings-checkbox-label">
           <input type="checkbox" id="chk-special-mode">
           <span>Special</span>
         </label>
       </div>
-      <div class="quiz-option-group" style="margin-bottom: 1.5rem;">
-        <label for="chk-special-verbs-n4" class="settings-checkbox-label">
-          <input type="checkbox" id="chk-special-verbs-n4">
-          <span>N4</span>
-        </label>
+      <div class="quiz-option-group" style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.25rem;">
+        <button type="button" id="btn-open-priority-order" class="btn btn-secondary" style="flex: 1;">Configure Priority Order</button>
+        <button type="button" id="btn-show-all-counts" class="btn btn-secondary" style="flex: 1;">Show All Counts</button>
       </div>
       <div class="modal-actions" style="margin-top: 1.5rem;">
         <button onclick="closeActiveModal()" class="btn btn-primary btn-large" style="width: 100%;">Close Settings</button>
@@ -953,17 +868,21 @@ kenkyuusha</pre>
       <button class="btn-close-modal" aria-label="Close Category Selector Modal">&times;</button>
     </div>
     <div class="modal-body">
+      <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+        <button type="button" id="btn-cat-sel-back" class="btn btn-secondary btn-small" title="Select Group" aria-label="Back to Groups" style="padding: 0.35rem 0.65rem; font-weight: 700;">&larr;</button>
+        <span id="cat-sel-scope-label" style="font-size: 0.85rem; font-weight: 600; color: var(--accent);">Others Categories</span>
+      </div>
       <div class="quiz-option-group">
-        <label for="input-cat-sel-search">Search Category</label>
+        <label for="input-cat-sel-search" id="lbl-cat-sel-search">Search Category</label>
         <input type="text" id="input-cat-sel-search" class="quiz-text-input" placeholder="Search (e.g. 'jit', 'jit w')..." autocomplete="off" style="width: 100%; box-sizing: border-box; margin-bottom: 0.75rem;">
       </div>
       <div class="quiz-option-group">
-        <label for="select-copy-destination">Destination Category</label>
-        <select id="select-copy-destination" class="custom-select" style="width: 100%; box-sizing: border-box;">
+        <label for="select-copy-destination" id="lbl-select-copy-dest">Destination Category</label>
+        <select id="select-copy-destination" size="7" class="custom-select custom-select-listbox" style="width: 100%; box-sizing: border-box; height: auto;">
           <!-- Programmatically populated -->
         </select>
       </div>
-      <div class="quiz-setup-actions" style="margin-top: 1.5rem;">
+      <div class="quiz-setup-actions" style="margin-top: 1.25rem;">
         <button id="btn-confirm-copy" class="btn btn-primary btn-large">Copy Words</button>
       </div>
     </div>
@@ -1015,7 +934,13 @@ kenkyuusha</pre>
         <label for="edit-word-tags">Tags (comma-separated)</label>
         <input type="text" id="edit-word-tags" class="quiz-text-input" placeholder="e.g. verb, N5, food">
       </div>
+      <div id="edit-sync-word-container" class="quiz-option-group hidden" style="margin-top: 0.5rem;">
+        <label for="edit-sync-word-search">Sync With Word <span style="font-weight: 400; text-transform: none; opacity: 0.75;">(Search anywhere; Enter picks 1st or selected, &uarr;/&darr; to choose)</span></label>
+        <input type="text" id="edit-sync-word-search" class="quiz-text-input" placeholder="Search japanese, english, romaji, kanji..." autocomplete="off">
+        <div id="edit-sync-word-dropdown" class="sync-word-results-list hidden"></div>
+      </div>
       <div class="quiz-setup-actions" style="margin-top: 1.5rem;">
+        <button type="button" id="btn-sync-word" class="btn btn-secondary btn-large">Sync Word</button>
         <button id="btn-save-word" class="btn btn-primary btn-large">Save Changes</button>
       </div>
     </div>
@@ -1233,7 +1158,7 @@ kenkyuusha</pre>
         Provide the kanjis you have learned so far (e.g. <code>末美</code> or copied using <kbd>L</kbd> in Kanji site). Words are partitioned into:
       </p>
       <div style="background: var(--bg-secondary, rgba(255,255,255,0.05)); padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.8rem; border: 1px solid var(--border-color, rgba(255,255,255,0.1));">
-        <div><strong>Normal:</strong> Pure kana words (0 kanji) first, followed by words containing <em>only</em> learned kanjis.</div>
+        <div><strong>Normal:</strong> Words containing <em>only</em> learned kanjis (per comma-separated form; words without kanji are excluded).</div>
         <div style="margin-top: 0.35rem;"><strong>Hard:</strong> Words containing <em>at least one</em> learned kanji + unlearned kanjis.</div>
       </div>
 
@@ -1410,73 +1335,117 @@ kenkyuusha</pre>
     </div>
   </div>
 
+
+  <!-- Modal: Make as Original -->
+  <div id="modal-make-original" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="make-original-title" style="max-width: 440px; width: 95%;">
+    <div class="modal-header">
+      <h2 id="make-original-title" style="margin: 0; font-size: 1.2rem;">Make as Original Order</h2>
+      <button class="btn-close-modal" aria-label="Close Make as Original Modal">&times;</button>
+    </div>
+    <div class="modal-body" style="display: flex; flex-direction: column; gap: 0.9rem;">
+      <p style="margin: 0; font-size: 0.85rem; color: var(--text-secondary);">
+        Select how many categories (starting from <strong id="make-orig-start-cat">-</strong> and moving right) to snapshot into Original Order.
+      </p>
+      <div class="quiz-option-group" style="margin: 0;">
+        <label for="input-make-original-count">Number of Categories</label>
+        <input type="number" id="input-make-original-count" class="quiz-text-input" min="1" max="125" value="5" style="width: 100%; box-sizing: border-box;">
+      </div>
+      <div id="make-orig-preview" style="font-size: 0.8rem; color: var(--text-secondary); background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 0.5rem 0.75rem;"></div>
+      <div class="modal-actions" style="display: flex; gap: 0.75rem;">
+        <button type="button" id="btn-confirm-make-original" class="btn btn-primary btn-large" style="flex: 1;">Save Original Order</button>
+        <button type="button" class="btn btn-secondary btn-large" style="flex: 1;" onclick="closeActiveModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Configure Priority Order -->
+  <div id="modal-priority-order" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="priority-order-title" style="max-width: 520px; width: 95%;">
+    <div class="modal-header">
+      <h2 id="priority-order-title" style="margin: 0; font-size: 1.2rem;">Configure Priority Order</h2>
+      <button class="btn-close-modal" aria-label="Close Priority Order Modal">&times;</button>
+    </div>
+    <div class="modal-body" style="display: flex; flex-direction: column; gap: 0.85rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+        <span style="font-size: 0.82rem; color: var(--text-secondary);">Order of groups used for deduplication, Show Only checkboxes, and All Counts ("Others" excluded).</span>
+        <button type="button" id="btn-priority-reset-default" class="btn btn-secondary" style="font-size: 0.78rem; padding: 0.35rem 0.65rem; white-space: nowrap;">Reset Default</button>
+      </div>
+      <div id="priority-order-list" style="max-height: 360px; overflow-y: auto; border: 1px solid var(--border-color); border-radius: 8px; padding: 0.45rem; display: flex; flex-direction: column; gap: 0.35rem; background: var(--bg-primary);"></div>
+      <div class="modal-actions" style="display: flex; gap: 0.75rem;">
+        <button type="button" id="btn-save-priority-order" class="btn btn-primary btn-large" style="flex: 1;">Save &amp; Apply</button>
+        <button type="button" class="btn btn-secondary btn-large" style="flex: 1;" onclick="closeActiveModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Show All Counts -->
+  <div id="modal-all-counts" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="all-counts-title" style="max-width: 620px; width: 95%;">
+    <div class="modal-header">
+      <h2 id="all-counts-title" style="margin: 0; font-size: 1.2rem;">All Vocabulary Counts</h2>
+      <button class="btn-close-modal" aria-label="Close All Counts Modal">&times;</button>
+    </div>
+    <div class="modal-body" style="display: flex; flex-direction: column; gap: 0.85rem;">
+      <div id="all-counts-table-container" style="max-height: 65vh; overflow-y: auto;"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary btn-large" style="width: 100%;" onclick="closeActiveModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Show Only Option (Others Database) -->
+  <div id="modal-others-show-only" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="others-show-only-title" style="max-width: 480px; width: 95%;">
+    <div class="modal-header">
+      <h2 id="others-show-only-title" style="margin: 0; font-size: 1.2rem;">Edit Show Only Option</h2>
+      <button class="btn-close-modal" aria-label="Close Show Only Modal">&times;</button>
+    </div>
+    <div class="modal-body" style="display: flex; flex-direction: column; gap: 0.75rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 0.8rem; color: var(--text-secondary);">Show vocab matching enabled groups (Custom Order only):</span>
+        <div style="display: flex; gap: 0.5rem; font-size: 0.78rem;">
+          <a href="#" id="btn-show-only-select-all" style="color: var(--accent); font-weight: 600; text-decoration: none;">Select All</a>
+          <span>|</span>
+          <a href="#" id="btn-show-only-clear-all" style="color: var(--accent); font-weight: 600; text-decoration: none;">Clear All</a>
+        </div>
+      </div>
+      <div id="others-show-only-list" style="max-height: 340px; overflow-y: auto; border: 1px solid var(--border-color); border-radius: 6px; padding: 0.6rem; display: flex; flex-direction: column; gap: 0.45rem; background: var(--bg-primary);"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary btn-large" style="width: 100%;" onclick="closeActiveModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Hide Category Words (Non-Others Custom Order) -->
+  <div id="modal-hide-category-words" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="hide-category-words-title" style="max-width: 480px; width: 95%;">
+    <div class="modal-header">
+      <h2 id="hide-category-words-title" style="margin: 0; font-size: 1.2rem;">Hide Category Words</h2>
+      <button class="btn-close-modal" aria-label="Close Hide Category Words Modal">&times;</button>
+    </div>
+    <div class="modal-body" style="display: flex; flex-direction: column; gap: 0.75rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 0.8rem; color: var(--text-secondary);">Check an Others category to hide its words here:</span>
+        <div style="display: flex; gap: 0.5rem; font-size: 0.78rem;">
+          <a href="#" id="btn-hide-cat-words-select-all" style="color: var(--accent); font-weight: 600; text-decoration: none;">Select All</a>
+          <span>|</span>
+          <a href="#" id="btn-hide-cat-words-clear-all" style="color: var(--accent); font-weight: 600; text-decoration: none;">Clear All</a>
+        </div>
+      </div>
+      <div id="hide-category-words-list" style="max-height: 340px; overflow-y: auto; border: 1px solid var(--border-color); border-radius: 6px; padding: 0.6rem; display: flex; flex-direction: column; gap: 0.45rem; background: var(--bg-primary);"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary btn-large" style="width: 100%;" onclick="closeActiveModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Scripts -->
   <script src="Points.js"></script>
-  <script src="Ultimate.js"></script>
-  <script src="OnlyN4AndN5.js"></script>
-  <script src="words.js"></script>
+  <script src="N5.js"></script>
+  <script src="N4.js"></script>
+  <script src="N3.js"></script>
+  <script src="N2.js"></script>
+  <script src="N1.js"></script>
+  <script src="Others.js"></script>
+  <script src="settings.js"></script>
   <script src="../WaniKani Custom Kanji Website/kanji_to_name_map.js"></script>
   <script src="../WaniKani Custom Kanji Website/kanji to alternative map.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 1 - Masu form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 1 - Dictionary form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 1 - te form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 1 - Nai form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 1 - Potential form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 1 - Volitional form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 1 - Imperative form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 1 - Conditional form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 1 - Passive form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 1 - Causative form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 2 - Masu form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 2 - Dictionary form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 2 - Te form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 2 - Nai form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 2 - Potential form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 2 - Volitional form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 2 - Imperative form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 2 - Conditional form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 2 - Passive form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 2 - Causative form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 3 - Masu form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 3 - Dictionary form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 3 - te form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 3 - Nai form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 3 - Potential form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 3 - Volitional form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 3 - Imperative form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 3 - Conditional form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 3 - Passive form.js"></script>
-  <script src="0 Verbs Data/N4 Verbs/Group 3 - Causative form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 1 - Masu form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 1 - Dictionary form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 1 - Te form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 1 - Nai form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 1 - Potential form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 1 - Volitional form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 1 - Imperative form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 1 - Conditional form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 1 - Passive form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 1 - Causative form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 2 - Masu form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 2 - Dictionary form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 2 - Te form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 2 - Nai form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 2 - Potential form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 2 - Volitional form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 2 - Imperative form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 2 - Conditional form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 2 - Passive form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 2 - Causative form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 3 - Masu form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 3 - Dictionary form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 3 - Te form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 3 - Nai form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 3 - Potential form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 3 - Volitional form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 3 - Imperative form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 3 - Conditional form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 3 - Passive form.js"></script>
-  <script src="0 Verbs Data/N5 Verbs/Group 3 - Causative form.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

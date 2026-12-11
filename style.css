@@ -2836,4 +2836,149 @@ body.reorder-is-dragging .reorder-cat-item {
   color: var(--text-secondary, #64748b);
   flex-shrink: 0;
   user-select: none;
-}
+}
+
+
+/* First-line Control Panel Layout & Fixed Category Dropdown */
+.control-panel {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.9rem;
+}
+
+.controls-first-line {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: 0.85rem;
+  width: 100%;
+}
+
+.category-fixed-select {
+  width: 280px !important;
+  min-width: 280px !important;
+  max-width: 280px !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.first-line-nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.first-line-nav-buttons .btn-cat-nav {
+  height: 40px;
+  min-width: 40px;
+}
+
+.controls-secondary-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.controls-display-actions-row {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 1rem;
+}
+
+.custom-select-listbox {
+  background-image: none !important;
+  padding: 0.35rem !important;
+  min-height: 170px;
+}
+
+.custom-select-listbox option {
+  padding: 0.45rem 0.65rem;
+  border-radius: 4px;
+}
+
+.all-counts-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.all-counts-table th,
+.all-counts-table td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+}
+
+.all-counts-table th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.all-counts-table td.num,
+.all-counts-table th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.all-counts-total-row td {
+  font-weight: 700;
+  background-color: var(--bg-secondary);
+  border-top: 2px solid var(--border-color);
+  border-bottom: 2px solid var(--border-color);
+  color: var(--accent);
+}
+
+.all-counts-spacer-row td {
+  height: 18px;
+  border: none !important;
+  background: transparent !important;
+  padding: 0;
+}
+
+.all-counts-others-row td {
+  font-weight: 600;
+  border-top: 1px solid var(--border-color);
+}
+
+.priority-order-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-secondary);
+}
+
+@media (max-width: 700px) {
+  .controls-first-line {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .category-fixed-select {
+    width: 180px !important;
+    min-width: 180px !important;
+    max-width: 180px !important;
+  }
+}
+
+.sync-word-results-list {
+  width: 100%;
+  max-height: 200px;
+  overflow-y: auto;
+  margin-top: 0.4rem;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--card-shadow);
+  padding: 0.25rem 0;
+}
+
+#modal-edit-word .quiz-setup-actions {
+  gap: 0.75rem;
+}
