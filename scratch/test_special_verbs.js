@@ -210,15 +210,6 @@ assert.deepStrictEqual(
 });
 assert.strictEqual(ctx.getAllAppCategories().some(c => c.name.startsWith('SP N4 ')), false, 'Category Jump must exclude SP N4 when OFF');
 
-// Populate sample extra forms in N5 G1 memory to confirm OFF hides forms 5..10 too
-ctx.specialVerbsRawData.N5.G1.potential = 'はなせる\ncan speak\nhanasareru\n話せる';
-ctx.specialVerbsRawData.N5.G1.volitional = 'はなそう\nlet us speak\nhanasou\n話そう';
-ctx.specialVerbsRawData.N5.G1.imperative = 'はなせ\nspeak!\nhanase\n話せ';
-ctx.specialVerbsRawData.N5.G1.conditional = 'はなせば\nif speak\nhanaseba\n話せば';
-ctx.specialVerbsRawData.N5.G1.passive = 'はなされる\nbe spoken\nhanasareru\n話される';
-ctx.specialVerbsRawData.N5.G1.causative = 'はなさせる\nmake speak\nhanasaseru\n話させる';
-ctx.seedSpecialVerbCategoriesIntoDb();
-
 let db = getWordsDb();
 assert.strictEqual(db['SP N5 G1'].length, 87 * 4, 'When N4 is OFF, SP N5 G1 must only include Masu/Dict/Te/Nai (87 * 4 = 348)');
 assert.strictEqual(db['SP N5 G2'].length, 45 * 4, 'SP N5 G2 has 45 * 4 = 180');
@@ -230,22 +221,8 @@ assert.strictEqual(db['SP N5 G1'][3].japanese, 'ちがわない');
 assert.strictEqual(db['SP N5 G1'][4].japanese, 'はたらきます');
 console.log('  ✓ N4 OFF state (only 3 N5 categories, 4 forms each) verified!\n');
 
-// Test 3: Enabling "N4" checkbox -> all 6 categories shown + all 10 forms in exact order
-console.log('Test 3: Enabling N4 shows all 6 categories and interleaves all 10 verb forms in exact order');
-// Provide sample extra forms for verb 0 and verb 1 of N5 G1 (2-verb synthetic test for all 10 forms)
-ctx.specialVerbsRawData.N5.G1 = {
-  masu: 'v0_masu\nm0\nr0_m\n\n\nv1_masu\nm1\nr1_m\n',
-  dict: 'v0_dict\nd0\nr0_d\n\n\nv1_dict\nd1\nr1_d\n',
-  te: 'v0_te\nt0\nr0_t\n\n\nv1_te\nt1\nr1_t\n',
-  nai: 'v0_nai\nn0\nr0_n\n\n\nv1_nai\nn1\nr1_n\n',
-  potential: 'v0_pot\np0\nr0_p\n\n\nv1_pot\np1\nr1_p\n',
-  volitional: 'v0_vol\nvo0\nr0_vo\n\n\nv1_vol\nvo1\nr1_vo\n',
-  imperative: 'v0_imp\nim0\nr0_im\n\n\nv1_imp\nim1\nr1_im\n',
-  conditional: 'v0_cond\nco0\nr0_co\n\n\nv1_cond\nco1\nr1_co\n',
-  passive: 'v0_pass\npa0\nr0_pa\n\n\nv1_pass\npa1\nr1_pa\n',
-  causative: 'v0_caus\nca0\nr0_ca\n\n\nv1_caus\nca1\nr1_ca\n'
-};
-
+// Test 3: Enabling "N4" checkbox -> all 6 categories shown + all 10 real verb forms in exact order
+console.log('Test 3: Enabling N4 shows all 6 categories and interleaves all 10 real verb forms in exact order');
 chkN4.checked = true;
 chkN4.dispatchEvent({ type: 'change', target: chkN4 });
 
@@ -253,19 +230,48 @@ assert.strictEqual(getSettings().specialVerbsN4Enabled, true, 'specialVerbsN4Ena
 assert.strictEqual(win.localStorage.getItem('n5_special_verbs_n4'), 'true', 'n5_special_verbs_n4 saved');
 
 db = getWordsDb();
-assert.strictEqual(db['SP N4 G1'].length, 121 * 4, 'SP N4 G1 has 121 * 4 = 484 entries');
-assert.strictEqual(db['SP N4 G2'].length, 73 * 4, 'SP N4 G2 has 73 * 4 = 292 entries');
-assert.strictEqual(db['SP N4 G3'].length, 64 * 4, 'SP N4 G3 has 64 * 4 = 256 entries');
-assert.strictEqual(db['SP N5 G1'].length, 20, '2 verbs * 10 forms = 20 entries when all 10 forms present');
+assert.strictEqual(db['SP N4 G1'].length, 121 * 10, 'SP N4 G1 has 121 * 10 = 1210 entries');
+assert.strictEqual(db['SP N4 G2'].length, 73 * 10, 'SP N4 G2 has 73 * 10 = 730 entries');
+assert.strictEqual(db['SP N4 G3'].length, 64 * 10, 'SP N4 G3 has 64 * 10 = 640 entries');
+assert.strictEqual(db['SP N5 G1'].length, 87 * 10, 'SP N5 G1 has 87 * 10 = 870 entries');
+assert.strictEqual(db['SP N5 G2'].length, 45 * 10, 'SP N5 G2 has 45 * 10 = 450 entries');
+assert.strictEqual(db['SP N5 G3'].length, 26 * 10, 'SP N5 G3 has 26 * 10 = 260 entries');
 
-const expected10Order = [
-  'v0_masu', 'v0_dict', 'v0_te', 'v0_nai', 'v0_pot', 'v0_vol', 'v0_imp', 'v0_cond', 'v0_pass', 'v0_caus',
-  'v1_masu', 'v1_dict', 'v1_te', 'v1_nai', 'v1_pot', 'v1_vol', 'v1_imp', 'v1_cond', 'v1_pass', 'v1_caus'
-];
+// Spot check kakimasu (#11 -> index 10*10 = 100) in SP N5 G1
 assert.deepStrictEqual(
-  Array.from(db['SP N5 G1'].map(w => w.japanese)),
-  expected10Order,
-  '10 verb forms must interleave strictly in Masu -> Dict -> Te -> Nai -> Potential -> Volitional -> Imperative -> Conditional -> Passive -> Causative order'
+  Array.from(db['SP N5 G1'].slice(100, 110).map(w => w.japanese)),
+  ['かきます', 'かく', 'かいて', 'かかない', 'かけます', 'かこう', 'かけ', 'かけば', 'かかれます', 'かかせます'],
+  'kakimasu must appear in exact 10-form order'
+);
+
+// Spot check aimasu (#14 -> index 13*10 = 130) passive/causative exception i -> wa
+assert.deepStrictEqual(
+  Array.from(db['SP N5 G1'].slice(130, 140).map(w => w.romaji)),
+  [
+    'Aimasu [tomodachi ni ~]',
+    'Au [tomodachi ni ~]',
+    'Atte [tomodachi ni ~]',
+    'Awanai [tomodachi ni ~]',
+    'Aemasu [tomodachi ni ~]',
+    'Aou [tomodachi ni ~]',
+    'Ae [tomodachi ni ~]',
+    'Aeba [tomodachi ni ~]',
+    'Awaremasu [tomodachi ni ~]',
+    'Awasemasu [tomodachi ni ~]'
+  ],
+  'aimasu passive/causative must use wa and preserve [tomodachi ni ~]'
+);
+
+// Spot check G3 shimasu (#2 -> index 10) and kimasu (#26 -> index 250)
+assert.deepStrictEqual(
+  Array.from(db['SP N5 G3'].slice(10, 20).map(w => w.romaji)),
+  ['Shimasu', 'Suru', 'Shite', 'Shinai', 'Dekimasu', 'Shiyou', 'Shiro', 'Sureba', 'Saremasu', 'Sasemasu'],
+  'G3 shimasu must follow exact 10 forms'
+);
+assert.deepStrictEqual(
+  Array.from(db['SP N5 G3'].slice(250, 260).map(w => w.romaji)),
+  ['Kimasu', 'Kuru', 'Kite', 'Konai', 'Koraremasu', 'Koyou', 'Koi', 'Kureba', 'Koraremasu', 'Kosasemasu'],
+  'G3 kimasu must follow exact 10 forms'
 );
 
 dropdownValues = selectLesson.options.map(o => o.value);
@@ -285,7 +291,7 @@ all6Names.forEach(name => {
   assert.strictEqual(ctx.determineGroupForCategory(name), 'Others');
   assert.strictEqual(ctx.cleanCategoryNameForUI(name), name);
 });
-console.log('  ✓ N4 ON state (all 6 categories + exact 10-form order) verified!\n');
+console.log('  ✓ N4 ON state (all 6 categories + exact 10-form order on real data) verified!\n');
 
 // Test 4: Toggling N4 back OFF switches away from SP N4 G1 and drops forms 5..10
 console.log('Test 4: Toggling N4 back OFF removes N4 categories and drops forms 5..10');
@@ -294,10 +300,10 @@ chkN4.checked = false;
 chkN4.dispatchEvent({ type: 'change', target: chkN4 });
 
 assert.strictEqual(getSettings().specialVerbsN4Enabled, false);
-assert.strictEqual(getWordsDb()['SP N5 G1'].length, 8, '2 verbs * 4 base forms = 8 entries when N4 is OFF');
+assert.strictEqual(getWordsDb()['SP N5 G1'].length, 87 * 4, '87 * 4 = 348 entries when N4 is OFF');
 assert.deepStrictEqual(
-  Array.from(getWordsDb()['SP N5 G1'].map(w => w.japanese)),
-  ['v0_masu', 'v0_dict', 'v0_te', 'v0_nai', 'v1_masu', 'v1_dict', 'v1_te', 'v1_nai']
+  Array.from(getWordsDb()['SP N5 G1'].slice(0, 8).map(w => w.japanese)),
+  ['ちがいます', 'ちがう', 'ちがって', 'ちがわない', 'はたらきます', 'はたらく', 'はたらいて', 'はたらかない']
 );
 assert.notStrictEqual(getSettings().currentLesson, 'SP N4 G1', 'Active lesson switches off hidden N4 category');
 
@@ -306,7 +312,7 @@ ctx.openModal('modal-settings');
 assert.strictEqual(chkN4.checked, true, 'openModal(modal-settings) syncs #chk-special-verbs-n4');
 
 const showAll = ctx.getShowAllWords();
-assert.strictEqual(showAll.some(w => w.japanese === 'v0_te'), false, 'Show All Words keeps SP categories excluded');
+assert.strictEqual(showAll.some(w => w.japanese === 'ちがって'), false, 'Show All Words keeps SP categories excluded');
 ctx.copySettingsToClipboard();
 assert.strictEqual(copiedClipboardText.includes('allWords["SP N5 G1"]'), false, 'Clipboard export skips base SP categories');
 console.log('  ✓ Toggle OFF fallback, modal sync, Show All, and Clipboard isolation verified!\n');
