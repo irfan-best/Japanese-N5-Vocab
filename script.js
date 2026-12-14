@@ -429,6 +429,7 @@ let sameRomajiWordsCache = null;
 let sameRomajiWordsKeysCache = null;
 let showAllWordsCache = null;
 let wordCategoriesCache = null;
+let bothLessonsAndGenkisCache = null;
 
 function clearAllStateCaches() {
   sameMeaningWordsCache = null;
@@ -437,6 +438,7 @@ function clearAllStateCaches() {
   sameRomajiWordsKeysCache = null;
   showAllWordsCache = null;
   wordCategoriesCache = null;
+  bothLessonsAndGenkisCache = null;
 }
 
 // URL CATEGORY DATA MANAGEMENT (Saving active category to URL instead of local storage)
@@ -1463,28 +1465,151 @@ function getActiveWords() {
   return list;
 }
 
+function splitEnglishMeaningsForMerge(str) {
+  if (!str) return [];
+  const parts = [];
+  let current = "";
+  let parenDepth = 0;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str[i];
+    if (ch === '(' || ch === '（' || ch === '[' || ch === '［') parenDepth++;
+    else if ((ch === ')' || ch === '）' || ch === ']' || ch === '］') && parenDepth > 0) parenDepth--;
+    if (parenDepth === 0 && (ch === ',' || ch === ';')) {
+      if (current.trim()) parts.push(current.trim());
+      current = "";
+    } else {
+      current += ch;
+    }
+  }
+  if (current.trim()) parts.push(current.trim());
+  return parts;
+}
+
+function mergeEnglishMeanings(eng1, eng2) {
+  const parts1 = splitEnglishMeaningsForMerge(eng1);
+  const parts2 = splitEnglishMeaningsForMerge(eng2);
+  const seen = new Set();
+  const merged = [];
+
+  [...parts1, ...parts2].forEach(p => {
+    const norm = p.toLowerCase();
+    if (!seen.has(norm)) {
+      seen.add(norm);
+      merged.push(p);
+    }
+  });
+
+  return merged.join(', ');
+}
+
+function canMergeSameWordDifferentEnglish(word1, word2) {
+  if (!word1 || !word2) return false;
+  const jp1 = (word1.japanese || '').trim();
+  const jp2 = (word2.japanese || '').trim();
+  const rom1 = (word1.romaji || '').trim();
+  const rom2 = (word2.romaji || '').trim();
+  const kan1 = (word1.kanji || '').trim();
+  const kan2 = (word2.kanji || '').trim();
+  const eng1 = (word1.english || '').trim();
+  const eng2 = (word2.english || '').trim();
+
+  return jp1 !== '' && jp1 === jp2 && rom1 === rom2 && kan1 === kan2 && eng1 !== eng2;
+}
+
+function mergeDraggedWordWithTarget(word1, word2) {
+  const jp = (word1.japanese || '').trim();
+  const rom = (word1.romaji || '').trim();
+  const kan = (word1.kanji || '').trim();
+  const eng1 = (word1.english || '').trim();
+  const eng2 = (word2.english || '').trim();
+  const mergedEnglish = mergeEnglishMeanings(eng1, eng2);
+  if (!mergedEnglish) return false;
+
+  const isOneOfMergedSources = (w) => {
+    if (!w) return false;
+    if ((w.japanese || '').trim() !== jp) return false;
+    if ((w.romaji || '').trim() !== rom) return false;
+    if ((w.kanji || '').trim() !== kan) return false;
+    const wEng = (w.english || '').trim();
+    return wEng === eng1 || wEng === eng2;
+  };
+
+  const applyMergedToList = (list) => {
+    if (!Array.isArray(list)) return;
+    list.forEach(w => {
+      if (isOneOfMergedSources(w)) {
+        w.english = mergedEnglish;
+      }
+    });
+  };
+
+  // Update the two card objects directly and sync across Custom Order, Original Order, and Similar Words
+  word1.english = mergedEnglish;
+  word2.english = mergedEnglish;
+
+  const db = getActiveDb();
+  for (const key in db) {
+    applyMergedToList(db[key]);
+  }
+  if (typeof currentOriginalWordsDb === 'object' && currentOriginalWordsDb) {
+    for (const key in currentOriginalWordsDb) {
+      applyMergedToList(currentOriginalWordsDb[key]);
+    }
+  }
+  if (Array.isArray(currentSettings.similarWordGroups)) {
+    currentSettings.similarWordGroups.forEach(group => applyMergedToList(group.words));
+  }
+
+  // Merge flagCounts if either source had flags
+  if (currentSettings.flagCounts) {
+    const newFlagKey = `${jp}::${mergedEnglish}`;
+    let totalFlags = currentSettings.flagCounts[newFlagKey] || 0;
+    for (const oldEng of [eng1, eng2]) {
+      const oldFlagKey = `${jp}::${oldEng}`;
+      if (oldFlagKey !== newFlagKey && currentSettings.flagCounts[oldFlagKey] !== undefined) {
+        totalFlags += currentSettings.flagCounts[oldFlagKey];
+        delete currentSettings.flagCounts[oldFlagKey];
+      }
+    }
+    if (totalFlags > 0) {
+      currentSettings.flagCounts[newFlagKey] = totalFlags;
+    }
+  }
+
+  saveWords();
+  saveSettings();
+  clearAllStateCaches();
+  renderCards();
+  showToast(`Merged English meanings to "${mergedEnglish}"`, "success");
+  return true;
+}
+
 function reorderWords(fromIdx, toIdx) {
-  if (isInOriginalOrder()) {
-    const baseKey = currentSettings.currentLesson;
-    const list = currentOriginalWordsDb[baseKey];
-    if (!list || fromIdx < 0 || fromIdx >= list.length || toIdx < 0 || toIdx >= list.length) return;
-    const [movedWord] = list.splice(fromIdx, 1);
-    list.splice(toIdx, 0, movedWord);
-    saveWords();
-    renderCards();
+  if (fromIdx === toIdx) return;
+
+  const activeWords = getActiveWords();
+  const inOrig = isInOriginalOrder();
+  const key = inOrig ? currentSettings.currentLesson : getActiveLessonKey();
+  if (!inOrig && (key === 'Show All Words' || key === 'Similar Words' || key === 'Same Meaning' || key === 'Same Romaji')) return;
+
+  const list = inOrig ? currentOriginalWordsDb[key] : (getActiveDb()[key]);
+  if (!Array.isArray(list)) return;
+
+  const draggedWord = (activeWords && activeWords[fromIdx]) || list[fromIdx];
+  const targetWord = (activeWords && activeWords[toIdx]) || list[toIdx];
+
+  // If dragged word and target word share Japanese, Romaji, and Kanji with different English, merge meanings on both
+  if (draggedWord && targetWord && canMergeSameWordDifferentEnglish(draggedWord, targetWord)) {
+    mergeDraggedWordWithTarget(draggedWord, targetWord);
     return;
   }
 
-  const key = getActiveLessonKey();
-  if (key === 'Show All Words' || key === 'Similar Words' || key === 'Same Meaning' || key === 'Same Romaji') return;
+  const realFromIdx = draggedWord ? list.indexOf(draggedWord) : fromIdx;
+  const realToIdx = targetWord ? list.indexOf(targetWord) : toIdx;
+  if (realFromIdx < 0 || realFromIdx >= list.length || realToIdx < 0 || realToIdx >= list.length || realFromIdx === realToIdx) return;
 
-  const db = getActiveDb();
-  const list = db[key];
-  if (!list || fromIdx < 0 || fromIdx >= list.length || toIdx < 0 || toIdx >= list.length) return;
-
-  // Move the item
-  const [movedWord] = list.splice(fromIdx, 1);
-  list.splice(toIdx, 0, movedWord);
+  const [movedWord] = list.splice(realFromIdx, 1);
+  list.splice(realToIdx, 0, movedWord);
 
   saveWords();
   renderCards();
@@ -1574,11 +1699,10 @@ function populateTagFilterDropdown() {
 
 function getAllCategoriesForWord(word, options = {}) {
   if (!word || !word.japanese) return [];
-  const wordJp = word.japanese.trim();
-  const wordEng = (word.english || "").trim();
+  const targetKey = getWordExact4LineKey(word);
   const customOnly = Boolean(options && options.customOnly);
   const dbGroup = currentSettings.activeDbGroup || "standard";
-  const cacheKey = `${customOnly ? 'custom' : 'all'}::${dbGroup}::${wordJp}::${wordEng}`;
+  const cacheKey = `${customOnly ? 'custom' : 'all'}::${dbGroup}::${targetKey}`;
 
   if (!wordCategoriesCache) {
     wordCategoriesCache = new Map();
@@ -1600,9 +1724,7 @@ function getAllCategoriesForWord(word, options = {}) {
     key === "Similar Words" ||
     key === "Multi-Category View"
   );
-  const wordMatches = (w) => (
-    w && w.japanese && w.japanese.trim() === wordJp && (w.english || "").trim() === wordEng
-  );
+  const wordMatches = (w) => Boolean(w && w.japanese && getWordExact4LineKey(w) === targetKey);
 
   // Check all categories in Custom Order (active db)
   for (const key in db) {
@@ -1653,11 +1775,70 @@ function getOthersDatabaseCategories() {
   return sortCategoriesInDisplayOrder(result);
 }
 
+function getWordExact4LineKey(word) {
+  if (!word) return "";
+  return `${(word.japanese || '').trim()}::${(word.english || '').trim()}::${(word.romaji || '').trim()}::${(word.kanji || '').trim()}`;
+}
+
+function getBothLessonsAndGenkisKeySet() {
+  if (bothLessonsAndGenkisCache) return bothLessonsAndGenkisCache;
+
+  const lessonKeys = new Set();
+  const genkiKeys = new Set();
+
+  const scanStore = (store) => {
+    if (!store || typeof store !== 'object') return;
+    for (const catKey in store) {
+      if (!catKey || catKey === "Search Results" || catKey === "Search Results - Hard" ||
+          catKey.startsWith("Search Results") || catKey === "Show All Words" ||
+          catKey === "Same Meaning" || catKey === "Same Romaji" ||
+          catKey === "Similar Words" || catKey === "Multi-Category View") {
+        continue;
+      }
+      const grp = determineGroupForCategory(catKey);
+      const isLesson = grp && grp.endsWith("Lessons");
+      const isGenki = grp && grp.endsWith("Genki");
+      if (!isLesson && !isGenki) continue;
+
+      const list = store[catKey];
+      if (!Array.isArray(list) || list.length === 0) continue;
+      list.forEach(w => {
+        if (!w || !w.japanese) return;
+        const k = getWordExact4LineKey(w);
+        if (isLesson) lessonKeys.add(k);
+        if (isGenki) genkiKeys.add(k);
+      });
+    }
+  };
+
+  // Check both Custom Order and Original Order stores
+  scanStore(currentWordsDb);
+  scanStore(currentOriginalWordsDb);
+
+  const both = new Set();
+  lessonKeys.forEach(k => {
+    if (genkiKeys.has(k)) both.add(k);
+  });
+
+  bothLessonsAndGenkisCache = both;
+  return both;
+}
+
+function isWordPresentInBothLessonsAndGenkis(word) {
+  if (!word || !word.japanese) return false;
+  return getBothLessonsAndGenkisKeySet().has(getWordExact4LineKey(word));
+}
+
 function isWordVisible(word) {
   const group = currentSettings.activeDbGroup || "N5 Lessons";
   const isOthersGroup = group === "Others" || group.endsWith("Others");
 
   if (isOthersGroup) {
+    // In "L5 and G5", hide vocab already present in at least one Lesson AND at least one Genki (Custom or Original Order)
+    if (currentSettings.currentLesson === 'L5 and G5' && isWordPresentInBothLessonsAndGenkis(word)) {
+      return false;
+    }
+
     const hiddenGroups = currentSettings.othersHiddenGroups || [];
     if (hiddenGroups.length === 0) return true;
 
@@ -2246,11 +2427,10 @@ let lastRemovedWordUndoAction = null;
 function removeWordFromSpecificCategory(word, categoryName) {
   if (!word || !categoryName || !word.japanese || !word.english) return;
   
-  const wordJp = word.japanese.trim();
-  const wordEng = (word.english || "").trim();
+  const targetKey = getWordExact4LineKey(word);
   const preferOrig = isInOriginalOrder() && categoryName === currentSettings.currentLesson;
   const customDb = getActiveDb();
-  const wordMatches = (w) => w && w.japanese && w.japanese.trim() === wordJp && (w.english || "").trim() === wordEng;
+  const wordMatches = (w) => Boolean(w && w.japanese && getWordExact4LineKey(w) === targetKey);
 
   let isOrigRemoval = preferOrig;
   let db = preferOrig ? currentOriginalWordsDb : customDb;
@@ -2452,14 +2632,13 @@ function getCategoryWordsContext(word, categoryName) {
   const db = getActiveDb();
   if (!db) return null;
 
-  const wordJp = (word.japanese || '').trim();
-  const wordEng = (word.english || '').trim();
+  const targetKey = getWordExact4LineKey(word);
   const cleanCat = cleanCategoryNameForUI(categoryName);
 
   let targetList = null;
   let isHard = false;
   let matchedCatKey = categoryName;
-  const matchWord = (w) => w && (w.japanese || '').trim() === wordJp && (w.english || '').trim() === wordEng;
+  const matchWord = (w) => Boolean(w && getWordExact4LineKey(w) === targetKey);
 
   // 0. If currently viewing category in Original Order, check Original Order first
   if (isInOriginalOrder() && categoryName === currentSettings.currentLesson && currentOriginalWordsDb && Array.isArray(currentOriginalWordsDb[categoryName])) {
@@ -2513,7 +2692,7 @@ function getCategoryWordsContext(word, categoryName) {
 
   if (!targetList) return null;
 
-  const wordIdx = targetList.findIndex(w => w && (w.japanese || '').trim() === wordJp && (w.english || '').trim() === wordEng);
+  const wordIdx = targetList.findIndex(matchWord);
   if (wordIdx === -1) return null;
 
   const leftStart = Math.max(0, wordIdx - 3);
@@ -5746,6 +5925,82 @@ function removeCurrentCategoryWordsFromOtherCategories() {
   }
 }
 
+function removeDuplicatesInCurrentCategory() {
+  const currentCat = currentSettings.currentLesson;
+  const reserved = ["Show All Words", "Similar Words", "Same Meaning", "Same Romaji", "Search Results", "Multi-Category View"];
+  if (!currentCat || reserved.includes(currentCat) || currentCat.startsWith("Search Results")) {
+    showToast("Please select a specific category first.", "warning");
+    return;
+  }
+
+  const catDisplayName = cleanCategoryNameForUI(currentCat);
+  const inOrig = isInOriginalOrder();
+  const seen = new Set();
+
+  const dedupList = (list) => {
+    if (!Array.isArray(list)) return { kept: [], removed: 0 };
+    const kept = [];
+    let removed = 0;
+    list.forEach(w => {
+      if (!w) return;
+      const key = getWordExact4LineKey(w);
+      if (seen.has(key)) {
+        removed++;
+      } else {
+        seen.add(key);
+        kept.push(w);
+      }
+    });
+    return { kept, removed };
+  };
+
+  if (inOrig) {
+    const origList = currentOriginalWordsDb[currentCat] || [];
+    const { kept, removed } = dedupList(origList);
+    if (removed === 0) {
+      showToast(`No 4-line duplicates found in "${catDisplayName}" (Original Order).`, "info");
+      return;
+    }
+    if (!confirm(`Remove ${removed} duplicate word(s) from "${catDisplayName}" (Original Order)?`)) {
+      return;
+    }
+    currentOriginalWordsDb[currentCat] = kept;
+    currentSettings.focusedWordIndex = -1;
+    currentSettings.selectedWordIndices = [];
+    saveWords();
+    saveSettings();
+    clearAllStateCaches();
+    renderCards();
+    showToast(`Removed ${removed} duplicate word(s) from "${catDisplayName}" (Original Order).`, "success");
+    return;
+  }
+
+  const db = getActiveDb();
+  const normKey = currentCat;
+  const hardKey = currentCat + " - Hard";
+  const normRes = dedupList(db[normKey]);
+  const hardRes = dedupList(db[hardKey]);
+  const totalRemoved = normRes.removed + hardRes.removed;
+
+  if (totalRemoved === 0) {
+    showToast(`No 4-line duplicates found in "${catDisplayName}".`, "info");
+    return;
+  }
+  if (!confirm(`Remove ${totalRemoved} duplicate word(s) from "${catDisplayName}"?`)) {
+    return;
+  }
+
+  if (Array.isArray(db[normKey])) db[normKey] = normRes.kept;
+  if (Array.isArray(db[hardKey])) db[hardKey] = hardRes.kept;
+  currentSettings.focusedWordIndex = -1;
+  currentSettings.selectedWordIndices = [];
+  saveWords();
+  saveSettings();
+  clearAllStateCaches();
+  renderCards();
+  showToast(`Removed ${totalRemoved} duplicate word(s) from "${catDisplayName}".`, "success");
+}
+
 // --------------------------------------------------------------------------
 // CATEGORY REORDERING CONTROLLER
 // --------------------------------------------------------------------------
@@ -7989,11 +8244,10 @@ function saveWordEditChanges() {
     return;
   }
 
-  if (orderMode === 'original') {
-    const sourceCat = modal.getAttribute('data-source-lesson') || currentSettings.currentLesson;
-    const list = currentOriginalWordsDb[sourceCat] || [];
+  const updateWordsInList = (list) => {
+    if (!Array.isArray(list)) return;
     list.forEach(w => {
-      if (w.japanese === origJp && w.english === origEng) {
+      if (w && w.japanese === origJp && w.english === origEng) {
         w.japanese = newJp;
         w.romaji = newRomaji;
         w.english = newEng;
@@ -8001,37 +8255,24 @@ function saveWordEditChanges() {
         w.tags = [...newTags];
       }
     });
-  } else {
-    const db = getActiveDb();
-    for (const key in db) {
-      const list = db[key] || [];
-      list.forEach(w => {
-        if (w.japanese === origJp && w.english === origEng) {
-          w.japanese = newJp;
-          w.romaji = newRomaji;
-          w.english = newEng;
-          w.kanji = newKanji;
-          w.tags = [...newTags];
-        }
-      });
-    }
+  };
 
-    // Update in Similar Words groups
-    if (currentSettings.similarWordGroups) {
-      currentSettings.similarWordGroups.forEach(group => {
-        if (group.words) {
-          group.words.forEach(w => {
-            if (w.japanese === origJp && w.english === origEng) {
-              w.japanese = newJp;
-              w.romaji = newRomaji;
-              w.english = newEng;
-              w.kanji = newKanji;
-              w.tags = [...newTags];
-            }
-          });
-        }
-      });
+  // Update matching word across BOTH Custom Order (currentWordsDb) and Original Order (currentOriginalWordsDb)
+  const db = getActiveDb();
+  for (const key in db) {
+    updateWordsInList(db[key]);
+  }
+  if (typeof currentOriginalWordsDb === 'object' && currentOriginalWordsDb) {
+    for (const key in currentOriginalWordsDb) {
+      updateWordsInList(currentOriginalWordsDb[key]);
     }
+  }
+
+  // Update in Similar Words groups
+  if (currentSettings.similarWordGroups) {
+    currentSettings.similarWordGroups.forEach(group => {
+      updateWordsInList(group.words);
+    });
   }
 
   // Update flag counts key if changed
@@ -10688,6 +10929,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnRemoveFromOtherCats = document.getElementById('btn-remove-from-other-categories');
   if (btnRemoveFromOtherCats) {
     btnRemoveFromOtherCats.addEventListener('click', removeCurrentCategoryWordsFromOtherCategories);
+  }
+
+  const btnRemoveDuplicates = document.getElementById('btn-remove-duplicates');
+  if (btnRemoveDuplicates) {
+    btnRemoveDuplicates.addEventListener('click', removeDuplicatesInCurrentCategory);
   }
 
   const selectTagFilter = document.getElementById('select-tag-filter');

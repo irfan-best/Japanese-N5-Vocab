@@ -153,6 +153,8 @@ function createHarness() {
 const { s, getEl } = createHarness();
 
 // Prepare Others word to edit + search targets across Original Order (N5 Lesson 01) and Custom Order (N4 Lesson 26)
+delete s.currentWordsDb['L5 and G5'];
+delete s.currentWordsDb['L5 and G5 - Hard'];
 s.currentSettings.activeDbGroup = 'Others';
 s.currentSettings.currentLesson = 'Dummy Category';
 s.currentWordsDb['Dummy Category'] = [
@@ -245,5 +247,53 @@ assert.strictEqual(s.currentWordsDb['Dummy Category'][0].english, 'you');
 assert.strictEqual(s.currentWordsDb['Dummy Category'][0].romaji, 'anata');
 assert.strictEqual(s.currentWordsDb['Dummy Category'][0].kanji, 'あなた');
 console.log('  ✓ Click sync & Save Changes persistence verified!');
+
+// Test 5: Editing a word in Custom Order ALSO updates Original Order, and vice versa
+console.log('Test 5: Bilateral Custom Order <-> Original Order update on Save Changes');
+s.currentSettings.activeDbGroup = 'N5 Lessons';
+s.currentSettings.currentLesson = 'Lesson 01';
+s.currentWordsDb['Lesson 01'] = [
+  { japanese: 'ねこ', english: 'cat', romaji: 'neko', kanji: '猫', tags: [] }
+];
+s.currentWordsDb['Dummy Category'] = [
+  { japanese: 'ねこ', english: 'cat', romaji: 'neko', kanji: '猫', tags: [] }
+];
+s.currentOriginalWordsDb['Lesson 01'] = [
+  { japanese: 'ねこ', english: 'cat', romaji: 'neko', kanji: '猫', tags: [] }
+];
+s.currentOriginalWordsDb['Lesson 02'] = [
+  { japanese: 'ねこ', english: 'cat', romaji: 'neko', kanji: '猫', tags: [] }
+];
+
+// 5a. Edit in Custom Order -> updates both Custom Order AND Original Order
+s.currentSettings.activeOrderMode = 'custom';
+s.currentSettings.manualOrderMode = 'custom';
+s.openWordEditModal('Lesson 01', 0);
+getEl('edit-word-english').value = 'kitten, cat';
+getEl('edit-word-kanji').value = '猫 (edited)';
+getEl('edit-word-tags').value = 'animal';
+getEl('btn-save-word').click();
+
+assert.strictEqual(s.currentWordsDb['Lesson 01'][0].english, 'kitten, cat');
+assert.strictEqual(s.currentWordsDb['Dummy Category'][0].english, 'kitten, cat');
+assert.strictEqual(s.currentOriginalWordsDb['Lesson 01'][0].english, 'kitten, cat', 'Edit in Custom Order must update Original Order');
+assert.strictEqual(s.currentOriginalWordsDb['Lesson 02'][0].kanji, '猫 (edited)', 'Edit in Custom Order must update matching word in other Original Order categories');
+assert.deepEqual([...s.currentOriginalWordsDb['Lesson 01'][0].tags], ['animal']);
+
+// 5b. Edit in Original Order -> updates both Original Order AND Custom Order
+s.currentSettings.activeOrderMode = 'original';
+s.currentSettings.manualOrderMode = 'original';
+s.openWordEditModal('Lesson 01', 0);
+getEl('edit-word-japanese').value = 'こねこ';
+getEl('edit-word-romaji').value = 'koneko';
+getEl('edit-word-english').value = 'kitten';
+getEl('edit-word-kanji').value = '子猫';
+getEl('btn-save-word').click();
+
+assert.strictEqual(s.currentOriginalWordsDb['Lesson 01'][0].japanese, 'こねこ');
+assert.strictEqual(s.currentOriginalWordsDb['Lesson 02'][0].kanji, '子猫');
+assert.strictEqual(s.currentWordsDb['Lesson 01'][0].japanese, 'こねこ', 'Edit in Original Order must update Custom Order');
+assert.strictEqual(s.currentWordsDb['Dummy Category'][0].romaji, 'koneko', 'Edit in Original Order must update Custom Order across categories');
+console.log('  ✓ Bilateral Custom <-> Original Order updates verified!');
 
 console.log('\n🎉 ALL SYNC WORD TESTS PASSED!');

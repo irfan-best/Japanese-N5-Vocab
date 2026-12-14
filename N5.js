@@ -808,7 +808,7 @@ denwa
 電話
 
 [お]くに
-country
+country, place of origin
 [o]kuni
 [お]国
 
@@ -1093,7 +1093,7 @@ asatte
 けさ
 this morning
 kesa
-けさ
+今朝
 
 こんばん
 this evening, tonight
@@ -1274,17 +1274,17 @@ hikouki
 飛行機
 
 ふね
-ship
+ship, boat
 fune
 船
 
 でんしゃ
-electric train
+train, electric train
 densha
 電車
 
 ちかてつ
-underground, subway
+subway, underground
 chikatetsu
 地下鉄
 
@@ -1381,7 +1381,7 @@ kyonen
 ことし
 this year
 kotoshi
-ことし
+今年
 
 らいねん
 next year
@@ -1789,7 +1789,7 @@ nan/nani
 いっしょに
 together
 issho ni
-いっしょに
+一緒に
 
 ちょっと
 a little while, a little bit
@@ -1807,7 +1807,7 @@ tokidoki
 時々
 
 それから
-after that, and then
+and then, after that
 sorekara
 それから
 
@@ -1985,7 +1985,7 @@ purezento
 プレゼント
 
 にもつ
-luggage, baggage, parcel
+baggage, luggage, parcel
 nimotsu
 荷物
 
@@ -2082,10 +2082,10 @@ supein
 `;
 
 allN5OriginalWords["Lesson 08"] = `
-ハンサム [な]
+ハンサム（な）
 handsome
-hansamu [na]
-ハンサム [な]
+hansamu (na)
+ハンサム
 
 きれい [な]
 beautiful, clean
@@ -2118,7 +2118,7 @@ genki [na]
 元気[な]
 
 ひま [な]
-free (time)
+free (time), not busy, to have a lot of free time
 hima [na]
 暇[な]
 
@@ -2128,7 +2128,7 @@ benri [na]
 便利 [な]
 
 すてき [な]
-fine, nice, wonderful
+fine, nice, wonderful, fantastic
 suteki [na]
 すてき [な]
 
@@ -2178,7 +2178,7 @@ samui
 寒い
 
 つめたい
-cold (referring to touch)
+cold (thing, people), cold (referring to touch)
 tsumetai
 冷たい
 
@@ -2283,7 +2283,7 @@ resutoran
 レストラン
 
 せいかつ
-life
+life, living
 seikatsu
 生活
 
@@ -2318,7 +2318,7 @@ amari
 あまり
 
 そして
-and (used to connect sentences)
+and then, and (used to connect sentences)
 soshite
 そして
 
@@ -2406,7 +2406,7 @@ arimasu
 あります
 
 すき [な]
-like
+like, fond of, to like
 suki [na]
 好き [な]
 
@@ -2416,12 +2416,12 @@ kirai [na]
 嫌い [な]
 
 じょうず [な]
-good at
+skillful, good at
 jouzu [na]
 上手[な]
 
 へた [な]
-poor at
+poor at, clumsy
 heta [na]
 下手[な]
 
@@ -2511,7 +2511,7 @@ karaoke
 カラオケ
 
 かぶき
-Kabuki (traditional Japanese musical drama)
+Kabuki (traditional Japanese musical drama), traditional Japanese theatrical art
 kabuki
 歌舞伎
 
@@ -2526,7 +2526,7 @@ ji
 字
 
 かんじ
-Chinese character
+kanji, Chinese character
 kanji
 漢字
 
@@ -2561,7 +2561,7 @@ jikan
 時間
 
 ようじ
-something to do, errand
+something to do, errand, business to take care of
 youji
 用事
 
@@ -2646,7 +2646,7 @@ zenzen
 全然
 
 はやく
-early, quickly, fast
+early, quickly, fast, (do something) early
 hayaku
 早く、速く
 
@@ -2764,7 +2764,7 @@ ki
 木
 
 もの
-thing
+thing, thing (concrete object)
 mono
 物
 
@@ -3029,7 +3029,7 @@ kokonotsu
 とお
 ten
 too
-10
++, 10
 
 いくつ
 how many
@@ -3057,7 +3057,7 @@ counter for machines, cars, etc.
 〜台
 
 〜まい
-counter for paper, stamps, etc.
+[counter for flat objects], counter for paper, stamps, etc.
 ~mai
 〜枚
 
@@ -3127,7 +3127,7 @@ oniisan
 お兄さん
 
 あね
-(my) elder sister
+(my) older sister, (my) elder sister
 ane
 姉
 
@@ -3300,7 +3300,7 @@ osoi
 遅い
 
 おおい
-many, much
+many, much, there are many...
 ooi
 多い
 
@@ -3325,7 +3325,7 @@ atatakai
 暖かい、温かい
 
 すずしい
-cool
+cool (weather), cool
 suzushii
 涼しい
 
@@ -3400,7 +3400,7 @@ yuki
 雪
 
 くもり
-cloudy
+cloudy, cloudy weather
 kumori
 曇り
 
@@ -3495,7 +3495,7 @@ momiji
 紅葉
 
 どちら
-which one (of two things)
+which, which one (of two things)
 dochira
 どちら
 
@@ -3618,7 +3618,7 @@ hiroi
 広い
 
 せまい
-narrow, small (room ect.)
+not spacious, narrow, small (room ect.)
 semai
 狭い
 
@@ -3648,7 +3648,7 @@ tsuri o shimasu
 釣り を します
 
 スキー
-skiing
+skiing, ski
 sukii
 スキー
 
@@ -3921,12 +3921,12 @@ massugu
 まっすぐ
 
 ゆっくり
-slowly, leisurely
+slowly, leisurely, unhurriedly
 yukkuri
 ゆっくり
 
 すぐ
-immediately
+right away, immediately
 sugu
 すぐ
 
@@ -4222,7 +4222,7 @@ nagai
 長い
 
 みじかい
-short
+short, short (length)
 mijikai
 短い
 
@@ -4337,7 +4337,7 @@ number-
 一番
 
 どうやって
-in what way, how
+how, by what means, in what way
 douyatte
 どうやって
 
@@ -4560,7 +4560,7 @@ netsu
 熱
 
 びょうき
-illness, disease
+illness, disease, sickness
 byouki
 病気
 
@@ -4572,7 +4572,7 @@ kusuri
 [お]ふろ
 bath
 [o]furo
-[お]ふろ
+[お]風呂
 
 うわぎ
 jacket, outerwear
@@ -4630,7 +4630,7 @@ sorekara
 それから
 
 おだいじに
-Take care of yourself. (said to people who are ill)
+Get well soon, Take care of yourself. (said to people who are ill)
 odaiji ni
 お大事に
 
@@ -4728,7 +4728,7 @@ buchou
 部長
 
 しゃちょう
-company president
+president of a company, company president
 shachou
 社長
 
@@ -4901,7 +4901,7 @@ dandan
 だんだん
 
 もうすぐ
-soon
+soon, very soon, in a few moments, days
 mousugu
 もうすぐ
 
@@ -4916,7 +4916,7 @@ demo
 でも
 
 かんぱい
-Bottoms up.,Cheers!
+Cheers! (a toast), Bottoms up., Cheers!
 kanpai
 乾杯
 
@@ -4989,12 +4989,12 @@ Mr. (an informal equivalent of 〜さん used to address people of equal or lowe
 〜君
 
 うん
-yes (an informal equivalent of はい)
+uh-huh, yes, yes (an informal equivalent of はい)
 un
 うん
 
 ううん
-no (an informal equivalent of いいえ)
+uh-uh, no, no (an informal equivalent of いいえ)
 uun
 ううん
 
@@ -5044,7 +5044,7 @@ docchi
 どっち
 
 みんなで
-all together
+all (of the people) together, all together
 minna de
 みんなで
 
@@ -7238,25 +7238,25 @@ disgusted with; to dislike
 kirai (na)
 嫌い
 
-きれい（な）
-beautiful; clean
-kirei (na)
-きれい
+きれい [な]
+beautiful, clean
+kirei [na]
+きれい [な]
 
-げんき（な）
-healthy; energetic
-genki (na)
-元気
+げんき [な]
+healthy, energetic, cheerful
+genki [na]
+元気[な]
 
-しずか（な）
+しずか [な]
 quiet
-shizuka (na)
-静か
+shizuka [na]
+静か [な]
 
-すき（な）
-fond of; to like
-suki (na)
-好き
+すき [な]
+like, fond of, to like
+suki [na]
+好き [な]
 
 だいきらい（な）
 to hate
@@ -7268,20 +7268,20 @@ very fond of; to love
 daisuki (na)
 大好き
 
-にぎやか（な）
+にぎやか [な]
 lively
-nigiyaka (na)
-にぎやか
+nigiyaka [na]
+にぎやか [な]
 
 ハンサム（な）
 handsome
 hansamu (na)
 ハンサム
 
-ひま（な）
-not busy; to have a lot of free time
-hima (na)
-暇
+ひま [な]
+free (time), not busy, to have a lot of free time
+hima [na]
+暇[な]
 
 およぐ
 to swim
@@ -7314,7 +7314,7 @@ issho ni
 一緒に
 
 それから
-and then
+and then, after that
 sorekara
 それから
 
@@ -7334,8 +7334,8 @@ donna
 どんな
 
 〜まい
-[counter for flat objects]
-...mai
+[counter for flat objects], counter for paper, stamps, etc.
+~mai
 〜枚
 
 まで
@@ -7353,13 +7353,13 @@ grandmother; old woman
 obaasan
 おばあさん
 
-おふろ
+[お]ふろ
 bath
-ofuro
-お風呂
+[o]furo
+[お]風呂
 
 かんじ
-kanji; Chinese character
+kanji, Chinese character
 kanji
 漢字
 
@@ -7451,9 +7451,9 @@ lively
 nigiyaka [na]
 にぎやか
 
-ハンサム [な]
+ハンサム（な）
 handsome
-hansamu [na]
+hansamu (na)
 ハンサム
 
 ひま [な]
@@ -7489,10 +7489,10 @@ dekakeru II
 いっしょに
 together
 issho ni
-・緒に
+一緒に
 
 それから
-and then
+and then, after that
 sorekara
 それから
 
@@ -7512,9 +7512,9 @@ donna
 どんな
 
 〜まい
-[counter for flat objects]
+[counter for flat objects], counter for paper, stamps, etc.
 ~mai
-一枚
+〜枚
 
 〜まで
 to (a place), as far as (a place), till (a time)
@@ -7531,10 +7531,10 @@ grandmother, old woman
 obaasan
 おばあさん
 
-おふろ
+[お]ふろ
 bath
-ofuro
-お風呂
+[o]furo
+[お]風呂
 
 かんじ
 kanji, Chinese character
@@ -7567,17 +7567,17 @@ terebi geemu
 テレビゲーム
 
 でんき
-electricity
+electricity, light
 denki
 電気
 
 でんしゃ
-train
+train, electric train
 densha
 電車
 
 にもつ
-baggage
+baggage, luggage, parcel
 nimotsu
 荷物
 
@@ -7747,7 +7747,7 @@ kekkou desu
 結構です
 
 すぐ
-right away
+right away, immediately
 sugu
 すぐ
 
@@ -7765,7 +7765,7 @@ yukkuri
 
 allN5OriginalWords["Genki 07"] = `
 あね
-(my) older sister
+(my) older sister, (my) elder sister
 ane
 姉
 
@@ -7829,13 +7829,13 @@ brothers and sisters
 kyoudai
 兄弟
 
-くに
+[お]くに
 country, place of origin
-kuni
-国
+[o]kuni
+[お]国
 
 くるま
-car
+car, vehicle
 kuruma
 車
 
@@ -7905,19 +7905,19 @@ hayai
 早い
 
 みじかい
-short (length)
+short, short (length)
 mijikai
 短い
 
-しんせつ
-kind
-shinsetsu
-親切
+しんせつ [な]
+helpful, kind, considerate (not used about one's own family members)
+shinsetsu [na]
+親切 [な]
 
-べんり
+べんり [な]
 convenient
-benri
-便利
+benri [na]
+便利 [な]
 
 うたう
 to sing
@@ -8028,7 +8028,7 @@ asatte
 あさって
 
 あめ
-rain
+rain, rainy
 ame
 雨
 
@@ -8132,20 +8132,20 @@ next month
 raigetsu
 来月
 
-じょうず
-skillful, good at...
-jouzu
-上手
+じょうず [な]
+skillful, good at
+jouzu [na]
+上手[な]
 
-へた
-clumsy, poor at...
-heta
-下手
+へた [な]
+poor at, clumsy
+heta [na]
+下手[な]
 
-ゆうめい
+ゆうめい [な]
 famous
-yuumei
-有名
+yuumei [na]
+有名[な]
 
 あめ が ふる
 it rains
@@ -8223,22 +8223,22 @@ ryouri suru III
 料理する
 
 ううん
-uh-uh, no
+uh-uh, no, no (an informal equivalent of いいえ)
 uun
 ううん
 
 うん
-uh-huh, yes
+uh-huh, yes, yes (an informal equivalent of はい)
 un
 うん
 
 かんぱい
-Cheers! (a toast)
+Cheers! (a toast), Bottoms up., Cheers!
 kanpai
 乾杯
 
 みんなで
-all (of the people) together
+all (of the people) together, all together
 minna de
 みんなで
 
@@ -8255,10 +8255,10 @@ color
 iro
 色
 
-おべんとう
-boxed lunch
-obentou
-お弁当
+[お]べんとう
+box lunch
+[o]bentou
+[お]弁当
 
 おんせん
 spa, hot spring
@@ -8266,9 +8266,9 @@ onsen
 温泉
 
 かぶき
-Kabuki, traditional Japanese theatrical art
+Kabuki (traditional Japanese musical drama), traditional Japanese theatrical art
 kabuki
-かぶき
+歌舞伎
 
 ギター
 guitar
@@ -8306,12 +8306,12 @@ shiken
 試験
 
 しんかんせん
-Shinkansen, "Bullet Train"
+the Shinkansen, the bullet train
 shinkansen
 新幹線
 
 スキー
-ski
+skiing, ski
 sukii
 スキー
 
@@ -8331,7 +8331,7 @@ piano
 ピアノ
 
 びょうき
-illness, sickness
+illness, disease, sickness
 byouki
 病気
 
@@ -8426,7 +8426,7 @@ zehi
 是非
 
 みんな
-all
+all, everything, everyone
 minna
 みんな
 
@@ -8483,13 +8483,13 @@ kokonotsu
 とお
 ten
 too
-+
++, 10
 
 `;
 
 allN5OriginalWords["Genki 10"] = `
 あき
-fall
+autumn, fall
 aki
 秋
 
@@ -8524,7 +8524,7 @@ kotoshi
 今年
 
 サッカー
-soccer
+soccer, football
 sakkaa
 サッカー
 
@@ -8544,7 +8544,7 @@ sekai
 世界
 
 ちかてつ
-subway
+subway, underground
 chikatetsu
 地下鉄
 
@@ -8611,7 +8611,7 @@ ringo
 あたたかい
 warm
 atatakai
-暖かい
+暖かい、温かい
 
 おそい
 slow, late
@@ -8619,12 +8619,12 @@ osoi
 遅い
 
 すずしい
-cool (weather)
+cool (weather), cool
 suzushii
 涼しい
 
 つめたい
-cold (thing, people)
+cold (thing, people), cold (referring to touch)
 tsumetai
 冷たい
 
@@ -8633,10 +8633,10 @@ sleepy
 nemui
 眠い
 
-かんたん
+かんたん [な]
 easy, simple
-kantan
-簡単
+kantan [na]
+簡単[な]
 
 かかる
 to take (amount of time , money)
@@ -8684,12 +8684,12 @@ konogoro
 このごろ
 
 どうやって
-how, by what means
+how, by what means, in what way
 douyatte
 どうやって
 
 どちら
-which
+which, which one (of two things)
 dochira
 どちら
 
@@ -8699,22 +8699,22 @@ donogurai
 どのぐらい
 
 はやく
-(do something) early, fast
+early, quickly, fast, (do something) early
 hayaku
-早く
+早く、速く
 
 `;
 
 allN5OriginalWords["Genki 11"] = `
-おかし
-snack, sweets
-okashi
-お菓子
+[お]かし
+sweets, snacks
+[o]kashi
+[お]菓子
 
-おしょうがつ
-New Year's
-oshougatsu
-お正月
+[お]しょうがつ
+New Year's Day
+[o]shougatsu
+[お]正月
 
 おとこのこ
 boy
@@ -8757,7 +8757,7 @@ kongakki
 今学期
 
 しゃちょう
-president of a company
+president of a company, company president
 shachou
 社長
 
@@ -8902,7 +8902,7 @@ totemo
 とても
 
 そして
-and then
+and then, and (used to connect sentences)
 soshite
 そして
 
@@ -8940,17 +8940,17 @@ onaka
 おなか
 
 かぜ
-cold
+cold, flu
 kaze
 風
 
 かのじょ
-girlfriend
+she, girlfriend, lover
 kanojo
 彼女
 
 かれ
-boyfriend
+he, boyfriend, lover
 kare
 彼
 
@@ -8960,12 +8960,12 @@ kion
 気温
 
 くもり
-cloudy weather
+cloudy, cloudy weather
 kumori
 曇り
 
 しあい
-match, game
+game, match
 shiai
 試合
 
@@ -9015,7 +9015,7 @@ futsukayoi
 二日酔い
 
 プレゼント
-present
+present, gift
 purezento
 プレゼント
 
@@ -9025,17 +9025,17 @@ hoomushikku
 ホームシック
 
 もの
-thing (concrete object)
+thing, thing (concrete object)
 mono
 物
 
 ゆき
-snow
+snow, snowy
 yuki
 雪
 
 ようじ
-business to take care of
+something to do, errand, business to take care of
 youji
 用事
 
@@ -9050,12 +9050,12 @@ itai
 痛い
 
 おおい
-there are many...
+many, much, there are many...
 ooi
 多い
 
 せまい
-narrow, not spacious
+not spacious, narrow, small (room ect.)
 semai
 狭い
 
@@ -9069,10 +9069,10 @@ bad
 warui
 悪い
 
-すてき
-fantastic
-suteki
-素敵
+すてき [な]
+fine, nice, wonderful, fantastic
+suteki [na]
+すてき [な]
 
 かぜ を ひく
 to catch a cold
@@ -9125,7 +9125,7 @@ itsumo
 いつも
 
 おだいじに
-Get well soon.
+Get well soon, Take care of yourself. (said to people who are ill)
 odaiji ni
 お大事に
 
@@ -9135,7 +9135,7 @@ genki ga nai
 元気がない
 
 たぶん
-probably, maybe
+probably, perhaps, maybe
 tabun
 たぶん
 
@@ -9155,7 +9155,7 @@ hajimete
 初めて
 
 もうすぐ
-very soon, in a few moments, days
+soon, very soon, in a few moments, days
 mousugu
 もうすぐ
 

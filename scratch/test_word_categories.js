@@ -164,4 +164,17 @@ assert(ctxPopoverData && ctxPopoverData.totalWords > 0 && ctxPopoverData.targetW
   'getCategoryWordsContext must resolve words in Original Order categories');
 console.log('  ✓ Category Sequence Preview resolves Original Order categories');
 
+// Test 4: Matching is strictly 4-line (Japanese, English, Romaji, Kanji) so differing kanji/romaji do NOT cross-match
+const genkiWatashi = { japanese: 'わたし', english: 'I', romaji: 'watashi', kanji: '私' };
+const lessonWatashi = { japanese: 'わたし', english: 'I', romaji: 'watashi', kanji: 'わたし' };
+const catsGenki = [...s.getAllCategoriesForWord(genkiWatashi)];
+const catsLesson = [...s.getAllCategoriesForWord(lessonWatashi)];
+assert(catsGenki.includes('Genki 01') && !catsGenki.includes('Lesson 01'),
+  `私 variant must match Genki 01 and NOT Lesson 01, got: ${JSON.stringify(catsGenki)}`);
+assert(catsLesson.includes('Lesson 01') && !catsLesson.includes('Genki 01'),
+  `わたし variant must match Lesson 01 and NOT Genki 01, got: ${JSON.stringify(catsLesson)}`);
+const diffRomaji = { japanese: 'わたし', english: 'I', romaji: 'watashi (diff)', kanji: 'わたし' };
+assert.deepEqual([...s.getAllCategoriesForWord(diffRomaji)], [], 'Differing romaji must not match Lesson 01');
+console.log('  ✓ Strictly 4-line (including Kanji & Romaji) category presence verified!');
+
 console.log('\n🎉 ALL WORD CATEGORY PRESENCE TESTS PASSED!');

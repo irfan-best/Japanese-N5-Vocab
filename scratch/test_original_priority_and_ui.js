@@ -450,6 +450,8 @@ console.log('Test 5: Group Total / Completed / Remaining stats & Show All Counts
 {
   const h = createHarness();
   const s = h.sandbox;
+  delete s.currentWordsDb['L5 and G5'];
+  delete s.currentWordsDb['L5 and G5 - Hard'];
   s.currentWordsDb['Lesson 01'] = [w('a', '1'), w('b', '2')];           // 2
   s.currentWordsDb['Lesson 01 - Hard'] = [w('c', '3')];                  // +1 = 3
   s.currentWordsDb['Lesson 02'] = [w('d', '4'), w('e', '5'), w('f', '6')]; // 3
@@ -529,6 +531,8 @@ console.log('Test 7: 50-char category truncation & Move/Copy Picklist + Back Arr
 {
   const h = createHarness();
   const s = h.sandbox;
+  delete s.currentWordsDb['L5 and G5'];
+  delete s.currentWordsDb['L5 and G5 - Hard'];
   s.currentWordsDb['Lesson 01'] = [w('あさ', 'morning')];
   s.currentWordsDb['Dummy Category'] = [w('よる', 'night')];
   s.currentWordsDb['Alpha Notes'] = [];
